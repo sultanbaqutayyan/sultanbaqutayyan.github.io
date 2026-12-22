@@ -1,14 +1,9 @@
-# فيلم ساتكو التعريفي 2026
+# موقع سلطان باقطيان
 
-الصفحة: https://sultanbaqutayyan.github.io/
+الصفحة الأساسية: https://sultanbaqutayyan.github.io/
 
-النسخة الإنجليزية مباشرة: https://sultanbaqutayyan.github.io/#en
+| المشروع | الرابط | المجلد |
+|---|---|---|
+| فيلم ساتكو التعريفي 2026 | https://sultanbaqutayyan.github.io/satco-project/ | `satco-project/` |
 
-| الملف | محتواه |
-|---|---|
-| `index.html` | الصفحة بالعربية والإنجليزية |
-| `film/stream-ar.mp4` و `film/stream-en.mp4` | نسخة خفيفة تُشاهَد داخل الصفحة |
-| `film/satco-film-ar.mp4` و `film/satco-film-en.mp4` | النسخة الكاملة لزر التنزيل |
-| `poster.jpg` | غلاف الفيلم داخل الصفحة |
-| `share.jpg` | الصورة التي تظهر عند مشاركة الرابط |
-| `fonts/` | خطوط الصفحة، وكلها مفتوحة المصدر |
+لإضافة مشروع جديد: ضع ملفاته في مجلد باسمه، ثم أضف سطره إلى القائمة في `index.html`.
