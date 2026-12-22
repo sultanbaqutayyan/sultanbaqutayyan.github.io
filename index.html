@@ -28,11 +28,11 @@ h1{margin:0;font-weight:700;font-size:clamp(54px,17.2vw,150px);line-height:1.12}
 .name{padding-top:26px}
 /* every section stands in a clear glass box, ordered like an iPhone screen, and the ribbons of the logo show through */
 .low{padding:max(130px,33.5vw) 0 max(128px,33vw);display:grid;gap:14px}
-.box{border-radius:26px;padding:16px 16px 8px;background:linear-gradient(155deg,rgba(255,255,255,.62),rgba(255,255,255,.40));-webkit-backdrop-filter:blur(12px) saturate(1.45);backdrop-filter:blur(12px) saturate(1.45);box-shadow:inset 0 1px 1px rgba(255,255,255,1),inset 0 0 0 1px rgba(255,255,255,.62),inset 0 -8px 18px -12px rgba(255,255,255,.9),0 0 0 .5px rgba(20,28,60,.13),0 18px 40px -20px rgba(20,28,60,.34)}
+.box{border-radius:26px;padding:16px 16px 8px;background:linear-gradient(155deg,rgba(255,255,255,.56),rgba(250,251,255,.41) 55%,rgba(255,255,255,.48));-webkit-backdrop-filter:blur(5px) saturate(1.4) brightness(1.08);backdrop-filter:blur(5px) saturate(1.4) brightness(1.08);box-shadow:inset 0 1px 1px #fff,inset 1px 1px 0 rgba(255,255,255,.85),inset -1px -1px 0 rgba(255,255,255,.55),inset 0 14px 22px -16px rgba(255,255,255,.95),0 0 0 .5px rgba(20,28,60,.20),0 20px 44px -20px rgba(20,28,60,.42)}
 @supports(corner-shape:squircle){.box{border-radius:44px;corner-shape:squircle}}
 h2{margin:0;font-weight:700;font-size:22px;line-height:1.35}
 ul{list-style:none;margin:0;padding:0}
-i,.box p{margin:0;font-style:normal;font-size:15px;line-height:1.5;color:#2B3552;text-wrap:balance}
+i,.box p{margin:0;font-style:normal;font-size:15px;line-height:1.5;text-wrap:balance}
 .row{display:grid;align-items:center;gap:14px;border-radius:16px}
 .row:active{background:rgba(20,28,60,.06)}
 .go{width:9px;height:15px;fill:none;stroke:#2B3552;stroke-opacity:.45;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}[dir=ltr] .go{transform:scaleX(-1)}
@@ -40,9 +40,9 @@ i,.box p{margin:0;font-style:normal;font-size:15px;line-height:1.5;color:#2B3552
 #list .row{grid-template-columns:72px 1fr auto;padding:10px 0}
 #list img{order:-1;display:block;width:72px;height:72px;object-fit:cover;object-position:50% 38%;border-radius:17px}
 #list b{display:block;font-weight:700;font-size:17px;line-height:1.4;text-wrap:balance}
-#list .open{padding:6px 15px 7px;border-radius:99px;background:rgba(23,76,235,.13);color:#0F3CC4;font-weight:700;font-size:15px;line-height:1.3}
+#list .open{padding:6px 15px 7px;border-radius:99px;background:rgba(255,255,255,.88);box-shadow:0 0 0 .5px rgba(20,28,60,.10),0 4px 10px -5px rgba(20,28,60,.35);color:#0F3CC4;font-weight:700;font-size:15px;line-height:1.3}
 .reach .row{grid-template-columns:40px auto 1fr;min-height:58px;font-size:17px;line-height:1.3}
-.reach .row bdi{justify-self:end;font-size:16px;color:#2B3552}.reach .row .go{justify-self:end}
+.reach .row bdi{justify-self:end;font-size:16px}.reach .row .go{justify-self:end}
 .reach .row>svg:first-child{width:40px;height:40px;border-radius:11px;padding:9px;color:#fff;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .c1 .row>svg:first-child{background:linear-gradient(180deg,#2F7BF6,#174CEB)}.c2 .row>svg:first-child{background:linear-gradient(180deg,#A55BF5,#812CF0)}.c3 .row>svg:first-child{background:linear-gradient(180deg,#FF9D78,#E0558A)}
 li+li{position:relative}li+li:before{content:"";position:absolute;top:0;inset-inline:54px 0;height:1px;background:rgba(20,28,60,.12)}#list li+li:before{inset-inline-start:86px}
@@ -54,7 +54,7 @@ a:focus-visible{outline:3px solid var(--blue);outline-offset:6px;border-radius:6
  main{padding:0 max(7vw,60px)}
  h1{font-size:min(10vw,136px)}
  .name{padding-top:22px}
- .low{padding:138px 0 132px;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr) minmax(0,1.1fr);gap:20px;align-items:stretch}
+ .low{padding:118px 0 84px;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr) minmax(0,1.1fr);gap:20px;align-items:stretch}
  .box{padding:22px 22px 12px}h2{font-size:24px}
  .who{display:grid;align-items:center;padding:22px}.who .row{grid-template-columns:104px 1fr 9px;gap:18px}.who img{width:104px;height:104px}.who h2{font-size:24px}
  #list{margin-top:8px}#list .row{grid-template-columns:96px 1fr auto;gap:18px}#list img{width:96px;height:96px;border-radius:22px}#list b{font-size:18px}
@@ -109,9 +109,9 @@ const U=n=>gl.getUniformLocation(P,n),uR=U('R'),uD=U('D'),uC=U('C'),uM=U('mode')
 gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
 // the four ribbons of the logo: front (3 stops), back (3 stops), depth of the fold
 const COL={
- violet:['#6A35EE','#812CF0','#C06CF4','#4A22C8','#812CF0','#F0789A','#3A149C'],
+ violet:['#6A35EE','#812CF0','#C06CF4','#5F2BDC','#812CF0','#F0789A','#5320C4'],
  cyan:['#20CBE1','#4FD3E6','#8DE6D0','#1590DC','#20CBE1','#7BE0DC','#0C7CC8'],
- blue:['#174CEB','#2F6BF5','#5BB4F8','#0B2A9E','#174CEB','#20CBE1','#0B2390'],
+ blue:['#174CEB','#2F6BF5','#5BB4F8','#1238C4','#174CEB','#20CBE1','#1133BE'],
  peach:['#FFCBA4','#FF9D78','#F27C9C','#F27C9C','#FF9D78','#FFD2B0','#DE5F92']};
 for(const k in COL)COL[k]=new Float32Array(COL[k].flatMap(hex));
 const bump=(z,c,s)=>Math.exp(-((z-c)/s)*((z-c)/s));
@@ -137,9 +137,9 @@ function paths(){
  const lt=Math.min(...c.map(b=>b.t)),lb=Math.max(...c.map(b=>b.b));
  // one S from the logo to the foot of the page: the name in its upper opening, projects and contact in the lower one
  if(!big) return [
-  {rb:SRB,u:1,in:.95,out:3.4,p:[[lg.l-2,y+lg.h*.02],[W*.47,y-14],[W*.2,y+26],[W*.05,nm.t+(nm.b-nm.t)*.36],[W*.115,nm.b-2*k],[W*.45,nm.b+62*k],[W*.80,nm.b+124*k],[W*.93,lt+(lb-lt)*.40],[W*.86,lb-(lb-lt)*.10],[W*.58,lb+66*k],[W*.22,lb+96*k],[-W*.16,lb+56*k]]}];
+  {rb:SRB,u:1,in:.95,out:3.4,p:[[lg.l-2,y+lg.h*.02],[W*.47,y-14],[W*.2,y+26],[W*.05,nm.t+(nm.b-nm.t)*.36],[W*.115,nm.b-2*k],[W*.45,nm.b+62*k],[W*.80,nm.b+122*k],[W*.93,c[0].t+c[0].h*.86],[W*.80,c[1].t+c[1].h*.42],[W*.46,c[1].b-c[1].h*.10],[W*.15,c[2].t+c[2].h*.24],[W*.10,c[2].t+c[2].h*.60],[W*.34,lb-2*k],[W*.70,lb+56*k],[W*1.18,lb+62*k]]}];
  return [
-  {rb:SRB,u:1,in:1.2,out:3.4,p:[[lg.l-6,y],[W*.64,y-18],[W*.35,y+24],[W*.18,nm.t+(nm.b-nm.t)*.42],[W*.255,nm.b-6],[W*.52,nm.b+78],[W*.80,nm.b+156],[W*.925,lt+(lb-lt)*.60],[W*.84,lb+8],[W*.55,lb+46],[W*.25,lb+34],[-W*.05,lb-56]]},
+  {rb:SRB,u:1,in:1.2,out:3.4,p:[[lg.l-6,y],[W*.64,y-18],[W*.34,y+22],[W*.165,nm.t+(nm.b-nm.t)*.40],[W*.225,nm.b-26],[W*.50,nm.b+70],[W*.78,nm.b+128],[W*.935,lt+(lb-lt)*.34],[W*.905,lt+(lb-lt)*.80],[W*.72,lb-(lb-lt)*.12],[W*.52,lt+(lb-lt)*.62],[W*.32,lt+(lb-lt)*.52],[W*.14,lt+(lb-lt)*.66],[-W*.06,lb-(lb-lt)*.02]]},
   {rb:ERB,u:.86,in:.1,out:.1,p:[[W*.17,-130],[W*.075,-10],[W*.022,170],[-W*.004,380],[-W*.05,620]]},
   {rb:FRB,u:.8,in:.1,out:.1,p:[[W+e+u*.9,nm.t+10],[W+e+u*.15,nm.t+130],[W+e,nm.t+260],[W+e+u*.15,nm.b-40],[W+e+u*.9,nm.b+90]]}];
 }
