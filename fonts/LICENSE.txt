@@ -1,2 +1,2 @@
-Readex Pro, IBM Plex Sans Arabic and Archivo are licensed under the SIL Open Font License 1.1: https://openfontlicense.org
-The files here are subsets of the original fonts.
+Readex Pro is licensed under the SIL Open Font License 1.1: https://openfontlicense.org
+The files here are subsets of the original font.

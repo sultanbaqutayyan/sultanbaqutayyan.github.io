@@ -1,38 +1,177 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>سلطان باقطيان | Sultan Baqutayyan</title>
-<meta name="description" content="مشاريع سلطان باقطيان.">
-<meta name="color-scheme" content="dark"><meta name="theme-color" content="#121314">
-<link rel="canonical" href="https://sultanbaqutayyan.github.io/"><link rel="icon" type="image/png" href="sultan-icon.png"><link rel="apple-touch-icon" href="sultan-icon-180.png">
-<meta property="og:type" content="website"><meta property="og:url" content="https://sultanbaqutayyan.github.io/"><meta property="og:title" content="سلطان باقطيان"><meta property="og:description" content="مشاريع سلطان باقطيان.">
+<meta name="description" content="مشاريع سلطان باقطيان وطرق التواصل معه.">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://sultanbaqutayyan.github.io/">
+<link rel="icon" type="image/png" href="sultan-icon.png"><link rel="apple-touch-icon" href="sultan-icon-180.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://sultanbaqutayyan.github.io/">
+<meta property="og:title" content="سلطان باقطيان"><meta property="og:description" content="مشاريعي وطرق التواصل معي.">
+<meta property="og:image" content="https://sultanbaqutayyan.github.io/share-home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="font" type="font/woff2" href="fonts/readex-700.woff2" crossorigin>
 <style>
-@font-face{font-family:"Readex Pro";font-weight:600;font-display:swap;src:url(fonts/readex-600.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:url(fonts/plex-400.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:url(fonts/plex-600.woff2) format("woff2")}
-@font-face{font-family:"Archivo";font-weight:500;font-display:swap;src:url(fonts/archivo-500.woff2) format("woff2")}
-:root{color-scheme:dark}html{background:#121314;-webkit-text-size-adjust:100%;text-size-adjust:100%}*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-body{margin:0;color:#F2F2F0;font:400 17px/1.6 "IBM Plex Sans Arabic","SF Arabic",Tahoma,sans-serif;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-header{padding:16px 20px 0}.logo{display:block;width:124px;height:auto;border-radius:14px}
-main{max-width:720px;margin:0 auto;padding:30px 20px 48px}
-/* where there is room beside the list, the logo stands in the corner of the page itself */
-@media(min-width:1180px){header{position:absolute;top:0;right:0;padding:28px 32px}.logo{width:150px}main{padding-top:clamp(56px,11vh,110px)}}
-[lang=en]{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-weight:500}
-h1{margin:0;font:600 clamp(34px,9vw,56px)/1.35 "Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif}
-.en{margin:2px 0 0;color:#A8AAAD;font-size:19px;text-align:right}
-h2{margin:48px 0 12px;font:600 18px/1.4 "IBM Plex Sans Arabic",Tahoma,sans-serif;color:#A8AAAD}
-ul{list-style:none;margin:0;padding:0;border-top:1px solid #303235}
-li a{display:grid;grid-template-columns:72px 1fr 10px;gap:18px;align-items:center;padding:18px 4px;border-bottom:1px solid #303235;color:inherit;text-decoration:none}
-li img{display:block;width:72px;height:128px;object-fit:cover;border-radius:6px;background:#222}
-li b{display:block;font-size:20px;line-height:1.45;text-wrap:balance}li i{display:block;font-style:normal;color:#A8AAAD;font-size:15px;text-align:right}li small{display:block;margin-top:8px;font-size:15px;color:#A8AAAD}
-li svg{color:#A8AAAD}li a:active{background:#1C1E20}@media(hover:hover){li a:hover{background:#1C1E20}}
-a:focus-visible{outline:3px solid #F2F2F0;outline-offset:-3px}
+@font-face{font-family:"Readex Pro";font-weight:500;font-display:swap;src:url(fonts/readex-500.woff2) format("woff2")}
+@font-face{font-family:"Readex Pro";font-weight:700;font-display:swap;src:url(fonts/readex-700.woff2) format("woff2")}
+/* white ground, navy lettering and the four ribbon colours, all taken from the Sultan Studio logo */
+:root{color-scheme:light;--ink:#141C33;--soft:#525D7E;--blue:#174CEB;--cyan:#20CBE1;--violet:#812CF0;--peach:#FF9D78}
+html{background:#fff;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;position:relative;color:var(--ink);font:500 17px/1.6 "Readex Pro","SF Arabic",Tahoma,sans-serif;overflow-x:hidden}
+#ribbon{position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+a{color:inherit;text-decoration:none}
+header{padding:max(14px,env(safe-area-inset-top)) 16px 0}
+.logo{display:block;width:116px;height:auto}
+main{padding:0 20px}
+h1{margin:0;font-weight:700;font-size:clamp(56px,17.6vw,176px);line-height:1.14}h1 span{display:block}
+.latin{margin:8px 0 0;font-size:clamp(18px,5.3vw,34px);line-height:1.3;color:var(--soft);text-align:right}
+.name{padding-top:38px}
+h2{margin:0;font-weight:700;font-size:clamp(27px,7.4vw,56px);line-height:1.3}
+.work{padding-top:max(214px,55vw)}
+.work>*{width:79%;margin-inline-start:auto}
+#list{list-style:none;padding:0;margin-block:14px 0;display:grid;gap:64px}
+#list a{display:block}#list img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px;margin-top:18px}
+#list b{display:block;font-weight:700;font-size:clamp(20px,5.5vw,34px);line-height:1.4;text-wrap:balance}#list i{display:block;font-style:normal;color:var(--soft)}
+.reach{padding:max(226px,58vw) 0 max(270px,70vw)}
+.reach ul{list-style:none;margin:12px 0 0;padding:0}
+.reach a{display:inline-flex;align-items:center;min-height:62px;font-size:clamp(23px,6.8vw,46px);line-height:1.25}
+.reach a span,#list b span{background:linear-gradient(90deg,var(--violet),var(--blue) 40%,var(--cyan) 75%,var(--peach)) 0 100%/100% 0 no-repeat;padding-bottom:4px;transition:background-size .25s}
+.reach a:active span,#list a:active b span,a:focus-visible span{background-size:100% 4px}
+@media(hover:hover){.reach a:hover span,#list a:hover b span{background-size:100% 4px}}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:6px;border-radius:6px}
+@media(min-width:900px){
+ header{padding:26px 34px 0}.logo{width:156px}
+ main{padding:0 max(7vw,60px)}
+ h1{font-size:min(12.4vw,176px)}
+ .name{padding-top:54px}
+ .work{padding-top:374px}
+ .work>*{width:auto;margin-inline:21vw 0}#list{gap:88px;margin-top:26px}
+ #list a{display:grid;grid-template-columns:1fr min(38vw,520px);column-gap:56px;align-items:center}#list img{margin:0}#list i{font-size:20px;margin-top:6px}
+ .reach{padding:300px 0 370px}.reach li{margin-top:4px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* a phone without WebGL still gets the colours at the edges */
+.flat{background:radial-gradient(60vw 40vw at 0 12%,#20CBE155,#fff0),radial-gradient(60vw 50vw at 100% 45%,#812CF04d,#fff0),radial-gradient(90vw 40vw at 20% 100%,#FF9D7866,#fff0),radial-gradient(70vw 40vw at 100% 100%,#174CEB4d,#fff0)}
 </style></head><body>
+<canvas id="ribbon" aria-hidden="true"></canvas>
 <header><img class="logo" src="sultan-studio.webp" alt="Sultan Studio" width="480" height="485"></header>
 <main>
-<h1>سلطان باقطيان</h1><p class="en" lang="en" dir="ltr">Sultan Baqutayyan</p>
-<h2>المشاريع</h2>
-<ul>
-<li><a href="satco-project/"><img src="satco-project/poster.jpg" alt="" width="72" height="128" loading="lazy"><span><b>فيلم ساتكو التعريفي 2026</b><i lang="en" dir="ltr">SATCO corporate film 2026</i><small>فيلم مجسّم بالعربية والإنجليزية</small></span><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M8.5 1.5L2 8l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></li>
-</ul>
+<section class="name"><h1><span>سلطان</span> <span>باقطيان</span></h1><p class="latin" lang="en" dir="ltr">Sultan Baqutayyan</p></section>
+<section class="work"><h2>المشاريع</h2>
+<ul id="list"><li><a href="satco-project/"><div><b><span>فيلم ساتكو التعريفي 2026</span></b><i>بالعربية والإنجليزية</i></div><img src="satco-project/cover.jpg" alt="" width="900" height="1125" loading="lazy"></a></li></ul></section>
+<section class="reach"><h2>تواصل معي</h2><ul>
+<li><a href="https://www.linkedin.com/in/sultan-abdullah-1b028878/" target="_blank" rel="noopener me"><span>لينكدإن</span></a></li>
+<li hidden><a data-c="mailto:|c3VsdGFuQGhvdG1haWwuc2s="></a></li>
+<li hidden><a data-c="tel:|Kzk2NiA1MCAxNTcgMTQwMA=="></a></li>
+</ul></section>
 </main>
+<script>
+// the address and the number are put together here, so that simple mail harvesters do not collect them
+document.querySelectorAll('[data-c]').forEach(a=>{const [k,v]=a.dataset.c.split('|'),t=atob(v),s=document.createElement('span');a.href=k+t.replace(/ /g,'');s.dir='ltr';s.textContent=t;a.append(s);a.parentNode.hidden=false});
+// the projects come from projects.json: add a line there and it appears here
+{const list=document.getElementById('list'),x=s=>String(s||'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+fetch('projects.json',{cache:'no-cache'}).then(r=>r.json()).then(p=>{const h=p.map(p=>`<li><a href="${x(p.folder)}/"><div><b><span>${x(p.title)}</span></b><i>${x(p.note)}</i></div><img src="${x(p.folder)}/${x(p.cover||'cover.jpg')}" alt="" width="900" height="1125" loading="lazy"></a></li>`).join('');if(h!==list.innerHTML.trim())list.innerHTML=h}).catch(()=>{})}
+(()=>{
+const cv=document.getElementById('ribbon'), gl=cv.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true}); if(!gl){document.body.classList.add('flat');return}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches, hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+const VS=`#version 300 es
+in vec2 p;in vec4 q;in float a;uniform vec2 R,D;out float v,s,phi,hw,al;void main(){v=q.x;s=q.y;phi=q.z;hw=q.w;al=a;vec2 c=(p+D)/R*2.-1.;gl_Position=vec4(c.x,-c.y,0,1);}`;
+const FS=`#version 300 es
+precision highp float;in float v,s,phi,hw,al;uniform vec3 C[7];uniform float mode;out vec4 o;
+vec3 g(vec3 a,vec3 b,vec3 c,float t){return t<.5?mix(a,b,smoothstep(0.,1.,t*2.)):mix(b,c,smoothstep(0.,1.,t*2.-1.));}
+void main(){
+ if(mode>.5){float a=pow(max(0.,1.-abs(v)),1.5)*.20*min(1.,abs(hw)/16.)*al;o=vec4(vec3(.06,.09,.28)*a,a);return;}
+ float bend=phi+v*.6;vec3 n=vec3(0,sin(bend),cos(bend));if(n.z<0.)n=-n;
+ vec3 b=cos(phi)>0.?g(C[0],C[1],C[2],s):g(C[3],C[4],C[5],s);
+ float l=clamp(dot(n,normalize(vec3(0,-.42,.9))),0.,1.);
+ vec3 c=mix(C[6],b,smoothstep(.12,.78,l));c=mix(c,mix(b,vec3(1),.62),smoothstep(.93,1.,l)*.42);
+ float px=(1.-abs(v))*abs(hw),e=smoothstep(2.,.5,px);c=mix(c,vec3(1),e*.55);
+ o=vec4(c,1.)*al;
+}`;
+const sh=(t,x)=>{const k=gl.createShader(t);gl.shaderSource(k,x);gl.compileShader(k);if(!gl.getShaderParameter(k,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(k));return k};
+const P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,VS));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(P);gl.useProgram(P);
+const U=n=>gl.getUniformLocation(P,n),uR=U('R'),uD=U('D'),uC=U('C'),uM=U('mode');gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+[['p',2,0],['q',4,8],['a',1,24]].forEach(([n,c,o])=>{const k=gl.getAttribLocation(P,n);gl.enableVertexAttribArray(k);gl.vertexAttribPointer(k,c,gl.FLOAT,false,28,o)});
+gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+// the four ribbons of the logo: front (3 stops), back (3 stops), depth of the fold
+const COL={
+ violet:['#6A35EE','#812CF0','#C06CF4','#4A22C8','#812CF0','#F0789A','#3A149C'],
+ cyan:['#20CBE1','#4FD3E6','#8DE6D0','#1590DC','#20CBE1','#7BE0DC','#0C7CC8'],
+ blue:['#174CEB','#2F6BF5','#5BB4F8','#0B2A9E','#174CEB','#20CBE1','#0B2390'],
+ peach:['#FFCBA4','#FF9D78','#F27C9C','#F27C9C','#FF9D78','#FFD2B0','#DE5F92']};
+for(const k in COL)COL[k]=new Float32Array(COL[k].flatMap(hex));
+const bump=(z,c,s)=>Math.exp(-((z-c)/s)*((z-c)/s));
+// o offset, f crossing rate, p phase, w width, tw twist, q start angle, env width along the way (0..1)
+const SRB=[
+ {k:'violet',o:1.05,f:.95,p:2.6,w:1.0,tw:.9,q:.7,env:z=>.16+.84*bump(z,.70,.27)},
+ {k:'peach',o:1.0,f:1.05,p:.2,w:.72,tw:1.2,q:.5,env:z=>.12+.88*bump(z,.11,.10)+.88*bump(z,.88,.14)},
+ {k:'cyan',o:.85,f:.9,p:4.6,w:1.0,tw:.8,q:-.4,env:z=>.2+.8*bump(z,.46,.27)},
+ {k:'blue',o:.9,f:.85,p:1.2,w:1.02,tw:.85,q:-.7,env:z=>.14+.86*bump(z,.27,.21)}];
+const WRB=[
+ {k:'peach',o:1.0,f:1.0,p:1.0,w:.8,tw:1.1,q:.3,env:z=>.35+.65*bump(z,.15,.3)},
+ {k:'cyan',o:1.0,f:.9,p:3.4,w:1.0,tw:.9,q:-.3,env:z=>.35+.65*bump(z,.45,.3)},
+ {k:'violet',o:.9,f:1.0,p:5.2,w:1.0,tw:.9,q:.6,env:z=>.3+.7*bump(z,.9,.32)},
+ {k:'blue',o:.9,f:.8,p:.2,w:.9,tw:.8,q:-.6,env:z=>.3+.7*bump(z,.65,.26)}];
+// what looks in from the two edges of a wide screen
+const ERB=[
+ {k:'violet',o:.9,f:1.2,p:.6,w:1.0,tw:.9,q:.5,env:z=>.45+.55*bump(z,.7,.4)},
+ {k:'peach',o:1.0,f:1.0,p:3.0,w:.95,tw:1.0,q:-.3,env:z=>.45+.55*bump(z,.3,.4)},
+ {k:'cyan',o:.9,f:1.1,p:5.0,w:.8,tw:.8,q:-.6,env:z=>.4+.6*bump(z,.6,.3)}];
+const FRB=[
+ {k:'cyan',o:.8,f:1.0,p:1.4,w:.8,tw:.9,q:.4,env:z=>.6},
+ {k:'peach',o:1.0,f:1.1,p:4.0,w:.95,tw:1.0,q:-.2,env:z=>.45+.55*bump(z,.5,.4)},
+ {k:'violet',o:.8,f:.9,p:5.6,w:.6,tw:.9,q:.8,env:z=>.6}];
+let W,H,dpr,unit,B=[];
+const box=e=>{const r=e.getBoundingClientRect();return {l:r.left,r:r.right,t:r.top+scrollY,b:r.bottom+scrollY,w:r.width,h:r.height}}, $=s=>document.querySelector(s);
+function paths(){
+ const lg=box($('.logo')),nm=box($('.name')),fm=box($('#list')),im=fm,rc=box($('.reach h2')),y=(lg.t+lg.b)/2,big=W>=900,k=unit/36.66,u=unit*.8,e=Math.max(u*.5,u*1.62-W*.07+8);
+ if(!big) return [
+  {rb:SRB,u:1,in:.95,out:3,p:[[lg.l-2,y+lg.h*.02],[W*.47,y-16],[W*.2,y+30],[W*.05,nm.t+(nm.b-nm.t)*.42],[W*.125,nm.b+8*k],[W*.46,nm.b+80*k],[W*.87,nm.b+156*k],[W*.985,im.t+im.h*.42],[W*.94,im.b+14*k],[W*.62,fm.b+96*k],[W*.18,fm.b+132*k],[-W*.35,fm.b+100*k]]},
+  {rb:WRB,u:1.05,in:.1,out:.1,p:[[-W*.3,H-226*k],[-W*.02,H-160*k],[W*.3,H-68*k],[W*.66,H-74*k],[W*.98,H-164*k],[W*1.25,H-290*k]]}];
+ return [
+  {rb:SRB,u:1,in:1.2,out:3,p:[[lg.l-6,y],[W*.64,y-20],[W*.34,y+26],[W*.175,nm.t+(nm.b-nm.t)*.46],[W*.255,nm.b+44],[W*.52,nm.b+142],[W*.80,nm.b+232],[W*.915,fm.t+(fm.b-fm.t)*.5],[W*.82,fm.b+34],[W*.52,fm.b+132],[W*.2,fm.b+190],[-W*.12,fm.b+330]]},
+  {rb:WRB,u:1.1,in:.1,out:.1,p:[[-W*.1,H-70],[W*.12,H-130],[W*.38,H-104],[W*.66,H-60],[W*.9,H-108],[W*1.08,H-280]]},
+  {rb:ERB,u:.86,in:.1,out:.1,p:[[W*.17,-130],[W*.075,-10],[W*.022,170],[-W*.004,380],[-W*.05,620]]},
+  {rb:FRB,u:.8,in:.1,out:.1,p:[[W+e+u*.9,nm.t+10],[W+e+u*.15,nm.t+150],[W+e,nm.t+320],[W+e+u*.15,nm.b+10],[W+e+u*.9,nm.b+150]]}];
+}
+function spine(p){
+ const q=[p[0],...p,p[p.length-1]],raw=[];
+ for(let i=1;i<q.length-2;i++)for(let j=0;j<40;j++){const t=j/40,a=q[i-1],b=q[i],c=q[i+1],d=q[i+2];raw.push([0,1].map(k=>.5*((2*b[k])+(-a[k]+c[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t*t+(-a[k]+3*b[k]-3*c[k]+d[k])*t*t*t)))}
+ for(let r=0;r<60;r++)for(let i=1;i<raw.length-1;i++){raw[i][0]=(raw[i-1][0]+2*raw[i][0]+raw[i+1][0])/4;raw[i][1]=(raw[i-1][1]+2*raw[i][1]+raw[i+1][1])/4}
+ const cum=[0];for(let i=1;i<raw.length;i++)cum[i]=cum[i-1]+Math.hypot(raw[i][0]-raw[i-1][0],raw[i][1]-raw[i-1][1]);
+ const L=cum[cum.length-1],N=Math.min(560,Math.round(L/4)),S=[];let j=0;
+ for(let i=0;i<=N;i++){const d=L*i/N;while(j<cum.length-2&&cum[j+1]<d)j++;const f=(d-cum[j])/(cum[j+1]-cum[j]||1);S.push([raw[j][0]+(raw[j+1][0]-raw[j][0])*f,raw[j][1]+(raw[j+1][1]-raw[j][1])*f])}
+ for(let i=0;i<=N;i++){const a=S[Math.max(0,i-2)],b=S[Math.min(N,i+2)],x=b[0]-a[0],y=b[1]-a[1],m=Math.hypot(x,y)||1;S[i][2]=-y/m;S[i][3]=x/m}
+ return {S,L,N};
+}
+function build(force){
+ const w=document.documentElement.clientWidth,h=document.body.scrollHeight;if(!force&&w===W&&h===H)return;W=w;H=h;dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(6e6/(W*H)),4096/H);
+ cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height);unit=Math.min(96,Math.max(34,W*.094));
+ B=paths().map(b=>({...b,...spine(b.p),D:null}));B.forEach(b=>b.D=new Float32Array((b.N+1)*14));
+}
+const cl=x=>x<0?0:x>1?1:x, tri=x=>{x=x-Math.floor(x);return x>.5?2-2*x:2*x};
+function strip(b,r,t,grow,wide){
+ const {S,L,N,D}=b,un=unit*b.u,n=L/(un*11);let k=0;
+ for(let i=0;i<=N;i++){const z=i/N,c=S[i],a=z*L/un,e=Math.sin(Math.PI/2*Math.min(cl(a/(b.in*3.2)),cl((L/un-a)/(b.out*2))))*cl((grow-z)*9);
+  const ph=r.q+z*n*r.tw*2.0+t*.15*r.tw+Math.sin(z*n*1.3+t*.2+r.p)*.5,off=Math.sin(z*n*r.f*1.4+r.p+t*.1)*r.o*un*.62*(.35+.65*e),hw=r.w*un*r.env(z)*e*Math.cos(ph)*wide,s=tri(z*n*.3+r.p);
+  for(const v of [-1,1]){D[k++]=c[0]+c[2]*(off+v*hw);D[k++]=c[1]+c[3]*(off+v*hw);D[k++]=v;D[k++]=s;D[k++]=ph;D[k++]=hw;D[k++]=1}
+ }
+ gl.bufferData(gl.ARRAY_BUFFER,D,gl.DYNAMIC_DRAW);
+}
+function draw(t,grow){
+ gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform2f(uR,W,H);
+ for(const b of B)for(const r of b.rb){const m=(b.N+1)*2;
+  strip(b,r,t,grow,1.6);gl.uniform1f(uM,1);gl.uniform2f(uD,unit*.03,unit*.15);gl.drawArrays(gl.TRIANGLE_STRIP,0,m);
+  strip(b,r,t,grow,1);gl.uniform1f(uM,0);gl.uniform2f(uD,0,0);gl.uniform3fv(uC,COL[r.k]);gl.drawArrays(gl.TRIANGLE_STRIP,0,m)}
+}
+window.__draw=(t,g)=>{build(1);draw(t,g)};
+let run=0;
+const start=()=>{build(1);if(still||window.__static){draw(4,2);return}
+ // the S is drawn from the logo down, then the ribbons keep turning slowly; scrolling turns them faster
+ const t0=performance.now();let last=0,y=scrollY,turn=0;
+ const f=n=>{requestAnimationFrame(f);const t=(n-t0)/1000,moved=Math.abs(scrollY-y);if(t>3&&moved<1&&n-last<31)return;turn+=Math.min(60,moved)*.0045;y=scrollY;last=n;const g=Math.min(1,t/2.3);draw(4+t+turn,1.14*(1-Math.pow(1-g,3)))};requestAnimationFrame(f)};
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{start();new ResizeObserver(()=>{const w=W,h=H;build();if((w!==W||h!==H)&&(still||window.__static))draw(4,2)}).observe(document.body)});
+})();
+
+</script>
 </body></html>
