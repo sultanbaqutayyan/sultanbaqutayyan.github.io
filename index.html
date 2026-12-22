@@ -20,12 +20,13 @@ html{background:#fff;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;position:relative;color:var(--ink);font:500 17px/1.6 "Readex Pro","SF Arabic",Tahoma,sans-serif;overflow-x:hidden}
 #ribbon{position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 a{color:inherit;text-decoration:none}
-header{padding:max(12px,env(safe-area-inset-top)) 16px 0}
+header{direction:rtl;display:flex;justify-content:space-between;align-items:flex-start;padding:max(12px,env(safe-area-inset-top)) 16px 0}
+.lang{display:inline-flex;align-items:center;min-height:44px;padding:0 19px;border-radius:99px;color:#0F3CC4;font-size:17px;line-height:1.2;background:linear-gradient(155deg,rgba(255,255,255,.80),rgba(250,251,255,.66) 55%,rgba(255,255,255,.72));-webkit-backdrop-filter:blur(5px) saturate(1.4) brightness(1.08);backdrop-filter:blur(5px) saturate(1.4) brightness(1.08);box-shadow:inset 0 1px 1px #fff,inset 0 0 0 1px rgba(255,255,255,.6),0 0 0 .5px rgba(20,28,60,.20),0 12px 26px -14px rgba(20,28,60,.45)}.lang:active{background:rgba(255,255,255,.9)}
 .logo{display:block;width:104px;height:auto}
 main{padding:0 20px}
 h1{margin:0;font-weight:700;font-size:clamp(54px,17.2vw,150px);line-height:1.12}h1 span{display:block}
 .latin{margin:6px 0 0;font-size:clamp(18px,5vw,30px);line-height:1.3;color:var(--soft);text-align:right}
-.name{padding-top:26px}
+.name{padding-top:26px;text-align:right}[dir=ltr] h1{font-size:clamp(38px,12.1vw,112px);line-height:1.14}
 /* every section stands in a clear glass box, ordered like an iPhone screen, and the ribbons of the logo show through */
 .low{padding:max(130px,33.5vw) 0 max(128px,33vw);display:grid;gap:14px}
 .box{border-radius:26px;padding:16px 16px 8px;background:linear-gradient(155deg,rgba(255,255,255,.56),rgba(250,251,255,.41) 55%,rgba(255,255,255,.48));-webkit-backdrop-filter:blur(5px) saturate(1.4) brightness(1.08);backdrop-filter:blur(5px) saturate(1.4) brightness(1.08);box-shadow:inset 0 1px 1px #fff,inset 1px 1px 0 rgba(255,255,255,.85),inset -1px -1px 0 rgba(255,255,255,.55),inset 0 14px 22px -16px rgba(255,255,255,.95),0 0 0 .5px rgba(20,28,60,.20),0 20px 44px -20px rgba(20,28,60,.42)}
@@ -52,7 +53,7 @@ a:focus-visible{outline:3px solid var(--blue);outline-offset:6px;border-radius:6
 @media(min-width:900px){
  header{padding:22px 34px 0}.logo{width:140px}
  main{padding:0 max(7vw,60px)}
- h1{font-size:min(10vw,136px)}
+ h1{font-size:min(10vw,136px)}[dir=ltr] h1{font-size:min(8vw,112px)}
  .name{padding-top:22px}
  .low{padding:118px 0 84px;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr) minmax(0,1.1fr);gap:20px;align-items:stretch}
  .box{padding:22px 22px 12px}h2{font-size:24px}
@@ -65,26 +66,32 @@ a:focus-visible{outline:3px solid var(--blue);outline-offset:6px;border-radius:6
 .flat{background:radial-gradient(60vw 40vw at 0 12%,#20CBE155,#fff0),radial-gradient(60vw 50vw at 100% 45%,#812CF04d,#fff0),radial-gradient(90vw 40vw at 20% 100%,#FF9D7866,#fff0),radial-gradient(70vw 40vw at 100% 100%,#174CEB4d,#fff0)}
 </style></head><body>
 <canvas id="ribbon" aria-hidden="true"></canvas>
-<header><img class="logo" src="sultan-studio.webp" alt="Sultan Studio" width="480" height="485"></header>
+<header><img class="logo" src="sultan-studio.webp" alt="Sultan Studio" width="480" height="485"><a class="lang" id="lang" href="#en" lang="en">English</a></header>
 <main>
-<section class="name"><h1><span>سلطان</span> <span>باقطيان</span></h1><p class="latin" lang="en" dir="ltr">Sultan Baqutayyan</p></section>
+<section class="name"><h1><span data-t="first">سلطان</span> <span data-t="last">باقطيان</span></h1><p class="latin" id="other" lang="en" dir="ltr">Sultan Baqutayyan</p></section>
 <div class="low">
-<section class="box who"><a class="row" href="about/"><img src="about/face.jpg" alt="" width="264" height="264"><div><h2>نبذة عني</h2><p>مطوّر أعمال ومدير مكاتب رؤساء تنفيذيين</p></div><svg class="go" viewBox="0 0 9 15" aria-hidden="true"><path d="M7.5 1.5l-6 6 6 6"/></svg></a></section>
-<section class="box"><h2>المشاريع</h2>
+<section class="box who"><a class="row" id="who" href="about/"><img src="about/face.jpg" alt="" width="264" height="264"><div><h2 data-t="about">نبذة عني</h2><p data-t="job">مطوّر أعمال ومدير مكاتب رؤساء تنفيذيين</p></div><svg class="go" viewBox="0 0 9 15" aria-hidden="true"><path d="M7.5 1.5l-6 6 6 6"/></svg></a></section>
+<section class="box"><h2 data-t="work">المشاريع</h2>
 <ul id="list"><li><a class="row" href="satco-project/"><div><b>فيلم ساتكو التعريفي 2026</b><i>بالعربية والإنجليزية</i></div><span class="open">عرض</span><img src="satco-project/cover.jpg" alt="" width="900" height="1125" loading="lazy"></a></li></ul></section>
-<section class="box reach"><h2>تواصل معي</h2><ul>
-<li class="c1"><a href="https://www.linkedin.com/in/sultan-baqutayyan-1b028878/" target="_blank" rel="noopener me" class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><circle cx="8.6" cy="10" r="2.1"/><path d="M5.4 16.2c.4-2 1.6-3 3.2-3s2.8 1 3.2 3M15 9.5h3.5M15 13h3.5"/></svg><span>لينكدإن</span><svg class="go" viewBox="0 0 9 15" aria-hidden="true"><path d="M7.5 1.5l-6 6 6 6"/></svg></a></li>
-<li class="c2" hidden><a class="row" data-c="mailto:|c3VsdGFuQGhvdG1haWwuc2s="><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3.5 7l8.5 6.2L20.5 7"/></svg><span>الإيميل</span></a></li>
-<li class="c3" hidden><a class="row" data-c="tel:|Kzk2NiA1MCAxNTcgMTQwMA=="><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 3.2l2.3.5c.5.1.8.5.9 1l.5 2.7c.1.5-.1.9-.5 1.2L8.7 9.9c1.2 2.4 3 4.2 5.4 5.4l1.3-1.7c.3-.4.7-.6 1.2-.5l2.7.5c.5.1.9.5 1 .9l.5 2.3c.1.6-.2 1.2-.8 1.4-1 .4-2.1.6-3.2.5C9.7 18 6 14.3 5.3 7.2c-.1-1.1.1-2.2.5-3.2.2-.6.8-.9 1.4-.8z"/></svg><span>الجوال</span></a></li>
+<section class="box reach"><h2 data-t="reach">تواصل معي</h2><ul>
+<li class="c1"><a href="https://www.linkedin.com/in/sultan-baqutayyan-1b028878/" target="_blank" rel="noopener me" class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><circle cx="8.6" cy="10" r="2.1"/><path d="M5.4 16.2c.4-2 1.6-3 3.2-3s2.8 1 3.2 3M15 9.5h3.5M15 13h3.5"/></svg><span data-t="li">لينكدإن</span><svg class="go" viewBox="0 0 9 15" aria-hidden="true"><path d="M7.5 1.5l-6 6 6 6"/></svg></a></li>
+<li class="c2" hidden><a class="row" data-c="mailto:|c3VsdGFuQGhvdG1haWwuc2s="><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3.5 7l8.5 6.2L20.5 7"/></svg><span data-t="mail">الإيميل</span></a></li>
+<li class="c3" hidden><a class="row" data-c="tel:|Kzk2NiA1MCAxNTcgMTQwMA=="><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 3.2l2.3.5c.5.1.8.5.9 1l.5 2.7c.1.5-.1.9-.5 1.2L8.7 9.9c1.2 2.4 3 4.2 5.4 5.4l1.3-1.7c.3-.4.7-.6 1.2-.5l2.7.5c.5.1.9.5 1 .9l.5 2.3c.1.6-.2 1.2-.8 1.4-1 .4-2.1.6-3.2.5C9.7 18 6 14.3 5.3 7.2c-.1-1.1.1-2.2.5-3.2.2-.6.8-.9 1.4-.8z"/></svg><span data-t="call">الجوال</span></a></li>
 </ul></section>
 </div>
 </main>
 <script>
 // the address and the number are put together here, so that simple mail harvesters do not collect them
 document.querySelectorAll('[data-c]').forEach(a=>{const [k,v]=a.dataset.c.split('|'),t=atob(v),s=document.createElement('bdi');a.href=k+t.replace(/ /g,'');s.dir='ltr';s.textContent=t;a.append(s);a.parentNode.hidden=false});
-// the projects come from projects.json: add a line there and it appears here
-{const list=document.getElementById('list'),x=s=>String(s||'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-fetch('projects.json',{cache:'no-cache'}).then(r=>r.json()).then(p=>{const h=p.map(p=>`<li><a class="row" href="${x(p.folder)}/"><div><b>${x(p.title)}</b><i>${x(p.note)}</i></div><span class="open">عرض</span><img src="${x(p.folder)}/${x(p.cover||'cover.jpg')}" alt="" width="900" height="1125" loading="lazy"></a></li>`).join('');if(h!==list.innerHTML.trim())list.innerHTML=h}).catch(()=>{})}
+// two languages in one page: #en is English. The projects come from projects.json: add an entry there and it appears here in both
+{const EN={first:'Sultan',last:'Baqutayyan',about:'About me',job:'Business developer and manager of CEO offices',work:'Projects',reach:'Contact',li:'LinkedIn',mail:'Email',call:'Phone'},AR={},
+el=[...document.querySelectorAll('[data-t]')],$=i=>document.getElementById(i),list=$('list'),x=s=>String(s||'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+el.forEach(e=>AR[e.dataset.t]=e.textContent);let P=[{"folder": "satco-project", "title": "فيلم ساتكو التعريفي 2026", "note": "بالعربية والإنجليزية", "title_en": "SATCO corporate film 2026", "note_en": "Arabic and English", "cover": "cover.jpg"}];
+const show=()=>{const en=location.hash==='#en',d=document.documentElement,T=en?EN:AR,go=en?'#en':'';d.lang=en?'en':'ar';d.dir=en?'ltr':'rtl';el.forEach(e=>e.textContent=T[e.dataset.t]);
+$('who').href='about/'+go;const o=$('other'),g=$('lang');o.textContent=en?'سلطان باقطيان':'Sultan Baqutayyan';o.lang=en?'ar':'en';o.dir=en?'rtl':'ltr';g.textContent=en?'العربية':'English';g.href=en?'#ar':'#en';g.lang=en?'ar':'en';
+document.title=en?'Sultan Baqutayyan | سلطان باقطيان':'سلطان باقطيان | Sultan Baqutayyan';
+const h=P.map(p=>`<li><a class="row" href="${x(p.folder)}/${go}"><div><b>${x(en&&p.title_en||p.title)}</b><i>${x(en&&p.title_en?p.note_en:p.note)}</i></div><span class="open">${en?'View':'عرض'}</span><img src="${x(p.folder)}/${x(p.cover||'cover.jpg')}" alt="" width="900" height="1125" loading="lazy"></a></li>`).join('');if(h!==list.innerHTML.trim())list.innerHTML=h;window.__turn&&window.__turn()};
+addEventListener('hashchange',show);show();fetch('projects.json',{cache:'no-cache'}).then(r=>r.json()).then(p=>{P=p;show()}).catch(()=>{})}
 (()=>{
 const cv=document.getElementById('ribbon'), gl=cv.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true}); if(!gl){document.body.classList.add('flat');return}
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches, hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
