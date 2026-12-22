@@ -107,7 +107,7 @@ for(const l of ['ar','en']){
   const v=document.getElementById('v-'+l), stage=v.querySelector('.stage'), f=film[l]={vid:null};
   f.play=(at,full)=>{
     if(!f.vid){
-      const x=f.vid=document.createElement('video'); x.controls=true; x.preload='auto'; x.poster='poster.jpg'; x.src=(l==='en'?'film/satco-film-en.mp4':'film/stream-ar.mp4')+(at?'#t='+at:'');
+      const x=f.vid=document.createElement('video'); x.controls=true; x.preload='auto'; x.poster='poster.jpg'; x.src='film/stream-'+l+'.mp4'+(at?'#t='+at:'');
       if(!(phone&&iphone)) x.playsInline=true;   // on an iPhone the film then fills the screen by itself
       x.addEventListener('ended',()=>{if(document.fullscreenElement===x) document.exitFullscreen(); else if(x.webkitDisplayingFullscreen) x.webkitExitFullscreen();});
       stage.appendChild(x); v.querySelector('.play').hidden=true;
