@@ -26,34 +26,39 @@ main{padding:0 20px}
 h1{margin:0;font-weight:700;font-size:clamp(54px,17.2vw,150px);line-height:1.12}h1 span{display:block}
 .latin{margin:6px 0 0;font-size:clamp(18px,5vw,30px);line-height:1.3;color:var(--soft);text-align:right}
 .name{padding-top:26px}
-.me{display:inline-flex;align-items:center;min-height:48px;margin-top:6px;font-weight:700;font-size:clamp(19px,5.2vw,26px)}
-.me span{background-size:100% 3px}
-/* projects and contact share the lower opening of the S */
-.low{width:80%;margin-inline-start:auto;padding:max(156px,40vw) 0 max(168px,43vw);display:grid;gap:26px}
-h2{margin:0;font-weight:700;font-size:clamp(24px,6.4vw,38px);line-height:1.3}
+/* every section stands in a clear glass box, ordered like an iPhone screen, and the ribbons of the logo show through */
+.low{padding:max(130px,33.5vw) 0 max(128px,33vw);display:grid;gap:14px}
+.box{border-radius:26px;padding:16px 16px 8px;background:linear-gradient(155deg,rgba(255,255,255,.62),rgba(255,255,255,.40));-webkit-backdrop-filter:blur(12px) saturate(1.45);backdrop-filter:blur(12px) saturate(1.45);box-shadow:inset 0 1px 1px rgba(255,255,255,1),inset 0 0 0 1px rgba(255,255,255,.62),inset 0 -8px 18px -12px rgba(255,255,255,.9),0 0 0 .5px rgba(20,28,60,.13),0 18px 40px -20px rgba(20,28,60,.34)}
+@supports(corner-shape:squircle){.box{border-radius:44px;corner-shape:squircle}}
+h2{margin:0;font-weight:700;font-size:22px;line-height:1.35}
 ul{list-style:none;margin:0;padding:0}
-#list{display:grid;gap:18px;margin-top:12px}
-#list a{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:center}
-#list img{order:-1;display:block;width:104px;height:130px;object-fit:cover;border-radius:12px}
-#list b{display:block;font-weight:700;font-size:clamp(18px,4.9vw,26px);line-height:1.45;text-wrap:balance}#list i{display:block;margin-top:2px;font-style:normal;font-size:16px;color:var(--soft)}
-.reach li+li{margin-top:4px}
-.reach a{display:inline-flex;align-items:center;gap:14px;min-height:52px;font-size:clamp(18px,4.9vw,24px);line-height:1.25}
-.reach svg{flex:none;width:44px;height:44px;border-radius:13px;padding:10px;color:#fff;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.c1 svg{background:linear-gradient(135deg,#174CEB,#1E9FE6)}.c2 svg{background:linear-gradient(135deg,#6A35EE,#B04BE0)}.c3 svg{background:linear-gradient(135deg,#FF8A63,#DB4488)}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.reach a span,#list b span,.me span{background-image:linear-gradient(90deg,var(--violet),var(--blue) 40%,var(--cyan) 75%,var(--peach));background-repeat:no-repeat;background-position:0 100%;padding-bottom:4px;transition:background-size .25s}
-.reach a span,#list b span{background-size:100% 0}
-.reach a:active span,#list a:active b span,a:focus-visible span{background-size:100% 4px}
-@media(hover:hover){.reach a:hover span,#list a:hover b span,.me:hover span{background-size:100% 4px}}
+i,.box p{margin:0;font-style:normal;font-size:15px;line-height:1.5;color:#2B3552;text-wrap:balance}
+.row{display:grid;align-items:center;gap:14px;border-radius:16px}
+.row:active{background:rgba(20,28,60,.06)}
+.go{width:9px;height:15px;fill:none;stroke:#2B3552;stroke-opacity:.45;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}[dir=ltr] .go{transform:scaleX(-1)}
+.who{padding:12px 16px 12px 12px;padding-inline:12px 18px}.who .row{grid-template-columns:72px 1fr 9px}.who img{display:block;width:72px;height:72px;border-radius:50%}.who h2{font-size:20px}
+#list .row{grid-template-columns:72px 1fr auto;padding:10px 0}
+#list img{order:-1;display:block;width:72px;height:72px;object-fit:cover;object-position:50% 38%;border-radius:17px}
+#list b{display:block;font-weight:700;font-size:17px;line-height:1.4;text-wrap:balance}
+#list .open{padding:6px 15px 7px;border-radius:99px;background:rgba(23,76,235,.13);color:#0F3CC4;font-weight:700;font-size:15px;line-height:1.3}
+.reach .row{grid-template-columns:40px auto 1fr;min-height:58px;font-size:17px;line-height:1.3}
+.reach .row bdi{justify-self:end;font-size:16px;color:#2B3552}.reach .row .go{justify-self:end}
+.reach .row>svg:first-child{width:40px;height:40px;border-radius:11px;padding:9px;color:#fff;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.c1 .row>svg:first-child{background:linear-gradient(180deg,#2F7BF6,#174CEB)}.c2 .row>svg:first-child{background:linear-gradient(180deg,#A55BF5,#812CF0)}.c3 .row>svg:first-child{background:linear-gradient(180deg,#FF9D78,#E0558A)}
+li+li{position:relative}li+li:before{content:"";position:absolute;top:0;inset-inline:54px 0;height:1px;background:rgba(20,28,60,.12)}#list li+li:before{inset-inline-start:86px}
+@media(hover:hover){.row:hover{background:rgba(255,255,255,.42)}}
+@media(max-width:349px){.reach .row bdi{font-size:14px}}
 a:focus-visible{outline:3px solid var(--blue);outline-offset:6px;border-radius:6px}
 @media(min-width:900px){
  header{padding:22px 34px 0}.logo{width:140px}
  main{padding:0 max(7vw,60px)}
  h1{font-size:min(10vw,136px)}
- .name{padding-top:26px}.me{min-height:52px}
- .low{width:auto;margin-inline:19vw 0;padding:252px 0 200px;grid-template-columns:1fr auto;column-gap:7vw;align-items:center}
- #list a{grid-template-columns:150px 1fr;gap:26px}#list img{width:150px;height:188px;border-radius:14px}
- .reach li+li{margin-top:8px}.reach svg{width:48px;height:48px;padding:11px}
+ .name{padding-top:22px}
+ .low{padding:138px 0 132px;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr) minmax(0,1.1fr);gap:20px;align-items:stretch}
+ .box{padding:22px 22px 12px}h2{font-size:24px}
+ .who{display:grid;align-items:center;padding:22px}.who .row{grid-template-columns:104px 1fr 9px;gap:18px}.who img{width:104px;height:104px}.who h2{font-size:24px}
+ #list{margin-top:8px}#list .row{grid-template-columns:96px 1fr auto;gap:18px}#list img{width:96px;height:96px;border-radius:22px}#list b{font-size:18px}
+ .reach ul{margin-top:4px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* a phone without WebGL still gets the colours at the edges */
@@ -64,21 +69,22 @@ a:focus-visible{outline:3px solid var(--blue);outline-offset:6px;border-radius:6
 <main>
 <section class="name"><h1><span>سلطان</span> <span>باقطيان</span></h1><p class="latin" lang="en" dir="ltr">Sultan Baqutayyan</p></section>
 <div class="low">
-<section><h2>المشاريع</h2>
-<ul id="list"><li><a href="satco-project/"><div><b><span>فيلم ساتكو التعريفي 2026</span></b><i>بالعربية والإنجليزية</i></div><img src="satco-project/cover.jpg" alt="" width="900" height="1125" loading="lazy"></a></li></ul></section>
-<section class="reach"><h2 class="vh">تواصل معي</h2><ul>
-<li class="c1"><a href="https://www.linkedin.com/in/sultan-baqutayyan-1b028878/" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><circle cx="8.6" cy="10" r="2.1"/><path d="M5.4 16.2c.4-2 1.6-3 3.2-3s2.8 1 3.2 3M15 9.5h3.5M15 13h3.5"/></svg><span>لينكدإن</span></a></li>
-<li class="c2" hidden><a data-c="mailto:|c3VsdGFuQGhvdG1haWwuc2s="><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3.5 7l8.5 6.2L20.5 7"/></svg></a></li>
-<li class="c3" hidden><a data-c="tel:|Kzk2NiA1MCAxNTcgMTQwMA=="><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 3.2l2.3.5c.5.1.8.5.9 1l.5 2.7c.1.5-.1.9-.5 1.2L8.7 9.9c1.2 2.4 3 4.2 5.4 5.4l1.3-1.7c.3-.4.7-.6 1.2-.5l2.7.5c.5.1.9.5 1 .9l.5 2.3c.1.6-.2 1.2-.8 1.4-1 .4-2.1.6-3.2.5C9.7 18 6 14.3 5.3 7.2c-.1-1.1.1-2.2.5-3.2.2-.6.8-.9 1.4-.8z"/></svg></a></li>
+<section class="box who"><a class="row" href="about/"><img src="about/face.jpg" alt="" width="264" height="264"><div><h2>نبذة عني</h2><p>السكرتير التنفيذي للرئيس التنفيذي</p></div><svg class="go" viewBox="0 0 9 15" aria-hidden="true"><path d="M7.5 1.5l-6 6 6 6"/></svg></a></section>
+<section class="box"><h2>المشاريع</h2>
+<ul id="list"><li><a class="row" href="satco-project/"><div><b>فيلم ساتكو التعريفي 2026</b><i>بالعربية والإنجليزية</i></div><span class="open">عرض</span><img src="satco-project/cover.jpg" alt="" width="900" height="1125" loading="lazy"></a></li></ul></section>
+<section class="box reach"><h2>تواصل معي</h2><ul>
+<li class="c1"><a href="https://www.linkedin.com/in/sultan-baqutayyan-1b028878/" target="_blank" rel="noopener me" class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><circle cx="8.6" cy="10" r="2.1"/><path d="M5.4 16.2c.4-2 1.6-3 3.2-3s2.8 1 3.2 3M15 9.5h3.5M15 13h3.5"/></svg><span>لينكدإن</span><svg class="go" viewBox="0 0 9 15" aria-hidden="true"><path d="M7.5 1.5l-6 6 6 6"/></svg></a></li>
+<li class="c2" hidden><a class="row" data-c="mailto:|c3VsdGFuQGhvdG1haWwuc2s="><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3.5 7l8.5 6.2L20.5 7"/></svg><span>الإيميل</span></a></li>
+<li class="c3" hidden><a class="row" data-c="tel:|Kzk2NiA1MCAxNTcgMTQwMA=="><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 3.2l2.3.5c.5.1.8.5.9 1l.5 2.7c.1.5-.1.9-.5 1.2L8.7 9.9c1.2 2.4 3 4.2 5.4 5.4l1.3-1.7c.3-.4.7-.6 1.2-.5l2.7.5c.5.1.9.5 1 .9l.5 2.3c.1.6-.2 1.2-.8 1.4-1 .4-2.1.6-3.2.5C9.7 18 6 14.3 5.3 7.2c-.1-1.1.1-2.2.5-3.2.2-.6.8-.9 1.4-.8z"/></svg><span>الجوال</span></a></li>
 </ul></section>
 </div>
 </main>
 <script>
 // the address and the number are put together here, so that simple mail harvesters do not collect them
-document.querySelectorAll('[data-c]').forEach(a=>{const [k,v]=a.dataset.c.split('|'),t=atob(v),s=document.createElement('span');a.href=k+t.replace(/ /g,'');s.dir='ltr';s.textContent=t;a.append(s);a.parentNode.hidden=false});
+document.querySelectorAll('[data-c]').forEach(a=>{const [k,v]=a.dataset.c.split('|'),t=atob(v),s=document.createElement('bdi');a.href=k+t.replace(/ /g,'');s.dir='ltr';s.textContent=t;a.append(s);a.parentNode.hidden=false});
 // the projects come from projects.json: add a line there and it appears here
 {const list=document.getElementById('list'),x=s=>String(s||'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-fetch('projects.json',{cache:'no-cache'}).then(r=>r.json()).then(p=>{const h=p.map(p=>`<li><a href="${x(p.folder)}/"><div><b><span>${x(p.title)}</span></b><i>${x(p.note)}</i></div><img src="${x(p.folder)}/${x(p.cover||'cover.jpg')}" alt="" width="900" height="1125" loading="lazy"></a></li>`).join('');if(h!==list.innerHTML.trim())list.innerHTML=h}).catch(()=>{})}
+fetch('projects.json',{cache:'no-cache'}).then(r=>r.json()).then(p=>{const h=p.map(p=>`<li><a class="row" href="${x(p.folder)}/"><div><b>${x(p.title)}</b><i>${x(p.note)}</i></div><span class="open">عرض</span><img src="${x(p.folder)}/${x(p.cover||'cover.jpg')}" alt="" width="900" height="1125" loading="lazy"></a></li>`).join('');if(h!==list.innerHTML.trim())list.innerHTML=h}).catch(()=>{})}
 (()=>{
 const cv=document.getElementById('ribbon'), gl=cv.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true}); if(!gl){document.body.classList.add('flat');return}
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches, hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
@@ -131,9 +137,9 @@ function paths(){
  const lt=Math.min(...c.map(b=>b.t)),lb=Math.max(...c.map(b=>b.b));
  // one S from the logo to the foot of the page: the name in its upper opening, projects and contact in the lower one
  if(!big) return [
-  {rb:SRB,u:1,in:.95,out:3.4,p:[[lg.l-2,y+lg.h*.02],[W*.47,y-14],[W*.2,y+26],[W*.05,nm.t+(nm.b-nm.t)*.36],[W*.115,nm.b-24*k],[W*.45,nm.b+44*k],[W*.86,nm.b+108*k],[W*.985,lt+(lb-lt)*.46],[W*.935,lb+4*k],[W*.62,lb+86*k],[W*.22,lb+112*k],[-W*.16,lb+66*k]]}];
+  {rb:SRB,u:1,in:.95,out:3.4,p:[[lg.l-2,y+lg.h*.02],[W*.47,y-14],[W*.2,y+26],[W*.05,nm.t+(nm.b-nm.t)*.36],[W*.115,nm.b-2*k],[W*.45,nm.b+62*k],[W*.80,nm.b+124*k],[W*.93,lt+(lb-lt)*.40],[W*.86,lb-(lb-lt)*.10],[W*.58,lb+66*k],[W*.22,lb+96*k],[-W*.16,lb+56*k]]}];
  return [
-  {rb:SRB,u:1,in:1.2,out:3.4,p:[[lg.l-6,y],[W*.64,y-18],[W*.35,y+24],[W*.18,nm.t+(nm.b-nm.t)*.42],[W*.255,nm.b-2],[W*.52,nm.b+86],[W*.81,nm.b+168],[W*.925,lt+(lb-lt)*.5],[W*.85,lb+26],[W*.56,lb+112],[W*.25,lb+128],[-W*.05,lb+58]]},
+  {rb:SRB,u:1,in:1.2,out:3.4,p:[[lg.l-6,y],[W*.64,y-18],[W*.35,y+24],[W*.18,nm.t+(nm.b-nm.t)*.42],[W*.255,nm.b-6],[W*.52,nm.b+78],[W*.80,nm.b+156],[W*.925,lt+(lb-lt)*.60],[W*.84,lb+8],[W*.55,lb+46],[W*.25,lb+34],[-W*.05,lb-56]]},
   {rb:ERB,u:.86,in:.1,out:.1,p:[[W*.17,-130],[W*.075,-10],[W*.022,170],[-W*.004,380],[-W*.05,620]]},
   {rb:FRB,u:.8,in:.1,out:.1,p:[[W+e+u*.9,nm.t+10],[W+e+u*.15,nm.t+130],[W+e,nm.t+260],[W+e+u*.15,nm.b-40],[W+e+u*.9,nm.b+90]]}];
 }
@@ -151,7 +157,7 @@ function spine(p){
 function build(force){
  const w=document.documentElement.clientWidth,h=document.body.scrollHeight;if(!force&&w===W&&h===H)return;W=w;H=h;dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(6e6/(W*H)),4096/H);
  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height);unit=W<900?Math.max(34,W*.092):Math.min(74,W*.055);
- B=paths().map(b=>({...b,...spine(b.p),D:null}));B.forEach(b=>b.D=new Float32Array((b.N+1)*14));
+ B=(window.WAY?window.WAY({W,H,unit,box,$,S:SRB,E:ERB,F:FRB}):paths()).map(b=>({...b,...spine(b.p),D:null}));B.forEach(b=>b.D=new Float32Array((b.N+1)*14));
 }
 const cl=x=>x<0?0:x>1?1:x, tri=x=>{x=x-Math.floor(x);return x>.5?2-2*x:2*x};
 function strip(b,r,t,grow,wide){
@@ -174,6 +180,7 @@ const start=()=>{build(1);if(still||window.__static){draw(4,2);return}
  // the S is drawn from the logo down, then the ribbons keep turning slowly; scrolling turns them faster
  const t0=performance.now();let last=0,y=scrollY,turn=0;
  const f=n=>{requestAnimationFrame(f);const t=(n-t0)/1000,moved=Math.abs(scrollY-y);if(t>3&&moved<1&&n-last<31)return;turn+=Math.min(60,moved)*.0045;y=scrollY;last=n;const g=Math.min(1,t/2.3);draw(4+t+turn,1.14*(1-Math.pow(1-g,3)))};requestAnimationFrame(f)};
+window.__turn=()=>{if(W){W=0;build();if(still||window.__static)draw(4,2)}};
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{start();new ResizeObserver(()=>{const w=W,h=H;build();if((w!==W||h!==H)&&(still||window.__static))draw(4,2)}).observe(document.body)});
 })();
 
