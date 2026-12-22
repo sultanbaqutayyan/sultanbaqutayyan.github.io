@@ -20,34 +20,40 @@ html{background:#fff;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;position:relative;color:var(--ink);font:500 17px/1.6 "Readex Pro","SF Arabic",Tahoma,sans-serif;overflow-x:hidden}
 #ribbon{position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 a{color:inherit;text-decoration:none}
-header{padding:max(14px,env(safe-area-inset-top)) 16px 0}
-.logo{display:block;width:116px;height:auto}
+header{padding:max(12px,env(safe-area-inset-top)) 16px 0}
+.logo{display:block;width:104px;height:auto}
 main{padding:0 20px}
-h1{margin:0;font-weight:700;font-size:clamp(56px,17.6vw,176px);line-height:1.14}h1 span{display:block}
-.latin{margin:8px 0 0;font-size:clamp(18px,5.3vw,34px);line-height:1.3;color:var(--soft);text-align:right}
-.name{padding-top:38px}
-h2{margin:0;font-weight:700;font-size:clamp(27px,7.4vw,56px);line-height:1.3}
-.work{padding-top:max(214px,55vw)}
-.work>*{width:79%;margin-inline-start:auto}
-#list{list-style:none;padding:0;margin-block:14px 0;display:grid;gap:64px}
-#list a{display:block}#list img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px;margin-top:18px}
-#list b{display:block;font-weight:700;font-size:clamp(20px,5.5vw,34px);line-height:1.4;text-wrap:balance}#list i{display:block;font-style:normal;color:var(--soft)}
-.reach{padding:max(226px,58vw) 0 max(270px,70vw)}
-.reach ul{list-style:none;margin:12px 0 0;padding:0}
-.reach a{display:inline-flex;align-items:center;min-height:62px;font-size:clamp(23px,6.8vw,46px);line-height:1.25}
-.reach a span,#list b span{background:linear-gradient(90deg,var(--violet),var(--blue) 40%,var(--cyan) 75%,var(--peach)) 0 100%/100% 0 no-repeat;padding-bottom:4px;transition:background-size .25s}
+h1{margin:0;font-weight:700;font-size:clamp(54px,17.2vw,150px);line-height:1.12}h1 span{display:block}
+.latin{margin:6px 0 0;font-size:clamp(18px,5vw,30px);line-height:1.3;color:var(--soft);text-align:right}
+.name{padding-top:26px}
+.me{display:inline-flex;align-items:center;min-height:48px;margin-top:6px;font-weight:700;font-size:clamp(19px,5.2vw,26px)}
+.me span{background-size:100% 3px}
+/* projects and contact share the lower opening of the S */
+.low{width:80%;margin-inline-start:auto;padding:max(156px,40vw) 0 max(168px,43vw);display:grid;gap:26px}
+h2{margin:0;font-weight:700;font-size:clamp(24px,6.4vw,38px);line-height:1.3}
+ul{list-style:none;margin:0;padding:0}
+#list{display:grid;gap:18px;margin-top:12px}
+#list a{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:center}
+#list img{order:-1;display:block;width:104px;height:130px;object-fit:cover;border-radius:12px}
+#list b{display:block;font-weight:700;font-size:clamp(18px,4.9vw,26px);line-height:1.45;text-wrap:balance}#list i{display:block;margin-top:2px;font-style:normal;font-size:16px;color:var(--soft)}
+.reach li+li{margin-top:4px}
+.reach a{display:inline-flex;align-items:center;gap:14px;min-height:52px;font-size:clamp(18px,4.9vw,24px);line-height:1.25}
+.reach svg{flex:none;width:44px;height:44px;border-radius:13px;padding:10px;color:#fff;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.c1 svg{background:linear-gradient(135deg,#174CEB,#1E9FE6)}.c2 svg{background:linear-gradient(135deg,#6A35EE,#B04BE0)}.c3 svg{background:linear-gradient(135deg,#FF8A63,#DB4488)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.reach a span,#list b span,.me span{background-image:linear-gradient(90deg,var(--violet),var(--blue) 40%,var(--cyan) 75%,var(--peach));background-repeat:no-repeat;background-position:0 100%;padding-bottom:4px;transition:background-size .25s}
+.reach a span,#list b span{background-size:100% 0}
 .reach a:active span,#list a:active b span,a:focus-visible span{background-size:100% 4px}
-@media(hover:hover){.reach a:hover span,#list a:hover b span{background-size:100% 4px}}
+@media(hover:hover){.reach a:hover span,#list a:hover b span,.me:hover span{background-size:100% 4px}}
 a:focus-visible{outline:3px solid var(--blue);outline-offset:6px;border-radius:6px}
 @media(min-width:900px){
- header{padding:26px 34px 0}.logo{width:156px}
+ header{padding:22px 34px 0}.logo{width:140px}
  main{padding:0 max(7vw,60px)}
- h1{font-size:min(12.4vw,176px)}
- .name{padding-top:54px}
- .work{padding-top:374px}
- .work>*{width:auto;margin-inline:21vw 0}#list{gap:88px;margin-top:26px}
- #list a{display:grid;grid-template-columns:1fr min(38vw,520px);column-gap:56px;align-items:center}#list img{margin:0}#list i{font-size:20px;margin-top:6px}
- .reach{padding:300px 0 370px}.reach li{margin-top:4px}
+ h1{font-size:min(10vw,136px)}
+ .name{padding-top:26px}.me{min-height:52px}
+ .low{width:auto;margin-inline:19vw 0;padding:252px 0 200px;grid-template-columns:1fr auto;column-gap:7vw;align-items:center}
+ #list a{grid-template-columns:150px 1fr;gap:26px}#list img{width:150px;height:188px;border-radius:14px}
+ .reach li+li{margin-top:8px}.reach svg{width:48px;height:48px;padding:11px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* a phone without WebGL still gets the colours at the edges */
@@ -57,13 +63,15 @@ a:focus-visible{outline:3px solid var(--blue);outline-offset:6px;border-radius:6
 <header><img class="logo" src="sultan-studio.webp" alt="Sultan Studio" width="480" height="485"></header>
 <main>
 <section class="name"><h1><span>سلطان</span> <span>باقطيان</span></h1><p class="latin" lang="en" dir="ltr">Sultan Baqutayyan</p></section>
-<section class="work"><h2>المشاريع</h2>
+<div class="low">
+<section><h2>المشاريع</h2>
 <ul id="list"><li><a href="satco-project/"><div><b><span>فيلم ساتكو التعريفي 2026</span></b><i>بالعربية والإنجليزية</i></div><img src="satco-project/cover.jpg" alt="" width="900" height="1125" loading="lazy"></a></li></ul></section>
-<section class="reach"><h2>تواصل معي</h2><ul>
-<li><a href="https://www.linkedin.com/in/sultan-baqutayyan-1b028878/" target="_blank" rel="noopener me"><span>لينكدإن</span></a></li>
-<li hidden><a data-c="mailto:|c3VsdGFuQGhvdG1haWwuc2s="></a></li>
-<li hidden><a data-c="tel:|Kzk2NiA1MCAxNTcgMTQwMA=="></a></li>
+<section class="reach"><h2 class="vh">تواصل معي</h2><ul>
+<li class="c1"><a href="https://www.linkedin.com/in/sultan-baqutayyan-1b028878/" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><circle cx="8.6" cy="10" r="2.1"/><path d="M5.4 16.2c.4-2 1.6-3 3.2-3s2.8 1 3.2 3M15 9.5h3.5M15 13h3.5"/></svg><span>لينكدإن</span></a></li>
+<li class="c2" hidden><a data-c="mailto:|c3VsdGFuQGhvdG1haWwuc2s="><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3.5 7l8.5 6.2L20.5 7"/></svg></a></li>
+<li class="c3" hidden><a data-c="tel:|Kzk2NiA1MCAxNTcgMTQwMA=="><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 3.2l2.3.5c.5.1.8.5.9 1l.5 2.7c.1.5-.1.9-.5 1.2L8.7 9.9c1.2 2.4 3 4.2 5.4 5.4l1.3-1.7c.3-.4.7-.6 1.2-.5l2.7.5c.5.1.9.5 1 .9l.5 2.3c.1.6-.2 1.2-.8 1.4-1 .4-2.1.6-3.2.5C9.7 18 6 14.3 5.3 7.2c-.1-1.1.1-2.2.5-3.2.2-.6.8-.9 1.4-.8z"/></svg></a></li>
 </ul></section>
+</div>
 </main>
 <script>
 // the address and the number are put together here, so that simple mail harvesters do not collect them
@@ -107,11 +115,6 @@ const SRB=[
  {k:'peach',o:1.0,f:1.05,p:.2,w:.72,tw:1.2,q:.5,env:z=>.12+.88*bump(z,.11,.10)+.88*bump(z,.88,.14)},
  {k:'cyan',o:.85,f:.9,p:4.6,w:1.0,tw:.8,q:-.4,env:z=>.2+.8*bump(z,.46,.27)},
  {k:'blue',o:.9,f:.85,p:1.2,w:1.02,tw:.85,q:-.7,env:z=>.14+.86*bump(z,.27,.21)}];
-const WRB=[
- {k:'peach',o:1.0,f:1.0,p:1.0,w:.8,tw:1.1,q:.3,env:z=>.35+.65*bump(z,.15,.3)},
- {k:'cyan',o:1.0,f:.9,p:3.4,w:1.0,tw:.9,q:-.3,env:z=>.35+.65*bump(z,.45,.3)},
- {k:'violet',o:.9,f:1.0,p:5.2,w:1.0,tw:.9,q:.6,env:z=>.3+.7*bump(z,.9,.32)},
- {k:'blue',o:.9,f:.8,p:.2,w:.9,tw:.8,q:-.6,env:z=>.3+.7*bump(z,.65,.26)}];
 // what looks in from the two edges of a wide screen
 const ERB=[
  {k:'violet',o:.9,f:1.2,p:.6,w:1.0,tw:.9,q:.5,env:z=>.45+.55*bump(z,.7,.4)},
@@ -124,15 +127,15 @@ const FRB=[
 let W,H,dpr,unit,B=[];
 const box=e=>{const r=e.getBoundingClientRect();return {l:r.left,r:r.right,t:r.top+scrollY,b:r.bottom+scrollY,w:r.width,h:r.height}}, $=s=>document.querySelector(s);
 function paths(){
- const lg=box($('.logo')),nm=box($('.name')),fm=box($('#list')),im=fm,rc=box($('.reach h2')),y=(lg.t+lg.b)/2,big=W>=900,k=unit/36.66,u=unit*.8,e=Math.max(u*.5,u*1.62-W*.07+8);
+ const lg=box($('.logo')),nm=box($('.name')),lo=box($('.low')),c=[...document.querySelectorAll('.low>*')].map(box),y=(lg.t+lg.b)/2,big=W>=900,k=unit/36.66,u=unit*.8,e=Math.max(u*.5,u*1.62-W*.07+8);
+ const lt=Math.min(...c.map(b=>b.t)),lb=Math.max(...c.map(b=>b.b));
+ // one S from the logo to the foot of the page: the name in its upper opening, projects and contact in the lower one
  if(!big) return [
-  {rb:SRB,u:1,in:.95,out:3,p:[[lg.l-2,y+lg.h*.02],[W*.47,y-16],[W*.2,y+30],[W*.05,nm.t+(nm.b-nm.t)*.42],[W*.125,nm.b+8*k],[W*.46,nm.b+80*k],[W*.87,nm.b+156*k],[W*.985,im.t+im.h*.42],[W*.94,im.b+14*k],[W*.62,fm.b+96*k],[W*.18,fm.b+132*k],[-W*.35,fm.b+100*k]]},
-  {rb:WRB,u:1.05,in:.1,out:.1,p:[[-W*.3,H-226*k],[-W*.02,H-160*k],[W*.3,H-68*k],[W*.66,H-74*k],[W*.98,H-164*k],[W*1.25,H-290*k]]}];
+  {rb:SRB,u:1,in:.95,out:3.4,p:[[lg.l-2,y+lg.h*.02],[W*.47,y-14],[W*.2,y+26],[W*.05,nm.t+(nm.b-nm.t)*.36],[W*.115,nm.b-24*k],[W*.45,nm.b+44*k],[W*.86,nm.b+108*k],[W*.985,lt+(lb-lt)*.46],[W*.935,lb+4*k],[W*.62,lb+86*k],[W*.22,lb+112*k],[-W*.16,lb+66*k]]}];
  return [
-  {rb:SRB,u:1,in:1.2,out:3,p:[[lg.l-6,y],[W*.64,y-20],[W*.34,y+26],[W*.175,nm.t+(nm.b-nm.t)*.46],[W*.255,nm.b+44],[W*.52,nm.b+142],[W*.80,nm.b+232],[W*.915,fm.t+(fm.b-fm.t)*.5],[W*.82,fm.b+34],[W*.52,fm.b+132],[W*.2,fm.b+190],[-W*.12,fm.b+330]]},
-  {rb:WRB,u:1.1,in:.1,out:.1,p:[[-W*.1,H-70],[W*.12,H-130],[W*.38,H-104],[W*.66,H-60],[W*.9,H-108],[W*1.08,H-280]]},
+  {rb:SRB,u:1,in:1.2,out:3.4,p:[[lg.l-6,y],[W*.64,y-18],[W*.35,y+24],[W*.18,nm.t+(nm.b-nm.t)*.42],[W*.255,nm.b-2],[W*.52,nm.b+86],[W*.81,nm.b+168],[W*.925,lt+(lb-lt)*.5],[W*.85,lb+26],[W*.56,lb+112],[W*.25,lb+128],[-W*.05,lb+58]]},
   {rb:ERB,u:.86,in:.1,out:.1,p:[[W*.17,-130],[W*.075,-10],[W*.022,170],[-W*.004,380],[-W*.05,620]]},
-  {rb:FRB,u:.8,in:.1,out:.1,p:[[W+e+u*.9,nm.t+10],[W+e+u*.15,nm.t+150],[W+e,nm.t+320],[W+e+u*.15,nm.b+10],[W+e+u*.9,nm.b+150]]}];
+  {rb:FRB,u:.8,in:.1,out:.1,p:[[W+e+u*.9,nm.t+10],[W+e+u*.15,nm.t+130],[W+e,nm.t+260],[W+e+u*.15,nm.b-40],[W+e+u*.9,nm.b+90]]}];
 }
 function spine(p){
  const q=[p[0],...p,p[p.length-1]],raw=[];
@@ -142,11 +145,12 @@ function spine(p){
  const L=cum[cum.length-1],N=Math.min(560,Math.round(L/4)),S=[];let j=0;
  for(let i=0;i<=N;i++){const d=L*i/N;while(j<cum.length-2&&cum[j+1]<d)j++;const f=(d-cum[j])/(cum[j+1]-cum[j]||1);S.push([raw[j][0]+(raw[j+1][0]-raw[j][0])*f,raw[j][1]+(raw[j+1][1]-raw[j][1])*f])}
  for(let i=0;i<=N;i++){const a=S[Math.max(0,i-2)],b=S[Math.min(N,i+2)],x=b[0]-a[0],y=b[1]-a[1],m=Math.hypot(x,y)||1;S[i][2]=-y/m;S[i][3]=x/m}
+ const g=8;for(let i=0;i<=N;i++){const a=S[Math.max(0,i-g)],b=S[Math.min(N,i+g)],l=(Math.min(N,i+g)-Math.max(0,i-g))*L/N;S[i][4]=((b[2]-a[2])*S[i][3]-(b[3]-a[3])*S[i][2])/(l||1)}
  return {S,L,N};
 }
 function build(force){
  const w=document.documentElement.clientWidth,h=document.body.scrollHeight;if(!force&&w===W&&h===H)return;W=w;H=h;dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(6e6/(W*H)),4096/H);
- cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height);unit=Math.min(96,Math.max(34,W*.094));
+ cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height);unit=W<900?Math.max(34,W*.092):Math.min(74,W*.055);
  B=paths().map(b=>({...b,...spine(b.p),D:null}));B.forEach(b=>b.D=new Float32Array((b.N+1)*14));
 }
 const cl=x=>x<0?0:x>1?1:x, tri=x=>{x=x-Math.floor(x);return x>.5?2-2*x:2*x};
@@ -154,7 +158,7 @@ function strip(b,r,t,grow,wide){
  const {S,L,N,D}=b,un=unit*b.u,n=L/(un*11);let k=0;
  for(let i=0;i<=N;i++){const z=i/N,c=S[i],a=z*L/un,e=Math.sin(Math.PI/2*Math.min(cl(a/(b.in*3.2)),cl((L/un-a)/(b.out*2))))*cl((grow-z)*9);
   const ph=r.q+z*n*r.tw*2.0+t*.15*r.tw+Math.sin(z*n*1.3+t*.2+r.p)*.5,off=Math.sin(z*n*r.f*1.4+r.p+t*.1)*r.o*un*.62*(.35+.65*e),hw=r.w*un*r.env(z)*e*Math.cos(ph)*wide,s=tri(z*n*.3+r.p);
-  for(const v of [-1,1]){D[k++]=c[0]+c[2]*(off+v*hw);D[k++]=c[1]+c[3]*(off+v*hw);D[k++]=v;D[k++]=s;D[k++]=ph;D[k++]=hw;D[k++]=1}
+  for(const v of [-1,1]){let d=off+v*hw;const q=d*c[4];if(q<-.62)d*=(.62+.3*(1-Math.exp((q+.62)/.3)))/-q;D[k++]=c[0]+c[2]*d;D[k++]=c[1]+c[3]*d;D[k++]=v;D[k++]=s;D[k++]=ph;D[k++]=hw;D[k++]=1}
  }
  gl.bufferData(gl.ARRAY_BUFFER,D,gl.DYNAMIC_DRAW);
 }
