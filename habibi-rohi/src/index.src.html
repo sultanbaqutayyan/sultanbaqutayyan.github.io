@@ -190,7 +190,8 @@ function pose(i){const k=i-2,p=P[i],e=pull(.02+.022*(10-k),.78+.014*(10-k)),t=pa
 function place(z){const e=pull(.0,.86),t=part2(),a=ZS[z],b=ZM[z],c=ZE[z];return{x:S.mix(S.mix(a[0],b[0],e),c[0],t),y:S.mix(S.mix(a[1],b[1],e),c[1],t),s:S.mix(1,c[2],t)}}
 const beat=()=>S._end&&!video.paused?video.currentTime*2.05083:S.now*.00205083,thump=(o=0)=>{if(S.calm)return 0;const b=beat()+o,f=b-Math.floor(b);return Math.pow(1-f,3)};
 function ground(g){const w=S.W,h=S.H,R=Math.hypot(w,h)/2/C.z+80,m=C.z*S.dpr>.62?0:C.z*S.dpr>.30?1:2;g.save();g.translate(w/2,CY);g.rotate(C.r);g.scale(C.z,C.z);g.translate(-C.x,-C.y);
- if(tiles[m]){const f=1<<m;g.save();g.scale(f,f);g.fillStyle=tiles[m];g.fillRect((C.x-R)/f,(C.y-R)/f,2*R/f,2*R/f);g.restore()}else{g.fillStyle='#2A1650';g.fillRect(C.x-R,C.y-R,2*R,2*R)}}
+ /* big overlapping pictures and not a repeating pattern: a pattern makes Chrome on some computers draw the whole canvas without the graphics card */
+ if(tiles[m]){const L=1024<<m,e=4<<m,c=Math.cos(C.r),q=Math.abs(Math.sin(C.r)),v=Math.max(CY,h-CY),X=(w/2*c+v*q)/C.z+4,Y=(w/2*q+v*c)/C.z+4;for(let a=Math.floor((C.x-X)/L);a*L<C.x+X;a++)for(let b=Math.floor((C.y-Y)/L);b*L<C.y+Y;b++)g.drawImage(tiles[m],a*L-e,b*L-e,L+2*e,L+2*e)}else{g.fillStyle='#2A1650';g.fillRect(C.x-R,C.y-R,2*R,2*R)}}
 function glow(g,x,y,r,c,a,add){if(add)g.globalCompositeOperation='lighter';const l=g.createRadialGradient(x,y,0,x,y,r);l.addColorStop(0,c+Math.round(clampN(a,0,1)*255).toString(16).padStart(2,'0'));l.addColorStop(1,c+'00');g.fillStyle=l;g.fillRect(x-r,y-r,2*r,2*r);if(add)g.globalCompositeOperation='source-over'}
 /* one scene on the wall */
 let paint=null,crowd=null;const jump=[];
@@ -311,7 +312,7 @@ function size(S){const w=S.W,h=S.H,sf=S.safe;big=w/h>1.200;low=sf<480;root.class
  const ty=F[1]+F[3]*.20;$('.tag').style.cssText=`left:${F[0]+F[2]/2}px;top:${ty}px`;const q=big?F:[0,0,w,sf];$('.hit').style.cssText=`left:${q[0]}px;top:${q[1]}px;width:${q[2]}px;height:${q[3]}px`;
  if(fontOK)lettering();caps=$$('[data-at]').map(e=>{const a=e.dataset.at.split(' ').map(Number);return{e,w:e.dataset.w||e.classList[1],a:S.start[a[0]]+a[1]*LEN[a[0]],b:S.start[a[0]]+a[2]*LEN[a[0]],on:null}})}
 
-let drawn=false,fontOK=false;const tile=m=>{const g=canvas.getContext('2d');let c=m;tiles=[];for(let k=0;k<3;k++){tiles.push(g.createPattern(c,'repeat'));const n=leaf(c.width/2,c.height/2);n.g.imageSmoothingQuality='high';n.g.drawImage(c,0,0,n.width,n.height);c=n}};
+let drawn=false,fontOK=false;const tile=m=>{let c=m;tiles=[];for(let k=0;k<3;k++){const r=1<<k,s=1024/r,t=leaf(1032,1032);t.g.translate(4,4);for(let a=-1;a<=r;a++)for(let b=-1;b<=r;b++)t.g.drawImage(c,a*s,b*s,s,s);tiles.push(t);const n=leaf(s/2,s/2);n.g.imageSmoothingQuality='high';n.g.drawImage(c,0,0,s/2,s/2);c=n}};
 const wideNow=innerWidth/innerHeight>1.200;
 load(getComputedStyle(stage).backgroundImage.slice(5,-2)).then(m=>{if(wideNow)wide=wide||m;else shown=shown||m;S&&S.touch()}).catch(()=>{});
 const need={};const get=(k,u,f)=>need[k]=need[k]||load(u).then(m=>{f(m);S&&S.touch()}).catch(()=>{delete need[k]});
