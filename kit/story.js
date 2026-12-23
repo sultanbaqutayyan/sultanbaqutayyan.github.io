@@ -3,7 +3,7 @@
 (function(){'use strict';
 const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,mix=(a,b,t)=>a+(b-a)*t,ease=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
 window.Story=function(o){
- const {section,stage,canvas}=o,B=o.beats,N=B.length,ctx=canvas.getContext('2d',{alpha:false}),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,slide=o.slide??.34,ratio=o.ratio||720/1278,light=!!(navigator.connection&&navigator.connection.saveData);
+ const {section,stage,canvas}=o,B=o.beats,N=B.length,ctx=canvas.getContext('2d',{alpha:false}),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,slide=o.slide??.34,ratio=o.ratio||640/1136,light=!!(navigator.connection&&navigator.connection.saveData);
  const start=[],first=[];let total=0,count=0;B.forEach((b,i)=>{start[i]=total;first[i]=count;total+=b.len;count+=b.n});
  const probe=document.createElement('i');probe.style.cssText='position:fixed;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none';document.body.appendChild(probe);
  const S={W:0,H:0,safe:0,unit:1,dpr:1,cur:0,X:0,dir:1,speed:0,now:0,dt:16,rest:0,rtl:true,calm,N,total,start,clamp,mix,ease,wide:false,pw:0,ph:0,gap:0};
@@ -15,7 +15,7 @@ window.Story=function(o){
  const byTag=b=>new Promise((ok,no)=>{const m=new Image,u=URL.createObjectURL(b);m.onload=()=>{URL.revokeObjectURL(u);ok(m)};m.onerror=no;m.src=u});
  const get=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u+' '+r.status);return r.arrayBuffer()});
  get((o.packs||'s/')+'posters.bin').then(b=>Promise.all(parts(b).map(picture))).then(p=>{posters=p;dirty=true;if(!ready){ready=true;o.ready&&o.ready(S)}}).catch(()=>{});
- function feed(){const b=beatAt(S.cur);if(downloads>(store[b].state?1:2)||light&&downloads)return;let best=-1,cost=99;for(let i=Math.max(0,b-1);i<Math.min(N,b+(light||S.cur<.05?2:4));i++){const s=store[i];if(s.state||s.again>S.now)continue;const c=i>=b?i-b:1.5;if(c<cost){cost=c;best=i}}
+ function feed(){const b=beatAt(S.cur);if(S.quiet||B[b].blank||downloads>(store[b].state?1:2)||light&&downloads)return;let best=-1,cost=99;for(let i=Math.max(0,b-1);i<Math.min(N,b+(light||S.cur<.05?2:4));i++){const s=store[i];if(s.state||s.again>S.now)continue;const c=i>=b?i-b:1.5;if(c<cost){cost=c;best=i}}
   if(best<0||calm&&best!==b)return;pull(best);feed()}
  async function pull(i){const s=store[i];s.state=1;downloads++;try{const r=await fetch(s.url);if(!r.ok)throw Error(r.status);
   if(!r.body||!r.body.getReader)s.part=parts(await r.arrayBuffer());
@@ -36,7 +36,7 @@ window.Story=function(o){
  S.touch=()=>{dirty=true};S.poster=(i,end)=>posters&&posters[2*i+(end?1:0)];S.top=()=>top;
  /* draws one beat's picture so that it fills x,y,w,h */
  function put(m,x,y,w,h){const mw=m.width||m.naturalWidth,mh=m.height||m.naturalHeight,s=Math.max(w/mw,h/mh),sw=w/s,sh=h/s;ctx.drawImage(m,(mw-sw)/2,(mh-sh)*(S.focus??.5),sw,sh,x,y,w,h)}
- S.pic=(i,x,y,w,h,f)=>{const b=B[i];f=f??S.index(i);let k=Math.floor(f),t=f-k;if(k>=b.n-1){k=b.n-1;t=0}if(b.cuts&&b.cuts.includes(k+1))t=0;const r=S.rest*S.rest*(3-2*S.rest),q=Math.round(t);t=mix(t,q,r);
+ S.pic=(i,x,y,w,h,f)=>{const b=B[i];f=f??S.index(i);let k=Math.floor(f),t=f-k;if(k>=b.n-1){k=b.n-1;t=0}if(b.cuts&&b.cuts.includes(k+1))t=0;t=ease(.2,.8,t);const r=S.rest*S.rest*(3-2*S.rest),q=Math.round(t);t=mix(t,q,r);
   const A=open.get(first[i]+k),C=t>.02?open.get(first[i]+k+1):null;if(A&&(!C||t<.98))put(A,x,y,w,h);if(C){ctx.globalAlpha=A?t:1;put(C,x,y,w,h);ctx.globalAlpha=1}if(A||C)return true;
   for(let d=1;d<9;d++)for(const z of[k-d,k+d]){if(z<0||z>=b.n)continue;const m=open.get(first[i]+z);if(m){put(m,x,y,w,h);return true}}
   if(posters&&posters[2*i]){const e=b.n>1?f/(b.n-1):0;put(posters[2*i],x,y,w,h);if(e>.02){ctx.globalAlpha=e;put(posters[2*i+1],x,y,w,h);ctx.globalAlpha=1}return true}return false};
