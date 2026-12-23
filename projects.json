@@ -1,10 +1,22 @@
 [
   {
+    "folder": "khalloh-bhalo",
+    "title": "كليب خلّوه بحاله",
+    "note": "قصة تمشي مع إصبعك",
+    "title_en": "Leave Him Be, a clip",
+    "note_en": "A story your finger moves",
+    "short": "خلّوه بحاله",
+    "short_en": "Leave Him Be",
+    "cover": "cover.jpg"
+  },
+  {
     "folder": "satco-project",
     "title": "فيلم ساتكو التعريفي 2026",
     "note": "بالعربية والإنجليزية",
     "title_en": "SATCO corporate film 2026",
     "note_en": "Arabic and English",
+    "short": "فيلم ساتكو",
+    "short_en": "SATCO film",
     "cover": "cover.jpg"
   }
 ]

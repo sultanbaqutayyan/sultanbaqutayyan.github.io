@@ -41,6 +41,11 @@ i,.box p{margin:0;font-style:normal;font-size:15px;line-height:1.5;text-wrap:bal
 #list .row{grid-template-columns:72px 1fr auto;padding:10px 0}
 #list img{order:-1;display:block;width:72px;height:72px;object-fit:cover;object-position:50% 38%;border-radius:17px}
 #list b{display:block;font-weight:700;font-size:17px;line-height:1.4;text-wrap:balance}
+/* four projects or more stand like the apps on a phone's home screen, twelve to a page. More than twelve: the pages are swiped and dots show the place, so the box never grows */
+#list.apps{display:flex;margin:0 -16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}#list.apps::-webkit-scrollbar{display:none}#list.apps>li{flex:0 0 100%;padding:14px 16px 8px;scroll-snap-align:start;scroll-snap-stop:always}#list.apps li:before{display:none!important}
+#list.apps ul{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 10px}#list.apps a{display:grid;justify-items:center;align-content:start;gap:7px;text-align:center;border-radius:16px}#list.apps a:active img{filter:brightness(.82)}
+#list.apps img{order:0;width:100%;max-width:92px;height:auto;aspect-ratio:1;border-radius:23%;box-shadow:0 0 0 .5px rgba(20,28,60,.18),0 8px 16px -8px rgba(20,28,60,.55)}#list.apps b{font-size:13.5px;line-height:1.35}
+.dots{display:flex;justify-content:center;margin:0 0 4px}.dots button{display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;background:none;cursor:pointer}.dots button:before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(20,28,60,.26);transition:background .2s,transform .2s}.dots [aria-current]:before{background:#174CEB;transform:scale(1.15)}.dots:empty{display:none}
 #list .open{padding:6px 15px 7px;border-radius:99px;background:rgba(255,255,255,.88);box-shadow:0 0 0 .5px rgba(20,28,60,.10),0 4px 10px -5px rgba(20,28,60,.35);color:#0F3CC4;font-weight:700;font-size:15px;line-height:1.3}
 .reach .row{grid-template-columns:40px auto 1fr;min-height:58px;font-size:17px;line-height:1.3}
 .reach .row bdi{justify-self:end;font-size:16px}.reach .row .go{justify-self:end}
@@ -58,7 +63,7 @@ a:focus-visible{outline:3px solid var(--blue);outline-offset:6px;border-radius:6
  .low{padding:118px 0 84px;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr) minmax(0,1.1fr);gap:20px;align-items:stretch}
  .box{padding:22px 22px 12px}h2{font-size:24px}
  .who{display:grid;align-items:center;padding:22px}.who .row{grid-template-columns:104px 1fr 9px;gap:18px}.who img{width:104px;height:104px}.who h2{font-size:24px}
- #list{margin-top:8px}#list .row{grid-template-columns:96px 1fr auto;gap:18px}#list img{width:96px;height:96px;border-radius:22px}#list b{font-size:18px}
+ #list{margin-top:8px}#list.apps{margin:0 -22px}#list.apps>li{padding:18px 22px 8px}#list.apps ul{gap:20px 16px}#list.apps b{font-size:14.5px}#list .row{grid-template-columns:96px 1fr auto;gap:18px}#list img{width:96px;height:96px;border-radius:22px}#list b{font-size:18px}
  .reach ul{margin-top:4px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -72,7 +77,7 @@ a:focus-visible{outline:3px solid var(--blue);outline-offset:6px;border-radius:6
 <div class="low">
 <section class="box who"><a class="row" id="who" href="about/"><img src="about/face.jpg" alt="" width="264" height="264"><div><h2 data-t="about">نبذة عني</h2><p data-t="job">مطوّر أعمال ومدير مكاتب رؤساء تنفيذيين</p></div><svg class="go" viewBox="0 0 9 15" aria-hidden="true"><path d="M7.5 1.5l-6 6 6 6"/></svg></a></section>
 <section class="box"><h2 data-t="work">المشاريع</h2>
-<ul id="list"><li><a class="row" href="satco-project/"><div><b>فيلم ساتكو التعريفي 2026</b><i>بالعربية والإنجليزية</i></div><span class="open">عرض</span><img src="satco-project/cover.jpg" alt="" width="900" height="1125" loading="lazy"></a></li></ul></section>
+<ul id="list"><li><a class="row" href="khalloh-bhalo/"><div><b>كليب خلّوه بحاله</b><i>قصة تمشي مع إصبعك</i></div><span class="open">عرض</span><img src="khalloh-bhalo/cover.jpg" alt="" width="900" height="1125" loading="lazy"></a></li><li><a class="row" href="satco-project/"><div><b>فيلم ساتكو التعريفي 2026</b><i>بالعربية والإنجليزية</i></div><span class="open">عرض</span><img src="satco-project/cover.jpg" alt="" width="900" height="1125" loading="lazy"></a></li></ul><div class="dots" id="dots"></div></section>
 <section class="box reach"><h2 data-t="reach">تواصل معي</h2><ul>
 <li class="c1"><a href="https://www.linkedin.com/in/sultan-baqutayyan-1b028878/" target="_blank" rel="noopener me" class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><circle cx="8.6" cy="10" r="2.1"/><path d="M5.4 16.2c.4-2 1.6-3 3.2-3s2.8 1 3.2 3M15 9.5h3.5M15 13h3.5"/></svg><span data-t="li">لينكدإن</span><svg class="go" viewBox="0 0 9 15" aria-hidden="true"><path d="M7.5 1.5l-6 6 6 6"/></svg></a></li>
 <li class="c2" hidden><a class="row" data-c="mailto:|c3VsdGFuQGhvdG1haWwuc2s="><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3.5 7l8.5 6.2L20.5 7"/></svg><span data-t="mail">الإيميل</span></a></li>
@@ -86,11 +91,13 @@ document.querySelectorAll('[data-c]').forEach(a=>{const [k,v]=a.dataset.c.split(
 // two languages in one page: #en is English. The projects come from projects.json: add an entry there and it appears here in both
 {const EN={first:'Sultan',last:'Baqutayyan',about:'About me',job:'Business developer and manager of CEO offices',work:'Projects',reach:'Contact',li:'LinkedIn',mail:'Email',call:'Phone'},AR={},
 el=[...document.querySelectorAll('[data-t]')],$=i=>document.getElementById(i),list=$('list'),x=s=>String(s||'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-el.forEach(e=>AR[e.dataset.t]=e.textContent);let P=[{"folder": "satco-project", "title": "فيلم ساتكو التعريفي 2026", "note": "بالعربية والإنجليزية", "title_en": "SATCO corporate film 2026", "note_en": "Arabic and English", "cover": "cover.jpg"}];
+el.forEach(e=>AR[e.dataset.t]=e.textContent);let P=[{"folder": "khalloh-bhalo", "title": "كليب خلّوه بحاله", "note": "قصة تمشي مع إصبعك", "title_en": "Leave Him Be, a clip", "note_en": "A story your finger moves", "short": "خلّوه بحاله", "short_en": "Leave Him Be", "cover": "cover.jpg"}, {"folder": "satco-project", "title": "فيلم ساتكو التعريفي 2026", "note": "بالعربية والإنجليزية", "title_en": "SATCO corporate film 2026", "note_en": "Arabic and English", "short": "فيلم ساتكو", "short_en": "SATCO film", "cover": "cover.jpg"}];
 const show=()=>{const en=location.hash==='#en',d=document.documentElement,T=en?EN:AR,go=en?'#en':'';d.lang=en?'en':'ar';d.dir=en?'ltr':'rtl';el.forEach(e=>e.textContent=T[e.dataset.t]);
 $('who').href='about/'+go;const o=$('other'),g=$('lang');o.textContent=en?'سلطان باقطيان':'Sultan Baqutayyan';o.lang=en?'ar':'en';o.dir=en?'rtl':'ltr';g.textContent=en?'العربية':'English';g.href=en?'#ar':'#en';g.lang=en?'ar':'en';
 document.title=en?'Sultan Baqutayyan | سلطان باقطيان':'سلطان باقطيان | Sultan Baqutayyan';
-const h=P.map(p=>`<li><a class="row" href="${x(p.folder)}/${go}"><div><b>${x(en&&p.title_en||p.title)}</b><i>${x(en&&p.title_en?p.note_en:p.note)}</i></div><span class="open">${en?'View':'عرض'}</span><img src="${x(p.folder)}/${x(p.cover||'cover.jpg')}" alt="" width="900" height="1125" loading="lazy"></a></li>`).join('');if(h!==list.innerHTML.trim())list.innerHTML=h;window.__turn&&window.__turn()};
+const many=P.length>3,app=p=>`<li><a href="${x(p.folder)}/${go}"><img src="${x(p.folder)}/${x(p.cover||'cover.jpg')}" alt="" width="900" height="1125" loading="lazy"><b>${x(en&&(p.short_en||p.title_en)||p.short||p.title)}</b></a></li>`,row=p=>`<li><a class="row" href="${x(p.folder)}/${go}"><div><b>${x(en&&p.title_en||p.title)}</b><i>${x(en&&p.title_en?p.note_en:p.note)}</i></div><span class="open">${en?'View':'عرض'}</span><img src="${x(p.folder)}/${x(p.cover||'cover.jpg')}" alt="" width="900" height="1125" loading="lazy"></a></li>`;
+let h='',n=0;if(many)for(;n*12<P.length;n++)h+='<li><ul>'+P.slice(n*12,n*12+12).map(app).join('')+'</ul></li>';else h=P.map(row).join('');list.className=many?'apps':'';
+if(h!==list.innerHTML.trim())list.innerHTML=h;const dots=$('dots');dots.innerHTML=n>1?Array.from({length:n},(_,i)=>`<button type="button" aria-label="${en?'Projects, page':'المشاريع، صفحة'} ${i+1}"></button>`).join(''):'';const mark=()=>{const at=Math.round(Math.abs(list.scrollLeft)/list.clientWidth);[...dots.children].forEach((b,i)=>i===at?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))};[...dots.children].forEach((b,i)=>b.onclick=()=>list.children[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'}));list.onscroll=mark;mark();window.__turn&&window.__turn()};
 addEventListener('hashchange',show);show();fetch('projects.json',{cache:'no-cache'}).then(r=>r.json()).then(p=>{P=p;show()}).catch(()=>{})}
 (()=>{
 const cv=document.getElementById('ribbon'), gl=cv.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true}); if(!gl){document.body.classList.add('flat');return}

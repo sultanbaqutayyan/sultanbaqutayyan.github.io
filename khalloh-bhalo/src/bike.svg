@@ -1,0 +1,20 @@
+<svg class="bike" viewBox="0 0 132 96" aria-hidden="true">
+<g class="lean">
+ <g class="balloon"><g transform="translate(2 7) scale(.86)"><path d="M11 33C7 20 17 10 12-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M12-2C-3-14-7-22-6-29-5-36 5-39 11-31 18-38 28-35 28-28 28-20 24-13 12-2z" fill="#E3202E" stroke="#2A1038" stroke-width="2.2" stroke-linejoin="round"/><path d="M0-30c1-3 4-4 6-3" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/></g></g>
+ <g class="stand"><path d="M61 69L52 90l-5 .5" fill="none" stroke="#2A1038" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+ <g class="wheel" style="transform-origin:29px 68px"><use href="#wh" x="29" y="68"/></g>
+ <g class="wheel" style="transform-origin:103px 68px"><use href="#wh" x="103" y="68"/></g>
+ <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke="#2A1038" stroke-width="7.4"><path d="M29 68L56 39M29 68h34M52 32l11 36M63 68c14-2 17-24 27-34M57 49c10-2 20-14 32-17M88 26l15 42"/></g>
+  <g stroke="#6FD3B5" stroke-width="4.2"><path d="M29 68L56 39M29 68h34M52 32l11 36M63 68c14-2 17-24 27-34M57 49c10-2 20-14 32-17M88 26l15 42"/></g>
+  <path d="M3 62C5 45 19 39 33 42M78 60c4-13 17-19 30-15" stroke="#2A1038" stroke-width="6.4"/><path d="M3 62C5 45 19 39 33 42M78 60c4-13 17-19 30-15" stroke="#6FD3B5" stroke-width="3.4"/>
+  <path d="M9 37h32M14 38l15 30M37 38l-8 30" stroke="#2A1038" stroke-width="2"/>
+  <path d="M88 27l-3-11c-1-5-7-6-12-3l-6 4" stroke="#2A1038" stroke-width="5"/><path d="M88 27l-3-11c-1-5-7-6-12-3l-4 2.600" stroke="#E9DFF2" stroke-width="2.400"/>
+  <path d="M66 17.500l6-4" stroke="#2A1038" stroke-width="7.400"/><path d="M66 17.500l5-3.400" stroke="#FFF0D2" stroke-width="4.200"/>
+ </g>
+ <circle cx="63" cy="68" r="7" fill="#6FD3B5" stroke="#2A1038" stroke-width="2"/><circle cx="63" cy="68" r="2.200" fill="#2A1038"/>
+ <rect x="8" y="30" width="35" height="7.500" rx="3.600" fill="#FFF0D2" stroke="#2A1038" stroke-width="2"/>
+ <path d="M42 27c1-4 6-5 11-4.500 6 .5 11 1.500 12 3.500 1 2.500-6 3-10 4-5 1.500-13 1-13-3z" fill="#FFF0D2" stroke="#2A1038" stroke-width="2"/>
+ <path d="M91 17h27l-3.500 19H95z" fill="#C67B38" stroke="#2A1038" stroke-width="2" stroke-linejoin="round"/><path d="M93 22.500h24M94 28h22M95 33h20M99 17l1.500 19M105 17v19M111 17l-1.500 19" stroke="#7A3F14" stroke-width="1.300"/><path d="M90 17h29" stroke="#E8A45E" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="77" cy="8.500" r="4.400" fill="#F4ECFA" stroke="#2A1038" stroke-width="1.800"/><path d="M75 7.500a3 3 0 0 1 2-1.300" stroke="#fff" stroke-width="1.300" fill="none"/>
+</g></svg>

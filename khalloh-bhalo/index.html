@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>خلّوه بحاله | كليب سلطان باقطيان</title>
+<meta name="description" content="كليب مرسوم، كوميدي رومانسي: واحد جاي الكورنيش بسيكل، وكل الباقين بسياراتهم. انزل بإصبعك وهو يبدّل.">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#35124F">
+<link rel="canonical" href="https://sultanbaqutayyan.github.io/khalloh-bhalo/">
+<link rel="icon" type="image/png" href="../sultan-icon.png"><link rel="apple-touch-icon" href="../sultan-icon-180.png">
+<meta property="og:type" content="video.other"><meta property="og:url" content="https://sultanbaqutayyan.github.io/khalloh-bhalo/">
+<meta property="og:title" content="خلّوه بحاله"><meta property="og:description" content="كليب مرسوم من سلطان باقطيان. انزل بإصبعك وهو يبدّل.">
+<meta property="og:image" content="https://sultanbaqutayyan.github.io/khalloh-bhalo/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="font" type="font/woff2" href="fonts/aref-ruqaa-700.woff2" crossorigin>
+<link rel="preload" as="fetch" href="s/posters.bin" crossorigin>
+<style>
+@font-face{font-family:"Aref Ruqaa";font-weight:700;font-display:swap;src:url(fonts/aref-ruqaa-700.woff2) format("woff2")}
+@font-face{font-family:"Yellowtail";font-weight:400;font-display:swap;src:url(fonts/yellowtail-400.woff2) format("woff2")}
+@font-face{font-family:"Readex Pro";font-weight:500;font-display:swap;src:url(../fonts/readex-500.woff2) format("woff2")}
+@font-face{font-family:"Readex Pro";font-weight:700;font-display:swap;src:url(../fonts/readex-700.woff2) format("woff2")}
+/* every colour comes from the clip: the plum of its shadows, the mint bicycle, her yellow dress, the red balloon, the paper of the instant photo */
+:root{--ink:#2A1038;--plum:#35124F;--night:#0D0A2C;--mint:#6FD3B5;--sun:#FFD257;--red:#E3202E;--paper:#FFF8EA;--bar:0px;--side:0px;--hand:"Aref Ruqaa","Yellowtail",serif}
+@supports(height:100lvh){:root{--bar:calc(100lvh - 100svh)}}
+html{background:var(--night);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;overflow-x:hidden;overflow-x:clip;color:#fff;font:500 17px/1.6 "Readex Pro","SF Arabic",Tahoma,sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+#stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--plum)}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.first{position:absolute;left:50%;top:0;width:100%;height:100%;max-width:none;transform:translateX(-50%);object-fit:cover;transition:opacity .4s;pointer-events:none}@media(min-aspect-ratio:7/10){.first{width:auto}}.first.off{opacity:0}
+.shade{position:absolute;inset:auto 0 0;height:calc(var(--bar) + 370px);pointer-events:none;background:linear-gradient(to top,rgba(42,16,56,.92),rgba(42,16,56,.80) 34%,rgba(42,16,56,.42) 68%,rgba(42,16,56,0));transition:opacity .5s}
+.shade.n{opacity:0;background:linear-gradient(to top,rgba(13,10,44,.94),rgba(13,10,44,.80) 34%,rgba(13,10,44,.40) 68%,rgba(13,10,44,0))}.night .shade.n{opacity:1}
+.shade.s{display:none}.night .shade.d,.end .shade,.end .shade.n{opacity:0}
+/* words are written by hand, right to left as Arabic is, then line by line */
+.caps{position:absolute;inset:0 24px calc(var(--bar) + 116px);pointer-events:none}
+.cap{position:absolute;inset-inline:0;bottom:0;margin:0;display:flex;flex-direction:column;align-items:flex-start;font-family:var(--hand);font-weight:700;font-size:min(9.3vw,46px);line-height:1.22;opacity:0;transition:opacity .22s;text-shadow:0 2px 12px rgba(42,16,56,.60),0 1px 2px rgba(42,16,56,.55)}
+.ln{display:block;width:fit-content;padding:.24em .3em .34em;margin:-.24em -.3em -.34em;-webkit-mask:linear-gradient(to left,#000 46%,transparent 54%) 0 0/220% 100% no-repeat;mask:linear-gradient(to left,#000 46%,transparent 54%) 0 0/220% 100% no-repeat;transition:-webkit-mask-position 0s .25s,mask-position 0s .25s}
+[dir=ltr] .ln{-webkit-mask-image:linear-gradient(to right,#000 46%,transparent 54%);mask-image:linear-gradient(to right,#000 46%,transparent 54%);-webkit-mask-position:100% 0;mask-position:100% 0}
+.cap.on{opacity:1}.cap.on .ln{-webkit-mask-position:100% 0;mask-position:100% 0;transition:-webkit-mask-position .75s cubic-bezier(.45,.1,.35,1),mask-position .75s cubic-bezier(.45,.1,.35,1)}.cap.on .ln+.ln{transition-delay:.42s}
+[dir=ltr] .cap.on .ln{-webkit-mask-position:0 0;mask-position:0 0}
+[dir=ltr] .cap{font-weight:400;font-size:min(8.3vw,44px);line-height:1.3}
+.title{top:max(100px,calc(env(safe-area-inset-top) + 88px));bottom:auto;font-size:min(35vw,20vh,200px);line-height:.80}.title .ln+.ln{margin-inline-start:.42em}
+.title{isolation:isolate}.title:before{content:"";position:absolute;z-index:-1;inset:-110px -24px -90px;background:linear-gradient(rgba(96,18,92,.16),rgba(96,18,92,.34) 34%,rgba(96,18,92,.46) 64%,rgba(96,18,92,0))}.wide .title:before{display:none}
+.title.on .ln{transition-duration:1.05s}.title.on .ln+.ln{transition-delay:.7s}
+[dir=ltr] .title{font-size:min(23vw,15.5vh,170px);line-height:1.08}
+.hint{font-family:"Readex Pro",sans-serif;font-size:18px;line-height:1.5;text-align:center;bottom:-8px}[dir=ltr] .hint{font-family:"Readex Pro",sans-serif;font-size:18px;font-weight:500}.hint{align-items:center}
+.hint svg{display:block;width:26px;height:26px;margin:4px auto 0;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;animation:nod 1.5s ease-in-out infinite}
+@keyframes nod{50%{transform:translateY(9px)}}
+.oops{display:inline-block;transition:transform .7s cubic-bezier(.35,1.9,.5,1) .55s;transform-origin:100% 100%}.on .oops{transform:rotate(-13deg) translateY(.12em)}[dir=ltr] .on .oops{transform:rotate(9deg) translateY(.12em)}
+.glass{color:var(--ink);background:linear-gradient(155deg,rgba(255,255,255,.80),rgba(255,250,244,.66) 60%,rgba(255,255,255,.74));-webkit-backdrop-filter:blur(8px) saturate(1.5);backdrop-filter:blur(8px) saturate(1.5);box-shadow:inset 0 1px 1px #fff,inset 0 0 0 1px rgba(255,255,255,.55),0 10px 24px -12px rgba(42,16,56,.7)}
+header{position:fixed;z-index:9;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) 16px 0;pointer-events:none;transition:opacity .3s,transform .3s}header>*{pointer-events:auto}
+header .home{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;margin-inline-end:auto}header .home img{width:30px;height:30px}
+header .glass:not(.home){display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;font-weight:700;font-size:16px;line-height:1.2}header svg{width:13px;height:15px;fill:currentColor}
+.playing header{opacity:0;transform:translateY(-14px)}.playing header>*{pointer-events:none}.end header .skip{display:none}
+/* the bell of the third picture can be rung */
+.bell{position:absolute;left:0;top:0;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}.bell.on{visibility:visible;opacity:1}
+.bell:before,.bell:after{content:"";position:absolute;inset:14px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 12px rgba(42,16,56,.5),inset 0 0 12px rgba(42,16,56,.35);animation:wave 1.7s ease-out infinite}.bell:after{animation-delay:.55s}
+@keyframes wave{0%{transform:scale(.62);opacity:0}30%{opacity:1}100%{transform:scale(1.18);opacity:0}}
+.bell span{position:absolute;left:50%;top:calc(100% - 6px);transform:translateX(-50%);padding:5px 16px 7px;border-radius:99px;font-weight:700;font-size:16px;line-height:1.4;white-space:nowrap}
+.pop{position:absolute;left:0;top:0;font-family:var(--hand);font-weight:700;font-size:44px;line-height:1;white-space:nowrap;pointer-events:none;text-shadow:0 2px 10px rgba(42,16,56,.7);animation:pop 1.05s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pop{0%{transform:translate(var(--x),var(--y)) scale(.2) rotate(var(--r));opacity:0}18%{opacity:1}35%{transform:translate(calc(var(--x) + var(--dx)*.7),calc(var(--y) + var(--dy)*.7)) scale(1.12) rotate(var(--r))}70%{opacity:1}100%{transform:translate(calc(var(--x) + var(--dx)),calc(var(--y) + var(--dy))) scale(1) rotate(var(--r));opacity:0}}
+.pop .big{font-size:1.5em;font-weight:inherit}.pop svg{width:1em;height:1em;fill:#fff;filter:drop-shadow(0 2px 6px rgba(42,16,56,.6))}
+.pick{position:absolute;inset:auto 24px calc(var(--bar) + 112px);display:flex;gap:12px;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}.pick.on{visibility:visible;opacity:1;transition-delay:.55s}
+.pick button{flex:1;color:var(--ink);min-height:56px;border-radius:18px;font-weight:700;font-size:19px;line-height:1.2;transition:transform .15s}.pick button:active{transform:scale(.96)}.pick .bi{background:var(--mint)}.pick .ca{background:#FF6B5E}
+.pick p{position:absolute;inset-inline:0;top:50%;margin:0;transform:translateY(-50%);font-weight:700;font-size:19px;line-height:1.4;opacity:0;text-align:center;transition:opacity .25s .1s}.pick.said button{visibility:hidden}.pick.said p{opacity:1}
+.cap.ask{bottom:78px}
+/* the road under the story, and the little bicycle that shows how far he has come */
+.road{position:absolute;left:0;right:0;bottom:calc(var(--bar) + max(12px,env(safe-area-inset-bottom)));height:70px;direction:ltr}
+.road:before,.road i{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;border-radius:9px;background:rgba(255,255,255,.34)}.road i{background:var(--mint);transform:scaleX(var(--q,0));transform-origin:100% 50%}[dir=ltr] .road i{transform-origin:0 50%}
+.ride{position:absolute;left:0;bottom:3px;width:88px;height:64px;will-change:transform}
+.bike{display:block;width:100%;height:100%;overflow:visible;transform:scaleX(-1);filter:drop-shadow(0 2px 5px rgba(42,16,56,.55))}[dir=ltr] .bike{transform:none}
+.lean{transform-origin:66px 91px;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}.fell .lean{transform:translateY(2px) skewX(-30deg) scaleY(.52);transition:transform .42s cubic-bezier(.5,0,.8,.6)}
+.stand{transform-origin:61px 69px;transition:transform .3s}.go .stand,.fell .stand{transform:rotate(74deg)}
+.balloon{transform-origin:10px 32px;transform:scale(0) rotate(30deg);transition:transform .7s cubic-bezier(.3,1.7,.5,1)}.love .balloon{transform:none}
+/* the camera flash, then the instant photo that holds the clip */
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.snap .flash{animation:snap .8s ease-out}@keyframes snap{0%,28%{opacity:1}100%{opacity:0}}
+.shot{position:absolute;inset:0 0 var(--bar);display:grid;place-items:center;padding:max(66px,calc(env(safe-area-inset-top) + 58px)) 0 88px;visibility:hidden;opacity:0}.end .shot{visibility:visible;opacity:1}
+.photo{margin:0;padding:12px 12px 0;background:var(--paper);color:var(--ink);border-radius:5px;box-shadow:0 30px 60px -18px rgba(0,0,0,.75),0 2px 4px rgba(0,0,0,.3);transform:rotate(-2.4deg);transition:transform .6s cubic-bezier(.3,1.3,.5,1),padding .4s}
+.win{position:relative;width:min(100vw - 88px,(100svh - 66px - 88px - 90px)*.5625);aspect-ratio:9/16;overflow:hidden;background:#2b2233;transition:width .5s cubic-bezier(.3,.9,.3,1)}
+.win video,.win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.win img{filter:brightness(2.1) contrast(.28) saturate(.12) sepia(.4);transition:filter 2.6s ease-out,opacity .3s}.dev .win img{filter:none}.playing .win img,.seen .win img{opacity:0;pointer-events:none}
+.play{position:absolute;inset:0;display:grid;place-items:center}.play b{display:grid;place-items:center;width:88px;height:88px;border-radius:50%;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.7,.5,1) 1.1s}.dev .play b{transform:none}.play svg{width:32px;height:36px;margin-left:7px;fill:var(--ink)}.playing .play,.seen .play{display:none}
+.photo figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:6px 6px 14px;font-family:var(--hand);font-weight:700;font-size:31px;line-height:1.7;max-height:78px;overflow:hidden;transition:max-height .4s,padding .4s,opacity .2s}.photo figcaption span{font:500 16px/1 "Readex Pro",sans-serif;opacity:.75}
+.playing .photo{transform:none;padding:6px 6px 0}.playing .win{width:min(100vw - 24px,(100svh - 24px)*.5625)}.playing .shot{padding:0}.playing .photo figcaption{max-height:0;padding-block:3px;opacity:0}.playing .road{opacity:0}.road{transition:opacity .3s}
+footer{position:relative;z-index:1;background:linear-gradient(#0D0A2C,#1B1247);padding:44px 24px calc(40px + env(safe-area-inset-bottom));display:grid;gap:26px;justify-items:center}
+footer h2{margin:0;font-family:var(--hand);font-weight:700;font-size:38px;line-height:1.5}
+dl{margin:0;width:min(430px,100%);display:grid;grid-template-columns:auto 1fr;gap:10px 22px}dt{opacity:.78}dd{margin:0;font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.acts>*{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:99px;font-weight:700;font-size:17px}.acts .go1{background:var(--mint);color:var(--ink)}.acts .go2{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+/* on a wide screen the words stand beside the picture */
+.wide .caps{inset:0 auto auto 0;inset-inline-start:max(4vw,40px);inset-inline-end:auto;width:calc(var(--side) - max(4vw,40px) - 34px);top:50%;height:0}
+.wide .cap{bottom:auto;top:0;transform:translateY(-50%);font-size:clamp(34px,calc(var(--side)*.118),92px)}[dir=ltr].wide .cap{font-size:clamp(30px,calc(var(--side)*.098),78px)}
+.wide .title{top:-3vh;font-size:clamp(76px,calc(var(--side)*.330),250px)!important}[dir=ltr].wide .title{font-size:clamp(60px,calc(var(--side)*.265),200px)!important;line-height:1}.wide .title .ln{white-space:nowrap}.wide .hint{top:min(27vh,250px);font-size:21px!important;text-align:start}.wide .hint{align-items:flex-start}.wide .hint svg{margin-inline:0}
+.wide .shade{height:150px}.wide .shade.s{display:block;inset:0 auto 0 0;inset-inline:0 auto;width:var(--side);height:auto;background:linear-gradient(to left,rgba(42,16,56,.62),rgba(42,16,56,.34) 60%,rgba(42,16,56,0))}[dir=ltr].wide .shade.s{background:linear-gradient(to right,rgba(42,16,56,.62),rgba(42,16,56,.34) 60%,rgba(42,16,56,0))}.wide .cap.ask{top:-44px;bottom:auto}
+.wide .pick{inset:auto;inset-inline-start:max(4vw,40px);top:calc(50% + 34px);width:min(440px,calc(var(--side) - max(4vw,40px) - 34px))}
+.wide .ride{width:124px;height:90px}.wide .road{height:96px}.wide .pop{font-size:62px}
+.wide header{padding:20px 34px 0}.wide header .home{width:56px;height:56px}.wide header .home img{width:35px;height:35px}
+.wide footer{grid-template-columns:auto auto;justify-content:center;align-items:center;gap:26px 90px;padding:64px 40px 70px}.wide footer h2{font-size:52px}.wide .acts{grid-column:1/-1}
+@media(max-height:560px){.wide .hint{display:none}.photo figcaption{font-size:22px;padding-bottom:6px}.shot{padding:12px 0}.win{width:min(100vw - 88px,(100svh - 100px)*.5625)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+</style></head>
+<body>
+<header><a class="home glass" href="../" data-l="home" aria-label="صفحة سلطان باقطيان"><img src="../sultan-icon.png" alt="" width="64" height="64"></a><button class="skip glass" type="button"><svg viewBox="0 0 13 15" aria-hidden="true"><path d="M1.5 1.2v12.6L12 7.5z"/></svg><span data-t="skip">الكليب</span></button><a class="lang glass" href="#en" lang="en" dir="ltr">English</a></header>
+<main><section id="story"><div id="stage">
+<canvas role="img" data-l="alt" aria-label="رسوم الكليب: شاب بسيكل نعناعي على الكورنيش وقت الغروب، يشوف بنت بفستان أصفر، يطيح قدامها فتضحك، وتركب معه السيكل بدل السيارة."></canvas>
+<img class="first" src="first.webp" alt="" width="540" height="959" fetchpriority="high">
+<div class="shade s"></div><div class="shade d"></div><div class="shade n"></div>
+<div class="caps">
+<h1 class="cap title" data-at="0 -1 .74" data-w="title"></h1>
+<p class="cap hint" data-at="0 -1 .42" data-w="hint"></p>
+<p class="cap" data-at="1 .08 .48" data-w="c1a"></p><p class="cap" data-at="1 .52 .94" data-w="c1b"></p>
+<p class="cap" data-at="2 .12 .92" data-w="c2"></p>
+<p class="cap" data-at="3 .12 .92" data-w="c3"></p>
+<p class="cap" data-at="4 .07 .37" data-w="c4a"></p><p class="cap" data-at="4 .47 .94" data-w="c4b"></p>
+<p class="cap" data-at="5 .09 .93" data-w="c5"></p>
+<p class="cap" data-at="6 .07 .50" data-w="c6a"></p><p class="cap" data-at="6 .66 .95" data-w="c6b"></p>
+<p class="cap" data-at="7 .14 .92" data-w="c7"></p>
+<p class="cap ask" data-at="8 .10 .93" data-w="c8"></p>
+<p class="cap" data-at="9 .14 .92" data-w="c9"></p>
+<p class="cap" data-at="10 .10 .94" data-w="c10"></p>
+<p class="cap" data-at="11 .07 .49" data-w="c11a"></p><p class="cap" data-at="11 .60 .94" data-w="c11b"></p>
+<p class="cap" data-at="12 .30 .94" data-w="c12"></p>
+<p class="cap" data-at="13 .10 .94" data-w="c13"></p>
+<p class="cap" data-at="14 .12 .80" data-w="c14"></p>
+</div>
+<button class="bell" type="button" data-l="ring" aria-label="رن الجرس"><span class="glass" data-t="bell">رِنّه</span></button>
+<div class="pick"><button class="ca" type="button" data-t="car">السيارة</button><button class="bi" type="button" data-t="bike">السيكل</button><p aria-live="polite"></p></div>
+<div class="shot"><figure class="photo"><div class="win"><video preload="none" playsinline poster="poster.webp" src="khalloh-bhalo.mp4" width="1080" height="1920"></video><img src="poster.webp" alt="" width="720" height="1278" decoding="async"><button class="play" type="button" data-l="play" aria-label="شغّل الكليب"><b class="glass"><svg viewBox="0 0 13 15" aria-hidden="true"><path d="M1.5 1.2v12.6L12 7.5z"/></svg></b></button></div><figcaption><b data-t="name">خلّوه بحاله</b><span dir="ltr">1:36</span></figcaption></figure></div>
+<div class="road"><i></i><button class="ride" type="button" data-l="ring" aria-label="رن الجرس"><svg class="bike" viewBox="0 0 132 96" aria-hidden="true"><g class="lean"><g class="balloon"><g transform="translate(2 7) scale(.86)"><path d="M11 33C7 20 17 10 12-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M12-2C-3-14-7-22-6-29-5-36 5-39 11-31 18-38 28-35 28-28 28-20 24-13 12-2z" fill="#E3202E" stroke="#2A1038" stroke-width="2.2" stroke-linejoin="round"/><path d="M0-30c1-3 4-4 6-3" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/></g></g><g class="stand"><path d="M61 69L52 90l-5 .5" fill="none" stroke="#2A1038" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g><g class="wheel" style="transform-origin:29px 68px"><use href="#wh" x="29" y="68"/></g><g class="wheel" style="transform-origin:103px 68px"><use href="#wh" x="103" y="68"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#2A1038" stroke-width="7.4"><path d="M29 68L56 39M29 68h34M52 32l11 36M63 68c14-2 17-24 27-34M57 49c10-2 20-14 32-17M88 26l15 42"/></g><g stroke="#6FD3B5" stroke-width="4.2"><path d="M29 68L56 39M29 68h34M52 32l11 36M63 68c14-2 17-24 27-34M57 49c10-2 20-14 32-17M88 26l15 42"/></g><path d="M3 62C5 45 19 39 33 42M78 60c4-13 17-19 30-15" stroke="#2A1038" stroke-width="6.4"/><path d="M3 62C5 45 19 39 33 42M78 60c4-13 17-19 30-15" stroke="#6FD3B5" stroke-width="3.4"/><path d="M9 37h32M14 38l15 30M37 38l-8 30" stroke="#2A1038" stroke-width="2"/><path d="M88 27l-3-11c-1-5-7-6-12-3l-6 4" stroke="#2A1038" stroke-width="5"/><path d="M88 27l-3-11c-1-5-7-6-12-3l-4 2.6" stroke="#E9DFF2" stroke-width="2.4"/><path d="M66 17.5l6-4" stroke="#2A1038" stroke-width="7.4"/><path d="M66 17.5l5-3.4" stroke="#FFF0D2" stroke-width="4.2"/></g><circle cx="63" cy="68" r="7" fill="#6FD3B5" stroke="#2A1038" stroke-width="2"/><circle cx="63" cy="68" r="2.2" fill="#2A1038"/><rect x="8" y="30" width="35" height="7.5" rx="3.6" fill="#FFF0D2" stroke="#2A1038" stroke-width="2"/><path d="M42 27c1-4 6-5 11-4.5 6 .5 11 1.5 12 3.5 1 2.5-6 3-10 4-5 1.5-13 1-13-3z" fill="#FFF0D2" stroke="#2A1038" stroke-width="2"/><path d="M91 17h27l-3.5 19H95z" fill="#C67B38" stroke="#2A1038" stroke-width="2" stroke-linejoin="round"/><path d="M93 22.5h24M94 28h22M95 33h20M99 17l1.5 19M105 17v19M111 17l-1.5 19" stroke="#7A3F14" stroke-width="1.3"/><path d="M90 17h29" stroke="#E8A45E" stroke-width="3" stroke-linecap="round"/><circle cx="77" cy="8.5" r="4.4" fill="#F4ECFA" stroke="#2A1038" stroke-width="1.8"/><path d="M75 7.5a3 3 0 0 1 2-1.3" stroke="#fff" stroke-width="1.3" fill="none"/></g></svg></button></div>
+<div class="flash"></div>
+</div></section></main>
+<footer><h2 data-t="how">كيف انعمل</h2>
+<dl><dt data-t="k1">رؤية فنية وإخراج</dt><dd data-t="v1">سلطان باقطيان</dd><dt data-t="k2">الأغنية</dt><dd>Suno</dd><dt data-t="k3">الرسم</dt><dd>ChatGPT</dd><dt data-t="k4">التحريك</dt><dd>Kling</dd><dt data-t="k5">المونتاج والصفحة</dt><dd>Claude</dd></dl>
+<div class="acts"><button class="go1" type="button" data-t="send">أرسل الكليب لأحد</button><a class="go2" href="../" data-t="more">كل أعمالي</a></div></footer>
+<noscript><p style="padding:24px"><a href="khalloh-bhalo.mp4">شاهد الكليب</a></p></noscript>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="wh"><circle r="22.5" fill="none" stroke="#2A1038" stroke-width="7"/><circle r="18.6" fill="none" stroke="#FFF0D2" stroke-width="3.4"/><path d="M0-17V17M-17 0H17M-12-12L12 12M12-12L-12 12M-6.5-15.7L6.5 15.7M6.5-15.7L-6.5 15.7M-15.7-6.5L15.7 6.5M15.7-6.5L-15.7 6.5" stroke="#FFF0D2" opacity=".85"/><circle r="3.4" fill="#E9DFF2" stroke="#2A1038" stroke-width="1.6"/></g></defs></svg>
+<script>/* story.js: the visitor's finger plays the clip. One pinned stage, one canvas, the clip's own pictures, no libraries. The guide is kit/GUIDE.md.
+   const story=Story({section,stage,canvas,packs:'s/',beats:[{n:18,len:.9}],paint(ctx,S){},tick(S){}}) */
+(function(){'use strict';
+const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,mix=(a,b,t)=>a+(b-a)*t,ease=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
+window.Story=function(o){
+ const {section,stage,canvas}=o,B=o.beats,N=B.length,ctx=canvas.getContext('2d',{alpha:false}),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,slide=o.slide??.34,ratio=o.ratio||720/1278,light=!!(navigator.connection&&navigator.connection.saveData);
+ const start=[],first=[];let total=0,count=0;B.forEach((b,i)=>{start[i]=total;first[i]=count;total+=b.len;count+=b.n});
+ const probe=document.createElement('i');probe.style.cssText='position:fixed;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none';document.body.appendChild(probe);
+ const S={W:0,H:0,safe:0,unit:1,dpr:1,cur:0,X:0,dir:1,speed:0,now:0,dt:16,rest:0,rtl:true,calm,N,total,start,clamp,mix,ease,wide:false,pw:0,ph:0,gap:0};
+ let top=0,last=0,lastY=-1,dirty=true,seen=true,ready=false,posters=null,downloads=0,jobs=0;
+ /* pictures: each beat is one small file; the ones around the finger are opened, the far ones are closed again */
+ const store=B.map((b,i)=>({url:(o.packs||'s/')+(b.pack||'b'+String(i).padStart(2,'0'))+'.bin',state:b.blank?3:0,again:0,part:[]})),open=new Map,opening=new Set,held=new Map,room=matchMedia('(max-width:900px)').matches?18:46;
+ const parts=buf=>{const v=new DataView(buf),n=v.getUint32(0,true),out=[];let at=4+4*n;for(let k=0;k<n;k++){const z=v.getUint32(4+4*k,true);out.push(new Blob([new Uint8Array(buf,at,z)],{type:'image/webp'}));at+=z}return out};
+ const picture=b=>window.createImageBitmap?createImageBitmap(b).catch(()=>byTag(b)):byTag(b);
+ const byTag=b=>new Promise((ok,no)=>{const m=new Image,u=URL.createObjectURL(b);m.onload=()=>{URL.revokeObjectURL(u);ok(m)};m.onerror=no;m.src=u});
+ const get=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u+' '+r.status);return r.arrayBuffer()});
+ get((o.packs||'s/')+'posters.bin').then(b=>Promise.all(parts(b).map(picture))).then(p=>{posters=p;dirty=true;if(!ready){ready=true;o.ready&&o.ready(S)}}).catch(()=>{});
+ function feed(){if(downloads>1||light&&downloads)return;const b=beatAt(S.cur);let best=-1,cost=99;for(let i=Math.max(0,b-1);i<Math.min(N,b+(light||S.cur<.05?2:4));i++){const s=store[i];if(s.state||s.again>S.now)continue;const c=i>=b?i-b:1.5;if(c<cost){cost=c;best=i}}
+  if(best<0||calm&&best!==b)return;pull(best);feed()}
+ function pull(i){const s=store[i];s.state=1;downloads++;get(s.url).then(d=>{s.part=parts(d);s.state=2}).catch(()=>{s.state=0;s.again=S.now+4000}).finally(()=>{downloads--;dirty=true;feed()})}
+ function need(i,k){if(k<0||k>=B[i].n||store[i].state!==2||jobs>3)return;const g=first[i]+k;if(open.has(g)||opening.has(g))return;opening.add(g);jobs++;
+  picture(store[i].part[k]).then(m=>{open.set(g,m);dirty=true;if(open.size>room){let far=null,d=-1;const c=S.G;open.forEach((_,q)=>{const e=S.now-(held.get(q)||-9e9)<700?0:Math.abs(q-c);if(e>d){d=e;far=q}});const m2=open.get(far);open.delete(far);m2.close&&m2.close()}}).catch(()=>{}).finally(()=>{opening.delete(g);jobs--})}
+ S.want=(i,f)=>{const s=store[i];if(s.state===0&&s.again<S.now&&downloads<2)pull(i);const k=clamp(Math.floor(f??S.index(i)),0,B[i].n-1);for(const z of[k,k+1]){held.set(first[i]+z,S.now);need(i,z)}};
+ const beatAt=c=>{let i=0;while(i<N-1&&c>=start[i+1])i++;return i};
+ /* where a beat is: 0 at its start, 1 at its end; at(i,a,b) is the same for a slice of it */
+ S.beat=()=>beatAt(S.cur);S.p=i=>clamp((S.cur-start[i])/B[i].len);S.at=(i,a,b)=>clamp((S.cur-start[i]-a*B[i].len)/((b-a)*B[i].len));
+ S.index=i=>{const h=slide/2,b=B[i];let p=clamp((S.cur-start[i]+h)/(b.len+2*h));if(b.map)p=b.map(p);return p*(b.n-1)};
+ S.go=(c,quick)=>{const y=top+clamp(c,0,total)*S.unit;if(quick){scrollTo({top:y,behavior:'instant'});S.cur=clamp(c,0,total);dirty=true}else scrollTo({top:y,behavior:calm?'instant':'smooth'})};
+ S.touch=()=>{dirty=true};S.poster=(i,end)=>posters&&posters[2*i+(end?1:0)];S.top=()=>top;
+ /* draws one beat's picture so that it fills x,y,w,h */
+ function put(m,x,y,w,h){const mw=m.width||m.naturalWidth,mh=m.height||m.naturalHeight,s=Math.max(w/mw,h/mh),sw=w/s,sh=h/s;ctx.drawImage(m,(mw-sw)/2,(mh-sh)*(S.focus??.5),sw,sh,x,y,w,h)}
+ S.pic=(i,x,y,w,h,f)=>{const b=B[i];f=f??S.index(i);let k=Math.floor(f),t=f-k;if(k>=b.n-1){k=b.n-1;t=0}if(b.cuts&&b.cuts.includes(k+1))t=0;const r=S.rest*S.rest*(3-2*S.rest),q=Math.round(t);t=mix(t,q,r);
+  const A=open.get(first[i]+k),C=t>.02?open.get(first[i]+k+1):null;if(A&&(!C||t<.98))put(A,x,y,w,h);if(C){ctx.globalAlpha=A?t:1;put(C,x,y,w,h);ctx.globalAlpha=1}if(A||C)return true;
+  for(let d=1;d<9;d++)for(const z of[k-d,k+d]){if(z<0||z>=b.n)continue;const m=open.get(first[i]+z);if(m){put(m,x,y,w,h);return true}}
+  if(posters&&posters[2*i]){const e=b.n>1?f/(b.n-1):0;put(posters[2*i],x,y,w,h);if(e>.02){ctx.globalAlpha=e;put(posters[2*i+1],x,y,w,h);ctx.globalAlpha=1}return true}return false};
+ /* where a point of the picture (u,v from 0 to 1) stands on the screen */
+ S.spot=(i,u,v)=>{const mh=1000,mw=mh*ratio,s=Math.max(S.pw/mw,S.ph/mh);return[S.x(i)+S.pw/2+(u-.5)*mw*s,S.H/2+(v-(S.focus??.5))*mh*s+((S.focus??.5)-.5)*S.ph,s*mw]};
+ /* the pictures stand in one long row, like a street; the row moves on as the story does */
+ S.x=i=>S.W/2-S.pw/2+(S.rtl?-1:1)*(i-S.X)*(S.pw+S.gap);
+ S.row=over=>{for(let i=Math.max(0,Math.floor(S.X)-3);i<Math.min(N,S.X+4);i++){if(B[i].blank)continue;const x=S.x(i);if(x>S.W||x+S.pw<0)continue;const y=(S.H-S.ph)/2;S.pic(i,x,y,S.pw,S.ph);over&&over(i,x,y,S.pw,S.ph,clamp(Math.abs(i-S.X)))}};
+ function measure(){const c=S.cur,W=stage.clientWidth,H=stage.clientHeight;if(!W||!H)return;const moved=S.W&&(W!==S.W||Math.abs(H-S.H)>1);S.W=W;S.H=H;S.safe=probe.offsetHeight||H;S.unit=Math.min(S.safe,W/H>.7?640:780)*(o.pace||1);S.dpr=Math.min(devicePixelRatio||1,2,2600/W);
+  const w=Math.round(W*S.dpr),h=Math.round(H*S.dpr);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+  S.wide=W/H>.70;S.ph=H;S.pw=S.wide?Math.round(H*ratio):W;S.gap=S.wide?Math.max(6,Math.round(W*.006)):12;S.side=Math.max(0,(W-S.pw)/2);
+  section.style.height=Math.ceil(total*S.unit+H)+'px';top=section.getBoundingClientRect().top+scrollY;dirty=true;o.size&&o.size(S);if(moved&&c>0&&c<total)S.go(c,true)}
+ function loop(t){requestAnimationFrame(loop);if(!S.W||!seen){last=t;return}S.now=t;S.dt=Math.min(50,t-last||16);last=t;const y=scrollY,goal=clamp((y-top)/S.unit,0,total),was=S.cur;
+  if(calm)S.cur=goal;else{S.cur+=(goal-S.cur)*(1-Math.exp(-S.dt/(o.lag||95)));if(Math.abs(goal-S.cur)<.0005)S.cur=goal}
+  const v=(S.cur-was)/S.dt*1000;S.speed=mix(S.speed,v,.3);if(Math.abs(v)>.002)S.dir=v>0?1:-1;const r=S.rest;S.rest=clamp(S.rest+(Math.abs(S.speed)<.05?S.dt/260:-S.dt/110));
+  if(!(dirty||S.cur!==was||S.rest!==r||y!==lastY||o.live&&o.live(S)))return;lastY=y;dirty=false;
+  let X=0;for(let i=0;i<N-1;i++)X+=B[i+1].hard?(S.cur>=start[i+1]?1:0):calm?(S.cur>=start[i+1]?1:0):ease(start[i+1]-slide/2,start[i+1]+slide/2,S.cur);S.X=X;
+  const b=beatAt(S.cur),near=S.cur-start[b]<slide&&b>0?b-1:b+1<N&&start[b+1]-S.cur<slide*1.6?b+1:-1,f=Math.floor(S.index(b));S.G=first[b]+f;feed();
+  need(b,f);need(b,f+1);if(near>=0){const g=Math.floor(S.index(near));need(near,g);need(near,g+1)}for(let d=1;d<(calm?1:7);d++){need(b,S.dir>0?f+1+d:f-d);if(d<3)need(b,S.dir>0?f-d:f+1+d)}if(S.wide){if(b+1<N)need(b+1,0);if(b)need(b-1,B[b-1].n-1)}else if(b+1<N&&f>B[b].n-6)need(b+1,0);
+  ctx.setTransform(S.dpr,0,0,S.dpr,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';o.paint(ctx,S);o.tick&&o.tick(S)}
+ new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;dirty=true},{rootMargin:'120px'}).observe(stage);
+ S.measure=measure;measure();let w=0;addEventListener('resize',()=>{clearTimeout(w);w=setTimeout(measure,80)});document.fonts&&document.fonts.ready.then(measure);
+ S.state=()=>({packs:store.map(s=>s.state),open:open.size,jobs,posters:!!posters});
+ S.cur=clamp((scrollY-top)/S.unit,0,total);requestAnimationFrame(loop);return S};
+})();
+</script>
+<script>
+(()=>{'use strict';
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],root=document.documentElement,stage=$('#stage'),video=$('video');
+/* words: one entry per caption, one string per written line; ~ marks the word that falls over */
+const W={title:[['خلّوه','بحاله'],['Leave','him be']],hint:[['انزل، وهو يبدّل'],['Scroll, and he pedals']],
+c1a:[['الكل جاي الكورنيش','بسيارته…'],['Everyone shows up','by car…']],c1b:[['وهو جاي بسيكل.'],['He came by bicycle.']],
+c2:[['وعنده جرس.'],['And he has a bell.']],c3:[['وفجأة شافها.'],['Then he saw her.']],
+c4a:[['ونسي النخلة','اللي قدامه!'],['And forgot','about the palm tree!']],c4b:[['فرمل عندها،','كأنه مخطط لها.'],['He stopped by her,','as if he planned it.']],
+c5:[['كلهم يستعرضون لها…','قال: عن إذنكم.'],['They all showed off.','He said: excuse me.']],
+c6a:[['تسنّد على السيكل','عشان يطلع كول…'],['He leaned on the bike','to look cool…']],c6b:[['ما طلع ~كول.~'],['It did not look ~cool.~']],
+c7:[['بس ضحكت.'],['But she laughed.']],c8:[['السيارة، ولا السيكل؟'],['The car,','or the bicycle?']],c9:[['ركبت السيكل.'],['She got on the bike.']],
+c10:[['اللي يضحّكها يكسب.'],['Make her laugh,','and you win.']],c11a:[['صرف كل اللي بجيبه','على بالونة…'],['He spent all he had','on one balloon…']],c11b:[['وعطاها إياها.'],['and gave it to her.']],
+c12:[['ولّعت أنوار','الكورنيش كلها.'],['And the whole','corniche lit up.']],c13:[['وطوّلوا المشوار.'],['They took','the long way home.']],c14:[['لا تتحركون…'],['Hold still…']]};
+const T={skip:'The clip',bell:'Ring it',car:'The car',bike:'The bicycle',name:'Leave him be',how:'How it was made',k1:'Vision and direction',v1:'Sultan Baqutayyan',k2:'Song',k3:'Drawings',k4:'Animation',k5:'Editing and page',send:'Send the clip to someone',more:'All my work'},
+L={home:'Sultan Baqutayyan, home page',ring:'Ring the bell',play:'Play the clip',alt:'Drawings from the clip: a man on a mint bicycle at sunset, a woman in a yellow dress, a fall that makes her laugh, and a ride together instead of the car.'},
+say={car:['كلهم قالوا لها السيارة.','That is what everyone told her.'],bike:['وهي قالت نفس كلامك.','She said the same.']};
+$$('[data-t]').forEach(e=>e.ar=e.textContent);$$('[data-l]').forEach(e=>e.ar=e.getAttribute('aria-label'));
+let en=false,S=null;
+function speak(){en=location.hash==='#en';root.lang=en?'en':'ar';root.dir=en?'ltr':'rtl';$$('[data-t]').forEach(e=>e.textContent=en?T[e.dataset.t]:e.ar);$$('[data-l]').forEach(e=>e.setAttribute('aria-label',en?L[e.dataset.l]:e.ar));
+ $$('[data-w]').forEach(e=>{e.textContent='';W[e.dataset.w][en?1:0].forEach(s=>{const l=document.createElement('span');l.className='ln';s.split('~').forEach((t,i)=>{if(!t)return;if(i%2){const o=document.createElement('span');o.className='oops';o.textContent=t;l.append(o)}else l.append(t)});e.append(l,' ')})});
+ $('.hint').insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>');
+ const g=$('.lang');g.textContent=en?'العربية':'English';g.lang=en?'ar':'en';g.dir=en?'rtl':'ltr';g.href=en?'#ar':'#en';$$('a[href^="../"]').forEach(a=>a.href=en?'../#en':'../');document.title=en?'Leave Him Be | A clip by Sultan Baqutayyan':'خلّوه بحاله | كليب سلطان باقطيان';
+ if(S){S.rtl=!en;S.touch()}}
+speak();addEventListener('hashchange',speak);
+/* sounds are made here, and only after a touch */
+let ear=null;function ring(){try{ear=ear||new(window.AudioContext||window.webkitAudioContext)();ear.resume();const z=ear.currentTime+.02;[[0,7],[.40,9]].forEach(([d,n])=>{for(let k=0;k<n;k++)[[2380,1,.46],[4790,.5,.25],[6530,.36,.15],[9240,.16,.08]].forEach(([f,a,len])=>{const o=ear.createOscillator(),g=ear.createGain(),t=z+d+k*.040;o.frequency.value=f*(k%2?1.012:1);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.055*a*(k%2?.7:1),t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(ear.destination);o.start(t);o.stop(t+len+.02)})})}catch(e){}navigator.vibrate&&navigator.vibrate([18,30,18,30,18])}
+function pop(html,x,y,dx,dy,r,wait){const e=document.createElement('span');e.className='pop';e.setAttribute('aria-hidden','true');e.innerHTML=html;e.style.cssText=`--x:${x}px;--y:${y}px;--dx:${dx}px;--dy:${dy}px;--r:${r}deg;animation-delay:${wait||0}ms`;stage.append(e);setTimeout(()=>e.remove(),1300+(wait||0))}
+/* nothing is written before its lettering and the first picture are here */
+const letters=document.fonts?Promise.all([document.fonts.load('700 40px "Aref Ruqaa"','خ'),document.fonts.load('40px Yellowtail','L')]).catch(()=>{}):Promise.resolve();function begin(){letters.then(()=>{drawn=true;S&&S.touch()})}setTimeout(()=>{glow=glow||glowing();begin()},3000);
+const heart='<svg viewBox="0 0 24 24"><path d="M12 21C5 15 2 11.5 2 7.7 2 4.6 4.4 2.5 7 2.5c2 0 3.9 1.1 5 3.2 1.1-2.1 3-3.2 5-3.2 2.6 0 5 2.1 5 5.2 0 3.8-3 7.3-10 13.3z"/></svg>';
+/* the light of the clip: sunset, blue hour, lit night */
+const SKY=[[[196,74,112],[138,46,120],[53,18,79]],[[70,52,140],[52,34,118],[28,18,76]],[[30,30,92],[27,18,71],[13,10,44]]],tone=(a,b,t)=>a.map((c,i)=>c.map((v,k)=>Math.round(v+(b[i][k]-v)*t)));
+let sky=null,skyKey='',bulbs=[],wires=[],shaken=-9e9,glow=null,back=null,caps=[],lit=-1;
+function glowing(){const c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d'),r=g.createRadialGradient(48,48,0,48,48,48);r.addColorStop(0,'rgba(255,236,178,1)');r.addColorStop(.09,'rgba(255,214,120,.92)');r.addColorStop(.22,'rgba(255,176,80,.30)');r.addColorStop(.5,'rgba(255,150,60,.05)');r.addColorStop(1,'rgba(255,140,60,0)');g.fillStyle=r;g.fillRect(0,0,96,96);return c}
+function hang(S){const w=S.W,big=S.wide,span=big?Math.max(380,w/4):w/1.5,sag=big?64:34,y=big?92:74,n=Math.ceil(w/span)+1,s0=(w-n*span)/2;wires=[];bulbs=[];for(let i=0;i<n;i++){const x=s0+i*span;wires.push([x,x+span,y,sag]);const m=Math.round(span/(big?52:36));for(let k=0;k<m;k++){const u=(k+.5)/m,X=x+u*span;bulbs.push({x:X,y:y+sag*4*u*(1-u)+(big?8:6),o:Math.min(1,Math.abs(X-w/2)/(w/2))})}}}
+const c0=$('canvas'),ride=$('.ride'),road=$('.road'),wheels=$$('.wheel'),flash=$('.flash'),bell=$('.bell'),
+BEATS=[{n:18,len:.9},{n:30,len:1.25},{n:14,len:.85},{n:14,len:.8},{n:34,len:1.35,cuts:[12],map:p=>p<.40?p*.80:.32+(p-.40)*1.1334},{n:22,len:1.05},{n:28,len:1.35,map:p=>p<.54?p*.62:p<.70?.335+(p-.54)*3.1:.831+(p-.70)*.5633},{n:14,len:.75},{n:16,len:1},{n:16,len:.75},{n:30,len:1.2},{n:26,len:1.45,cuts:[14]},{n:18,len:1.05},{n:26,len:1.1},{n:16,len:.95},{n:1,len:.8,blank:true,hard:true}],LEN=BEATS.map(b=>b.len);
+let joke=0,drawn=false;
+S=Story({section:$('#story'),stage,canvas:c0,packs:'s/',
+ beats:BEATS,
+ size(S){root.style.setProperty('--side',S.side+'px');root.classList.toggle('wide',S.side>=290);hang(S);skyKey='';caps=$$('.cap,.pick').map(e=>{const a=(e.dataset.at||'8 .10 .93').split(' ').map(Number);return{e,a:S.start[a[0]]+a[1]*LEN[a[0]],b:S.start[a[0]]+a[2]*LEN[a[0]],on:null}})},
+ live(S){return S.now-shaken<560},
+ paint(g,S){const blue=S.ease(0,1,S.at(11,.42,.60)),night=S.at(12,.10,.60),key=blue.toFixed(2)+night.toFixed(2);
+  if(key!==skyKey){skyKey=key;const c=tone(tone(SKY[0],SKY[1],blue),SKY[2],night);sky=g.createLinearGradient(0,0,0,S.H);c.forEach((v,i)=>sky.addColorStop([0,.48,1][i],`rgb(${v})`))}
+  g.fillStyle=sky;g.fillRect(0,0,S.W,S.H);
+  if(S.X>14.5){if(back){const s=Math.max(S.W/back.width,S.H/back.height)*1.1;g.imageSmoothingQuality='high';g.drawImage(back,(S.W-back.width*s)/2,(S.H-back.height*s)/2,back.width*s,back.height*s);g.globalAlpha=.42;g.fillStyle='#0D0A2C';g.fillRect(0,0,S.W,S.H);g.globalAlpha=1}}
+  else S.row((i,x,y,w,h,d)=>{if(d>.01){g.globalAlpha=(S.wide?.74:.5)*d;g.fillStyle=sky;g.fillRect(x,y,w,h);g.globalAlpha=1}});
+  const drop=S.ease(0,1,S.at(11,.88,1.05));if(drop>0){const L=S.at(12,.06,.62)*1.18,up=(drop-1)*150;g.lineWidth=S.wide?2.4:1.8;g.strokeStyle='rgba(20,10,36,.85)';g.beginPath();wires.forEach(([a,b,y,s])=>{g.moveTo(a,y+up);g.quadraticCurveTo((a+b)/2,y+up+2*s,b,y+up)});g.stroke();
+   const r=S.wide?4.6:3.4,R=S.wide?42:30;bulbs.forEach(b=>{const v=S.clamp((L-b.o)/.14);g.fillStyle=v>.02?'#FFE9B0':'#5B4A6E';g.beginPath();g.arc(b.x,b.y+up,r,0,7);g.fill();if(v>.02){g.globalCompositeOperation='lighter';g.globalAlpha=v;g.drawImage(glow,b.x-R,b.y+up-R,2*R,2*R);g.globalAlpha=1;g.globalCompositeOperation='source-over'}})}},
+ tick(S){const c=S.cur,b=S.beat();for(const k of caps){const on=drawn&&c>=k.a&&c<k.b;if(on!==k.on){k.on=on;k.e.classList.toggle('on',on);if(on&&k.e.dataset.w==='c3'&&!S.calm){const[x,y,w]=S.spot(3,.60,.30);[[-.02,-150,-16,0],[.13,-190,12,160],[.05,-235,-6,330]].forEach(([u,dy,r,t],i)=>pop(heart,x+u*w,y,(i-1)*34,dy,r,t+350))}}}
+  const cl=(n,v)=>{if(S['_'+n]!==v){S['_'+n]=v;root.classList.toggle(n,v)}};cl('night',c>S.start[12]+.35);cl('end',c>=S.start[15]);cl('dev',c>S.start[15]+.16);
+  if(!S._end&&!video.paused)video.pause();
+  /* the fall: the stage shakes once, and the little bicycle goes down with him */
+  const hit=c>S.start[6]+.665*LEN[6],up=c>S.start[7]+.5*LEN[7];if(S.hit===false&&hit&&!up&&!S.calm){shaken=S.now;const[x,y]=S.spot(6,.50,.66);pop('<b class="big">'+(en?'thud!':'طاخ!')+'</b>',x,y,10,-84,en?8:-10);navigator.vibrate&&navigator.vibrate(70)}S.hit=hit;
+  const e=S.now-shaken;if(e<540){const a=Math.pow(1-e/540,2)*(S.wide?20:13);c0.style.transform=`translate(${Math.sin(e*.075)*a}px,${Math.cos(e*.093)*a*.8}px) rotate(${Math.sin(e*.06)*a*.06}deg) scale(1.045)`;S.shook=true}else if(S.shook){c0.style.transform='';S.shook=false}
+  if(b===2||S._bell){const[x,y]=S.spot(2,.655,.565),on=c>S.start[2]+.14*LEN[2]&&c<S.start[2]+.9*LEN[2];S._bell=on;bell.style.transform=`translate(${x}px,${y}px)`;bell.classList.toggle('on',on)}
+  /* the road */
+  const q=S.clamp(c/(S.total-.05)),room=S.W-ride.offsetWidth-28;ride.style.transform=`translateX(${14+room*(S.rtl?1-q:q)}px)`;road.style.setProperty('--q',((14+ride.offsetWidth/2+room*q)/S.W).toFixed(4));
+  const turn=q*room*4.6;wheels.forEach(w=>w.style.transform=`rotate(${turn}deg)`);ride.classList.toggle('go',q>.012&&q<.995);ride.classList.toggle('love',c>S.start[11]+.30*LEN[11]);
+  const done=q>.97;if(done&&!S.done){S.done=true;joke=setTimeout(()=>{S.joke=true;S.touch()},2400)}else if(!done&&S.done){S.done=false;clearTimeout(joke);S.joke=false}ride.classList.toggle('fell',hit&&!up||!!S.joke);
+  const f=S.calm?0:S.ease(S.start[15]-.17,S.start[15]-.02,c)*(1-S.ease(S.start[15]+.04,S.start[15]+.36,c));if(f!==S.f){S.f=f;flash.style.opacity=f}},
+ ready(S){glow=glowing();const p=S.poster(14,true);let m=p;for(const w of[180,90,45,24,48,96,192,384]){const c=document.createElement('canvas');c.width=w;c.height=Math.round(w*16/9);const k=c.getContext('2d');k.imageSmoothingQuality='high';k.drawImage(m,0,0,c.width,c.height);m=c}back=m;begin();const i=$('.first');i.classList.add('off');setTimeout(()=>i.remove(),500)}});
+const sing=e=>{ring();const[x,y]=S.beat()===2?S.spot(2,.655,.50):[ride.getBoundingClientRect().left+20,S.H-road.offsetHeight-60-(S.H-S.safe)],m=S.W<700?1:1.6;S.calm||[[-118,-24,-58,-15,0],[-6,34,-128,9,300]].forEach(([at,dx,dy,r,t])=>pop(en?'ring!':'ترن!',Math.min(S.W-96*m,Math.max(26,x+at*m)),y,dx*m,dy*m,r,t))};
+bell.onclick=ride.onclick=sing;
+const pick=$('.pick');pick.addEventListener('click',e=>{const k=e.target.className==='ca'?'car':e.target.className==='bi'?'bike':0;if(!k||pick.classList.contains('said'))return;$('.pick p').textContent=say[k][en?1:0];pick.classList.add('said');if(k==='bike')ring();setTimeout(()=>{if(S.beat()===8)S.go(S.start[9]+.46*LEN[9]);setTimeout(()=>pick.classList.remove('said'),900)},1500)});
+const film=()=>{root.classList.add('playing','seen');video.controls=true;video.play().catch(()=>{})};$('.play').onclick=film;video.addEventListener('ended',()=>{root.classList.remove('playing');video.controls=false;root.classList.remove('seen');video.load()});video.addEventListener('pause',()=>{if(!video.seeking&&!video.ended&&!S._end)root.classList.remove('playing')});video.addEventListener('play',()=>root.classList.add('playing'));
+$('.skip').onclick=()=>{stage.classList.remove('snap');void stage.offsetWidth;stage.classList.add('snap');S.go(S.total-.06,true)};
+$('.go1').onclick=async e=>{const u=location.href.split('#')[0]+(en?'#en':''),d={title:en?'Leave Him Be':'خلّوه بحاله',url:u},b=e.currentTarget,was=b.textContent;try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(u);b.textContent=en?'Link copied':'انتسخ الرابط';setTimeout(()=>b.textContent=was,2200)}}catch(x){}};
+S.rtl=!en;S.touch();window.story=S;
+})();
+</script></body></html>
