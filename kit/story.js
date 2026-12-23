@@ -9,12 +9,13 @@ window.Story=function(o){
  const S={W:0,H:0,safe:0,unit:1,dpr:1,cur:0,X:0,dir:1,speed:0,now:0,dt:16,rest:0,rtl:true,calm,N,total,start,clamp,mix,ease,wide:false,pw:0,ph:0,gap:0};
  let top=0,last=0,lastY=-1,dirty=true,seen=true,ready=false,posters=null,downloads=0,jobs=0;
  /* pictures: each beat is one small file; the ones around the finger are opened, the far ones are closed again */
- const store=B.map((b,i)=>({url:(o.packs||'s/')+(b.pack||'b'+String(i).padStart(2,'0'))+'.bin',state:b.blank?3:0,again:0,part:[]})),open=new Map,opening=new Set,held=new Map,room=matchMedia('(max-width:900px)').matches?18:46;
+ const tag=o.v?'?v='+o.v:'';   // new packs get a new address, so nobody plays old pictures with a new page
+ const store=B.map((b,i)=>({url:(o.packs||'s/')+(b.pack||'b'+String(i).padStart(2,'0'))+'.bin'+tag,state:b.blank?3:0,again:0,part:[]})),open=new Map,opening=new Set,held=new Map,room=matchMedia('(max-width:900px)').matches?18:46;
  const parts=buf=>{const v=new DataView(buf),n=v.getUint32(0,true),out=[];let at=4+4*n;for(let k=0;k<n;k++){const z=v.getUint32(4+4*k,true);out.push(new Blob([new Uint8Array(buf,at,z)],{type:'image/webp'}));at+=z}return out};
  const picture=b=>window.createImageBitmap?createImageBitmap(b).catch(()=>byTag(b)):byTag(b);
  const byTag=b=>new Promise((ok,no)=>{const m=new Image,u=URL.createObjectURL(b);m.onload=()=>{URL.revokeObjectURL(u);ok(m)};m.onerror=no;m.src=u});
  const get=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u+' '+r.status);return r.arrayBuffer()});
- get((o.packs||'s/')+'posters.bin').then(b=>Promise.all(parts(b).map(picture))).then(p=>{posters=p;dirty=true;if(!ready){ready=true;o.ready&&o.ready(S)}}).catch(()=>{});
+ get((o.packs||'s/')+'posters.bin'+tag).then(b=>Promise.all(parts(b).map(picture))).then(p=>{posters=p;dirty=true;if(!ready){ready=true;o.ready&&o.ready(S)}}).catch(()=>{});
  function feed(){const b=beatAt(S.cur);if(S.quiet||B[b].blank||downloads>(store[b].state?1:2)||light&&downloads)return;let best=-1,cost=99;for(let i=Math.max(0,b-1);i<Math.min(N,b+(light||S.cur<.05?2:4));i++){const s=store[i];if(s.state||s.again>S.now)continue;const c=i>=b?i-b:1.5;if(c<cost){cost=c;best=i}}
   if(best<0||calm&&best!==b)return;pull(best);feed()}
  async function pull(i){const s=store[i];s.state=1;downloads++;try{const r=await fetch(s.url);if(!r.ok)throw Error(r.status);

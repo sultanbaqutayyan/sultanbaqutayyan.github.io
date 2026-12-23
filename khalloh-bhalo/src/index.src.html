@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://sultanbaqutayyan.github.io/khalloh-bhalo/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="font" type="font/woff2" href="fonts/aref-ruqaa-700.woff2" crossorigin>
-<link rel="preload" as="fetch" href="s/posters.bin" crossorigin>
+<link rel="preload" as="fetch" href="s/posters.bin?v=/*V*/" crossorigin>
 <style>
 @font-face{font-family:"Aref Ruqaa";font-weight:700;font-display:swap;src:url(fonts/aref-ruqaa-700.woff2) format("woff2")}
 @font-face{font-family:"Yellowtail";font-weight:400;font-display:swap;src:url(fonts/yellowtail-400.woff2) format("woff2")}
@@ -172,7 +172,7 @@ function hang(S){const w=S.W,big=S.wide,span=big?Math.max(380,w/4):w/1.500,sag=b
 const c0=$('canvas'),ride=$('.ride'),road=$('.road'),wheels=$$('.wheel'),flash=$('.flash'),bell=$('.bell'),
 BEATS=[{n:14,len:.9},{n:25,len:1.250},{n:10,len:.85},{n:11,len:.8},{n:28,len:1.350,cuts:[9],map:p=>p<.40?p*.76:.304+(p-.40)*1.16},{n:17,len:1.050},{n:26,len:1.350,map:p=>p<.54?p*.62:p<.70?.335+(p-.54)*3.1:.831+(p-.70)*.5633},{n:11,len:.75},{n:13,len:1},{n:13,len:.75},{n:25,len:1.200},{n:20,len:1.450,cuts:[11]},{n:12,len:1.050},{n:21,len:1.100},{n:11,len:.95},{n:1,len:.8,blank:true,hard:true}],LEN=BEATS.map(b=>b.len);
 let joke=0,drawn=false;
-S=Story({section:$('#story'),stage,canvas:c0,packs:'s/',
+S=Story({section:$('#story'),stage,canvas:c0,packs:'s/',v:'/*V*/',
  beats:BEATS,
  size(S){root.style.setProperty('--side',S.side+'px');root.classList.toggle('wide',S.side>=290);hang(S);skyKey='';caps=$$('.cap,.pick').map(e=>{const a=(e.dataset.at||'8 .10 .93').split(' ').map(Number);return{e,a:S.start[a[0]]+a[1]*LEN[a[0]],b:S.start[a[0]]+a[2]*LEN[a[0]],on:null}})},
  live(S){return S.now-shaken<560},
