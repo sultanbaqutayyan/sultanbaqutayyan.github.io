@@ -15,10 +15,17 @@ window.Story=function(o){
  const byTag=b=>new Promise((ok,no)=>{const m=new Image,u=URL.createObjectURL(b);m.onload=()=>{URL.revokeObjectURL(u);ok(m)};m.onerror=no;m.src=u});
  const get=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u+' '+r.status);return r.arrayBuffer()});
  get((o.packs||'s/')+'posters.bin').then(b=>Promise.all(parts(b).map(picture))).then(p=>{posters=p;dirty=true;if(!ready){ready=true;o.ready&&o.ready(S)}}).catch(()=>{});
- function feed(){if(downloads>1||light&&downloads)return;const b=beatAt(S.cur);let best=-1,cost=99;for(let i=Math.max(0,b-1);i<Math.min(N,b+(light||S.cur<.05?2:4));i++){const s=store[i];if(s.state||s.again>S.now)continue;const c=i>=b?i-b:1.5;if(c<cost){cost=c;best=i}}
+ function feed(){const b=beatAt(S.cur);if(downloads>(store[b].state?1:2)||light&&downloads)return;let best=-1,cost=99;for(let i=Math.max(0,b-1);i<Math.min(N,b+(light||S.cur<.05?2:4));i++){const s=store[i];if(s.state||s.again>S.now)continue;const c=i>=b?i-b:1.5;if(c<cost){cost=c;best=i}}
   if(best<0||calm&&best!==b)return;pull(best);feed()}
- function pull(i){const s=store[i];s.state=1;downloads++;get(s.url).then(d=>{s.part=parts(d);s.state=2}).catch(()=>{s.state=0;s.again=S.now+4000}).finally(()=>{downloads--;dirty=true;feed()})}
- function need(i,k){if(k<0||k>=B[i].n||store[i].state!==2||jobs>3)return;const g=first[i]+k;if(open.has(g)||opening.has(g))return;opening.add(g);jobs++;
+ async function pull(i){const s=store[i];s.state=1;downloads++;try{const r=await fetch(s.url);if(!r.ok)throw Error(r.status);
+  if(!r.body||!r.body.getReader)s.part=parts(await r.arrayBuffer());
+  else{const arriving=r.body.getReader();let buf=new Uint8Array(+r.headers.get('content-length')||2e6),have=0,size=null,at=0,k=0;
+   for(;;){const{done,value}=await arriving.read();if(done)break;if(have+value.length>buf.length){const b=new Uint8Array(Math.max(buf.length*2,have+value.length));b.set(buf.subarray(0,have));buf=b}buf.set(value,have);have+=value.length;
+    if(!size&&have>=4){const v=new DataView(buf.buffer),n=v.getUint32(0,true);if(have>=4+4*n){size=Array.from({length:n},(_,q)=>v.getUint32(4+4*q,true));at=4+4*n}}
+    if(size)while(k<size.length&&at+size[k]<=have){s.part[k]=new Blob([buf.slice(at,at+size[k])],{type:'image/webp'});at+=size[k++];dirty=true}}
+   if(!size||k<size.length)throw Error('short file')}
+  s.state=2}catch(e){s.state=0;s.again=S.now+4000}downloads--;dirty=true;feed()}
+ function need(i,k){if(k<0||k>=B[i].n||!store[i].part[k]||jobs>3)return;const g=first[i]+k;if(open.has(g)||opening.has(g))return;opening.add(g);jobs++;
   picture(store[i].part[k]).then(m=>{open.set(g,m);dirty=true;if(open.size>room){let far=null,d=-1;const c=S.G;open.forEach((_,q)=>{const e=S.now-(held.get(q)||-9e9)<700?0:Math.abs(q-c);if(e>d){d=e;far=q}});const m2=open.get(far);open.delete(far);m2.close&&m2.close()}}).catch(()=>{}).finally(()=>{opening.delete(g);jobs--})}
  S.want=(i,f)=>{const s=store[i];if(s.state===0&&s.again<S.now&&downloads<2)pull(i);const k=clamp(Math.floor(f??S.index(i)),0,B[i].n-1);for(const z of[k,k+1]){held.set(first[i]+z,S.now);need(i,z)}};
  const beatAt=c=>{let i=0;while(i<N-1&&c>=start[i+1])i++;return i};
