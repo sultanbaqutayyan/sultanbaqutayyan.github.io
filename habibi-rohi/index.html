@@ -409,7 +409,7 @@ S=Story({section:$('#story'),stage,canvas,packs:'s/',v:'8b2ade',ratio:PW/PH,slid
  tick(S){const c=S.cur,s=S.start;for(const k of caps){const on=(drawn||c>.3)&&c>=k.a&&c<k.b;if(on!==k.on){k.on=on;k.e.classList.toggle('on',on)}}
   const put=(e,i,u,v,z)=>{const p=pose(i),[x,y]=scr(p.x+(u-.5)*PW*p.s,p.y+(v-.5)*PH*p.s);e.style.cssText=`left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${z}px;height:${z}px;margin:${-z/2}px 0 0 ${-z/2}px`},Z=Math.max(118,Math.min(250,.44*PW*zh));if(c>s[2]&&c<s[3])put($('.boom'),2,.172,.468,Z);if(c>s[3]&&c<s[4])put($('.disc'),3,.295,big?.80:.665,Z);if(c>s[8]&&c<s[9])put($('.love'),8,.80,.27,Z);
   const cl=(n,v,e)=>{if(S['_'+n]!==v){S['_'+n]=v;(e||root).classList.toggle(n,v);return true}};
-  const pd=c>s[MURAL]+.62*LEN[MURAL]&&c<s[END]-.26;cl('on',pd,$('.pads'));if(pd)pads.forEach((b,k)=>{const p=pose(k+2),[x,y]=scr(p.x,p.y),W=Math.max(44,PW*p.s*C.z),H=Math.max(44,PH*p.s*C.z);b.style.cssText=`left:${(x-W/2).toFixed(1)}px;top:${(y-H/2).toFixed(1)}px;width:${W.toFixed(1)}px;height:${H.toFixed(1)}px`});
+  const pd=c>s[MURAL]+.45*LEN[MURAL]&&(big?!root.classList.contains('seen'):c<s[END]-.26);cl('on',pd,$('.pads'));if(pd)pads.forEach((b,k)=>{const p=pose(k+2),[x,y]=scr(p.x,p.y),W=Math.max(44,PW*p.s*C.z),H=Math.max(44,PH*p.s*C.z);b.style.cssText=`left:${(x-W/2).toFixed(1)}px;top:${(y-H/2).toFixed(1)}px;width:${W.toFixed(1)}px;height:${H.toFixed(1)}px`});
   cl('end',c>=s[END]+.42*LEN[END]);
   if(c>s[9]&&!crowd)get('crowd','crowd.webp',m=>crowd=m);
   if(S._end&&video.preload==='none')video.preload='auto';if(c>s[11]&&!poster.src){poster.src='poster.webp';poster.decode().catch(()=>{})}
