@@ -298,14 +298,16 @@ S=Story({section:$('#story'),stage,canvas:$('canvas'),packs:'s/',v:'6fc3d7',rati
    const p=sunAt();if(p<1)sun(g,S.rtl?0:S.W,S.mix(S.safe*.155,S.safe*.74,p),Math.max(15,S.W*.042),1-S.ease(.90,1,p))}
   drawTitle(g,S);drawCables(g,S)},
  tick(S){const c=S.cur;for(const k of caps){const on=drawn&&c>=k.a&&c<k.b;if(on!==k.on){k.on=on;k.e.classList.toggle('on',on)}}
-  const cl=(n,v)=>{if(S['_'+n]!==v){S['_'+n]=v;root.classList.toggle(n,v)}};cl('end',c>=S.start[11]+.74*LEN[11]);if(S._end&&video.preload==='none')video.preload='auto';if(c>S.start[8]&&!photo.src){photo.src='poster.webp';photo.decode().catch(()=>{})}if(!S._end&&!video.paused)video.pause();if(!S._end&&S._was){root.classList.remove('seen')}S._was=S._end;
+  const cl=(n,v)=>{if(S['_'+n]!==v){S['_'+n]=v;root.classList.toggle(n,v)}};cl('end',c>=S.start[11]+.74*LEN[11]);if(S._end&&video.preload==='none')video.preload='auto';if(c>S.start[8]&&!photo.src){photo.src='poster.webp';photo.decode().catch(()=>{})}if(!S._end&&S._was)away();S._was=S._end;
   const p=pic(.575,.50);$('.tap').style.transform=`translate(${p[0]}px,${p[1]+(5-S.X)*(S.H+VG)}px)`},
  ready(S){S.quiet=false;begin();if(!ink)front.classList.add('off')}});
 S.quiet=true;setTimeout(()=>{S.quiet=false;S.touch()},9000);   // the packs wait for the small pictures
 $('.tap').onclick=press;$('.hush').onclick=hush;
+/* leaving the clip, playing or paused, always brings the page back */
+const away=()=>{if(!video.paused)video.pause();cancelAnimationFrame(anim);root.classList.remove('playing','seen');$('.print').classList.remove('live');video.controls=false;lay(0)};
 const film=()=>{hush();root.classList.add('playing','seen');$('.print').classList.add('live');video.controls=true;zoom(1);video.play().catch(()=>{})};$('.hit').onclick=film;
 video.addEventListener('ended',()=>{root.classList.remove('playing','seen');video.controls=false;zoom(0);setTimeout(()=>{$('.print').classList.remove('live');video.load()},640)});
-video.addEventListener('play',()=>{S.quiet=true});video.addEventListener('pause',()=>{S.quiet=false;if(!video.seeking&&!video.ended&&!S._end){root.classList.remove('playing','seen');$('.print').classList.remove('live');lay(0)}});
+video.addEventListener('play',()=>{S.quiet=true});video.addEventListener('pause',()=>{S.quiet=false;if(!video.seeking&&!video.ended&&!S._end)away()});
 $('.skip').onclick=()=>{stage.classList.remove('cut');void stage.offsetWidth;stage.classList.add('cut');S.go(S.total-.06,true)};
 $('.go1').onclick=async e=>{const u=location.href.split('#')[0]+(en?'#en':''),d={title:en?'Ten Years Back':'رجعيني عشر سنين',url:u},b=e.currentTarget,was=b.textContent;try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(u);b.textContent=en?'Link copied':'انتسخ الرابط';setTimeout(()=>b.textContent=was,2200)}}catch(x){}};
 S.rtl=!en;S.measure();S.touch();window.story=S;
