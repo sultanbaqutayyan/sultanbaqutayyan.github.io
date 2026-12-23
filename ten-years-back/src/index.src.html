@@ -10,7 +10,8 @@
 <meta property="og:image" content="https://sultanbaqutayyan.github.io/ten-years-back/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="font" type="font/woff2" href="fonts/el-messiri-600.woff2" crossorigin>
-<link rel="preload" as="fetch" href="s/posters.bin?v=/*V*/" crossorigin>
+<link rel="preload" as="image" type="image/webp" href="title.webp" fetchpriority="high">
+<link rel="preload" as="fetch" href="s/posters.bin?v=/*V*/" crossorigin fetchpriority="low">
 <style>
 @font-face{font-family:"El Messiri";font-weight:600;font-display:swap;src:url(fonts/el-messiri-600.woff2) format("woff2")}
 @font-face{font-family:"Readex Pro";font-weight:500;font-display:swap;src:url(../fonts/readex-500.woff2) format("woff2")}
@@ -96,7 +97,7 @@ footer p{margin:0;max-width:430px;text-align:center;opacity:.78;font-size:16px;t
 </div>
 <button class="tap" type="button" data-l="play1" aria-label="شغّل الأغنية"><span class="glass" data-t="press">شغّله</span></button>
 <div class="dark"></div>
-<div class="print"><video preload="none" playsinline src="ten-years-back.mp4" width="1080" height="1920"></video><img src="poster.webp" alt="" width="720" height="1280" decoding="sync"></div>
+<div class="print"><video preload="none" playsinline src="ten-years-back.mp4" width="1080" height="1920"></video><img alt="" width="720" height="1280" decoding="sync"></div>
 <div class="plug" aria-hidden="true"><div class="swing"><i></i><!--BUD--></div><span class="tag glass"><b data-t="play">شغّل الكليب</b><bdi dir="ltr">2:23</bdi></span></div>
 <button class="hit" type="button" data-l="play" aria-label="شغّل الكليب"></button>
 <div class="dip"></div>
@@ -150,7 +151,8 @@ const spark=(()=>{const c=leaf(48,48),g=c.getContext('2d'),r=g.createRadialGradi
 const VG=10,BEATS=[{n:14,len:1.050},{n:14,len:1.150},{n:14,len:1.150},{n:10,len:1.200},{n:14,len:1.150},{n:9,len:1.050},{n:15,len:1},{n:8,len:.8},{n:8,len:1.050},{n:24,len:1.700},{n:16,len:1.050},{n:27,len:2.050,map:p=>Math.min(1,p/.60)}],LEN=BEATS.map(b=>b.len);
 let P={},I={},G={},R=[],big=false,caps=[],quad=[],full=[],drawn=false,born=0,ink=null,street=null,stars=[],sky=null,skyKey='';
 const pic=(u,v)=>[I.x+u*I.w,I.y+v*I.h],near=x=>S.clamp(x,11,S.W-11);
-function size(S){big=S.side>=290;root.classList.toggle('wide',big);root.style.setProperty('--side',S.side+'px');
+let asked=false;function trees(){if(asked)return;asked=true;load('street.webp').then(m=>{const c=leaf(m.width,m.height),k=c.getContext('2d',{willReadFrequently:true});k.drawImage(m,0,0);const d=k.getImageData(0,0,c.width,c.height),a=d.data;for(let i=0;i<a.length;i+=4){a[i+3]=a[i];a[i]=15;a[i+1]=11;a[i+2]=9}k.putImageData(d,0,0);street=c;S&&S.touch()}).catch(()=>{})}
+function size(S){big=S.side>=290;if(big)trees();root.classList.toggle('wide',big);root.style.setProperty('--side',S.side+'px');
  const w=S.W,h=S.H,k=Math.max(S.pw/720,h/1280);P={x:Math.round((w-S.pw)/2),w:S.pw};I={w:720*k,h:1280*k,x:(w-720*k)/2,y:(h-1280*k)/2};
  /* the song's own brush lettering; its underline is where the cable begins */
  const tw=big?Math.min(S.side*.96,660):Math.min(w*1.05,600),th=tw*393/1025;G={w:tw,h:th,x:big?(S.rtl?w-S.side+(S.side-tw)*.45:(S.side-tw)*.55):(w-tw)/2,y:big?h*.5-th*.92:Math.max(70,S.safe*.150)};root.style.setProperty('--under',Math.round(G.y+th*.98)+'px');
@@ -218,22 +220,23 @@ let song=null;const playing=()=>song&&!song.paused;
 function hush(){if(!song)return;const s=song;song=null;root.classList.remove('song');const v=s.volume;let k=0;const f=setInterval(()=>{k++;s.volume=Math.max(0,v*(1-k/12));if(k>=12){clearInterval(f);s.pause()}},30);S.touch()}
 function press(){if(playing()){hush();return}song=new Audio('song.m4a');song.volume=.9;song.onended=()=>{song=null;root.classList.remove('song');S.touch()};song.play().then(()=>{root.classList.add('song');S.touch()}).catch(()=>{song=null});navigator.vibrate&&navigator.vibrate(18)}
 
-const letters=document.fonts?document.fonts.load('600 40px "El Messiri"','ر').catch(()=>{}):Promise.resolve();function begin(){letters.then(()=>{drawn=true;S&&S.touch()})}$('.first').decode().then(begin,()=>{});setTimeout(begin,3500);
+const photo=$('.print img'),front=$('.first');let shown=null;
+const letters=document.fonts?document.fonts.load('600 40px "El Messiri"','ر').catch(()=>{}):Promise.resolve();function begin(){letters.then(()=>{drawn=true;S&&S.touch()})}front.decode().then(()=>{shown=front},()=>{}).then(()=>{begin();return load('title.webp')}).then(m=>{ink=lettering(m);born=S.now||performance.now();front.classList.add('off');setTimeout(()=>front.remove(),600);S.touch()}).catch(()=>{});setTimeout(begin,3500);
 S=Story({section:$('#story'),stage,canvas:$('canvas'),packs:'s/',v:'/*V*/',ratio:720/1280,beats:BEATS,
  size(s){S=S||s;size(s)},
  live(S){return born&&(quill<1||grow<1)||!S.calm&&S.cur<.24||playing()},
  paint(g,S){if(born){const e=S.now-born;quill=S.calm||S.cur>.5?1:S.clamp(e/1700);grow=S.calm||S.cur>.5?1:S.clamp((e-1650)/900)}
   if(S.wide&&big){world(g,S);g.fillStyle='#0E0A07';g.fillRect(P.x,0,P.w,S.H)}else{g.fillStyle='#0E0A07';g.fillRect(0,0,S.W,S.H)}
-  for(let i=Math.max(0,Math.floor(S.X));i<=Math.min(S.N-1,Math.ceil(S.X));i++){const d=i-S.X,y=d*(S.H+VG);if(y>=S.H||y<=-S.H)continue;g.save();g.beginPath();g.rect(P.x,y,P.w,S.H);g.clip();S.pic(i,P.x,y-d*S.H*.26,P.w,S.H);if(d<0){g.globalAlpha=-d*.45;g.fillStyle='#0A0705';g.fillRect(P.x,y,P.w,S.H)}g.restore()}
+  for(let i=Math.max(0,Math.floor(S.X));i<=Math.min(S.N-1,Math.ceil(S.X));i++){const d=i-S.X,y=d*(S.H+VG);if(y>=S.H||y<=-S.H)continue;g.save();g.beginPath();g.rect(P.x,y,P.w,S.H);g.clip();if(!i&&shown&&S.cur<.12&&!S.state().open||!S.pic(i,P.x,y-d*S.H*.26,P.w,S.H)&&shown&&!i){const k=Math.max(P.w/540,S.H/960);g.drawImage(shown,P.x+(P.w-540*k)/2,y+(S.H-960*k)/2-d*S.H*.26,540*k,960*k)}if(d<0){g.globalAlpha=-d*.45;g.fillStyle='#0A0705';g.fillRect(P.x,y,P.w,S.H)}g.restore()}
   /* the ground under the words */
   const n=dusk(),hold=1-S.ease(S.start[11]+.36*LEN[11],S.start[11]+.46*LEN[11],S.cur)*.75;if(!big){const top=S.safe-330,b=g.createLinearGradient(0,S.H,0,top),c=[0,1,2].map(k=>Math.round(S.mix([24,14,7][k],[5,6,14][k],n)));b.addColorStop(0,`rgba(${c},${.92*hold})`);b.addColorStop(.40,`rgba(${c},${.76*hold})`);b.addColorStop(.72,`rgba(${c},${.34*hold})`);b.addColorStop(1,`rgba(${c},0)`);g.fillStyle=b;g.fillRect(0,top,S.W,S.H-top);
    const p=sunAt();if(p<1)sun(g,S.rtl?0:S.W,S.mix(S.safe*.155,S.safe*.74,p),Math.max(15,S.W*.042),1-S.ease(.90,1,p))}
   drawTitle(g,S);drawCables(g,S)},
  tick(S){const c=S.cur;for(const k of caps){const on=drawn&&c>=k.a&&c<k.b;if(on!==k.on){k.on=on;k.e.classList.toggle('on',on)}}
-  const cl=(n,v)=>{if(S['_'+n]!==v){S['_'+n]=v;root.classList.toggle(n,v)}};cl('end',c>=S.start[11]+.74*LEN[11]);if(S._end&&video.preload==='none'){video.preload='auto';$('.print img').decode().catch(()=>{})}if(!S._end&&!video.paused)video.pause();if(!S._end&&S._was){root.classList.remove('seen')}S._was=S._end;
+  const cl=(n,v)=>{if(S['_'+n]!==v){S['_'+n]=v;root.classList.toggle(n,v)}};cl('end',c>=S.start[11]+.74*LEN[11]);if(S._end&&video.preload==='none')video.preload='auto';if(c>S.start[8]&&!photo.src){photo.src='poster.webp';photo.decode().catch(()=>{})}if(!S._end&&!video.paused)video.pause();if(!S._end&&S._was){root.classList.remove('seen')}S._was=S._end;
   const p=pic(.575,.50);$('.tap').style.transform=`translate(${p[0]}px,${p[1]+(5-S.X)*(S.H+VG)}px)`},
- ready(S){begin();load('title.webp').then(m=>{ink=lettering(m);born=S.now||performance.now();S.touch()});load('street.webp').then(m=>{const c=leaf(m.width,m.height),k=c.getContext('2d',{willReadFrequently:true});k.drawImage(m,0,0);const d=k.getImageData(0,0,c.width,c.height),a=d.data;for(let i=0;i<a.length;i+=4){a[i+3]=a[i];a[i]=15;a[i+1]=11;a[i+2]=9}k.putImageData(d,0,0);street=c;S.touch()});
-  const i=$('.first');i.classList.add('off');setTimeout(()=>i.remove(),600)}});
+ ready(S){S.quiet=false;begin();if(!ink)front.classList.add('off')}});
+S.quiet=true;setTimeout(()=>{S.quiet=false;S.touch()},9000);   // the packs wait for the small pictures
 $('.tap').onclick=press;$('.hush').onclick=hush;
 const film=()=>{hush();root.classList.add('playing','seen');$('.print').classList.add('live');video.controls=true;zoom(1);video.play().catch(()=>{})};$('.hit').onclick=film;
 video.addEventListener('ended',()=>{root.classList.remove('playing','seen');video.controls=false;zoom(0);setTimeout(()=>{$('.print').classList.remove('live');video.load()},640)});
