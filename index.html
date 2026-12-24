@@ -9,6 +9,7 @@
 <meta property="og:title" content="سلطان باقطيان"><meta property="og:description" content="فنان ومخرج إبداعي بالذكاء الاصطناعي">
 <meta property="og:image" content="https://sultanbaqutayyan.github.io/share-home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="promo/tall.jpg" media="(max-width:899px)"><link rel="preload" as="image" href="promo/wide.jpg" media="(min-width:900px)">
 <link rel="preload" as="font" type="font/woff2" href="fonts/readex-700.woff2" crossorigin>
 <style>
 @font-face{font-family:"Readex Pro";font-weight:500;font-display:swap;src:url(fonts/readex-500.woff2) format("woff2")}
@@ -20,15 +21,21 @@ html{background:#fff;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;position:relative;color:var(--ink);font:500 17px/1.6 "Readex Pro","SF Arabic",Tahoma,sans-serif;overflow-x:hidden}
 #ribbon{position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 a{color:inherit;text-decoration:none}
-header{direction:rtl;display:flex;justify-content:space-between;align-items:flex-start;padding:max(12px,env(safe-area-inset-top)) 16px 0}
+.promo{position:relative;overflow:hidden;aspect-ratio:4/5;max-height:72vh;max-height:72svh;width:100%;background:#fff}
+.promo video{display:block;width:100%;height:100%;object-fit:cover}
+.promo .lang{position:absolute;top:max(12px,env(safe-area-inset-top));left:16px}
+.keys{position:absolute;bottom:14px;inset-inline:16px;display:flex;justify-content:space-between}
+.keys button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:46px;min-height:46px;padding:0 13px;border:0;border-radius:99px;color:#0F3CC4;font:inherit;font-size:16px;line-height:1.2;cursor:pointer;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 0 .5px rgba(20,28,60,.2),0 12px 26px -14px rgba(20,28,60,.6)}
+.keys svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.keys .f{fill:currentColor}
+.keys button:not(.on) .b,.keys .on .a{display:none}
 .lang{display:inline-flex;align-items:center;min-height:44px;padding:0 19px;border-radius:99px;color:#0F3CC4;font-size:17px;line-height:1.2;background:linear-gradient(155deg,rgba(255,255,255,.80),rgba(250,251,255,.66) 55%,rgba(255,255,255,.72));-webkit-backdrop-filter:blur(5px) saturate(1.4) brightness(1.08);backdrop-filter:blur(5px) saturate(1.4) brightness(1.08);box-shadow:inset 0 1px 1px #fff,inset 0 0 0 1px rgba(255,255,255,.6),0 0 0 .5px rgba(20,28,60,.20),0 12px 26px -14px rgba(20,28,60,.45)}.lang:active{background:rgba(255,255,255,.9)}
-.logo{display:block;width:104px;height:auto}
 main{padding:0 20px}
 h1{margin:0;font-weight:700;font-size:clamp(54px,17.2vw,150px);line-height:1.12}h1 span{display:block}
-.latin{margin:6px 0 0;font-size:clamp(18px,5vw,30px);line-height:1.3;color:var(--soft);text-align:right}
-.name{padding-top:26px;text-align:right}[dir=ltr] h1{font-size:clamp(36px,11.5vw,112px);line-height:1.14}
+.latin{margin:6px 0 0;font-size:clamp(18px,5vw,30px);line-height:1.3;color:var(--soft);text-align:start}
+.job{margin:16px 0 0;font-weight:700;font-size:21px;line-height:1.45;text-wrap:balance}.say{margin:4px 0 0;font-size:17px;line-height:1.6;text-wrap:balance}
+.name{padding-top:22px;text-align:start}[dir=ltr] h1{font-size:clamp(36px,11.5vw,112px);line-height:1.14}
 /* every section stands in a clear glass box, ordered like an iPhone screen, and the ribbons of the logo show through */
-.low{padding:max(130px,33.5vw) 0 max(128px,33vw);display:grid;gap:14px}
+.low{padding:26px 0 max(110px,28vw);display:grid;gap:14px}
 .box{border-radius:26px;padding:16px 16px 8px;background:linear-gradient(155deg,rgba(255,255,255,.56),rgba(250,251,255,.41) 55%,rgba(255,255,255,.48));-webkit-backdrop-filter:blur(5px) saturate(1.4) brightness(1.08);backdrop-filter:blur(5px) saturate(1.4) brightness(1.08);box-shadow:inset 0 1px 1px #fff,inset 1px 1px 0 rgba(255,255,255,.85),inset -1px -1px 0 rgba(255,255,255,.55),inset 0 14px 22px -16px rgba(255,255,255,.95),0 0 0 .5px rgba(20,28,60,.20),0 20px 44px -20px rgba(20,28,60,.42)}
 @supports(corner-shape:squircle){.box{border-radius:44px;corner-shape:squircle}}
 h2{margin:0;font-weight:700;font-size:22px;line-height:1.35}
@@ -38,47 +45,48 @@ i,.box p{margin:0;font-style:normal;font-size:15px;line-height:1.5;text-wrap:bal
 .row:active{background:rgba(20,28,60,.06)}
 .go{width:9px;height:15px;fill:none;stroke:#2B3552;stroke-opacity:.45;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}[dir=ltr] .go{transform:scaleX(-1)}
 .who{padding:12px 16px 12px 12px;padding-inline:12px 18px}.who .row{grid-template-columns:72px 1fr 9px}.who img{display:block;width:72px;height:72px;border-radius:50%}.who h2{font-size:20px}
-#list .row{grid-template-columns:72px 1fr auto;padding:10px 0}
-#list img{order:-1;display:block;width:72px;height:72px;object-fit:cover;object-position:50% 38%;border-radius:17px}
-#list b{display:block;font-weight:700;font-size:17px;line-height:1.4;text-wrap:balance}
-/* four projects or more stand like the apps on a phone's home screen, twelve to a page. More than twelve: the pages are swiped and dots show the place, so the box never grows */
-#list.apps{display:flex;margin:0 -16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}#list.apps::-webkit-scrollbar{display:none}#list.apps>li{flex:0 0 100%;padding:14px 16px 8px;scroll-snap-align:start;scroll-snap-stop:always}#list.apps li:before{display:none!important}
-#list.apps ul{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 10px}#list.apps a{display:grid;justify-items:center;align-content:start;gap:7px;text-align:center;border-radius:16px}#list.apps a:active img{filter:brightness(.82)}
-#list.apps img{order:0;width:100%;max-width:92px;height:auto;aspect-ratio:1;border-radius:23%;box-shadow:0 0 0 .5px rgba(20,28,60,.18),0 8px 16px -8px rgba(20,28,60,.55)}#list.apps b{font-size:13.5px;line-height:1.35}
-.dots{display:flex;justify-content:center;margin:0 0 4px}.dots button{display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;background:none;cursor:pointer}.dots button:before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(20,28,60,.26);transition:background .2s,transform .2s}.dots [aria-current]:before{background:#174CEB;transform:scale(1.15)}.dots:empty{display:none}
-#list .open{padding:6px 15px 7px;border-radius:99px;background:rgba(255,255,255,.88);box-shadow:0 0 0 .5px rgba(20,28,60,.10),0 4px 10px -5px rgba(20,28,60,.35);color:#0F3CC4;font-weight:700;font-size:15px;line-height:1.3}
+/* every work shows its cover at a size worth looking at */
+.works{padding:16px}.works ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.works a{position:relative;display:block;overflow:hidden;border-radius:18px;aspect-ratio:4/5;color:#fff;background:#141C33;box-shadow:0 14px 26px -16px rgba(20,28,60,.8)}
+.works img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.works a div{position:absolute;inset:auto 0 0;padding:44px 12px 11px;background:linear-gradient(#0a102600,#0a1026d9 62%)}
+.works b{display:block;font-weight:700;font-size:17px;line-height:1.35}.works i{display:block;margin-top:2px;font-size:13.5px;line-height:1.45}
+.works a:active img{transform:scale(1.03)}
 .reach .row{grid-template-columns:40px auto 1fr;min-height:58px;font-size:17px;line-height:1.3}
 .reach .row bdi{justify-self:end;font-size:16px}.reach .row .go{justify-self:end}
 .reach .row>svg:first-child{width:40px;height:40px;border-radius:11px;padding:9px;color:#fff;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .c1 .row>svg:first-child{background:linear-gradient(180deg,#2F7BF6,#174CEB)}.c2 .row>svg:first-child{background:linear-gradient(180deg,#A55BF5,#812CF0)}.c3 .row>svg:first-child{background:linear-gradient(180deg,#FF9D78,#E0558A)}
-li+li{position:relative}li+li:before{content:"";position:absolute;top:0;inset-inline:54px 0;height:1px;background:rgba(20,28,60,.12)}#list li+li:before{inset-inline-start:86px}
-@media(hover:hover){.row:hover{background:rgba(255,255,255,.42)}}
+.reach li+li{position:relative}.reach li+li:before{content:"";position:absolute;top:0;inset-inline:54px 0;height:1px;background:rgba(20,28,60,.12)}
+@media(hover:hover){.works a:hover img{transform:scale(1.05)}.row:hover{background:rgba(255,255,255,.42)}}
 @media(max-width:349px){.reach .row bdi{font-size:14px}}
 a:focus-visible{outline:3px solid var(--blue);outline-offset:6px;border-radius:6px}
 @media(min-width:900px){
- header{padding:22px 34px 0}.logo{width:140px}
- main{padding:0 max(7vw,60px)}
- h1{font-size:min(10vw,136px)}[dir=ltr] h1{font-size:min(8vw,112px)}
- .name{padding-top:22px}
- .low{padding:118px 0 84px;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr) minmax(0,1.1fr);gap:20px;align-items:stretch}
- .box{padding:22px 22px 12px}h2{font-size:24px}
- .who{display:grid;align-items:center;padding:22px}.who .row{grid-template-columns:104px 1fr 9px;gap:18px}.who img{width:104px;height:104px}.who h2{font-size:24px}
- #list{margin-top:8px}#list.apps{margin:0 -22px}#list.apps>li{padding:18px 22px 8px}#list.apps ul{gap:20px 16px}#list.apps b{font-size:14.5px}#list .row{grid-template-columns:96px 1fr auto;gap:18px}#list img{width:96px;height:96px;border-radius:22px}#list b{font-size:18px}
- .reach ul{margin-top:4px}
+ .promo{aspect-ratio:auto;height:78vh;height:78svh;max-height:none}.promo .lang{top:22px;left:34px}.keys{bottom:24px;inset-inline:34px}.keys button{min-height:52px;min-width:52px;font-size:17px}
+ main{padding:0 max(5vw,40px);max-width:1520px;margin:0 auto}
+ h1{font-size:min(8.6vw,128px)}h1 span{display:inline}[dir=ltr] h1{font-size:min(7vw,104px)}
+ .name{padding-top:34px}.latin{display:none}.job{margin-top:10px;font-size:32px}.say{font-size:21px}
+ .low{padding:34px 0 90px;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:20px;align-items:stretch}
+ .box{padding:22px}h2{font-size:25px}
+ .who,.reach{grid-column:1/-1}.who .row{grid-template-columns:104px 1fr 9px;gap:20px}.who img{width:104px;height:104px}.who h2{font-size:28px}.who p{font-size:18px}
+ .works ul{gap:16px;margin-top:16px}#songs{grid-template-columns:repeat(3,minmax(0,1fr))}#ads{flex:1;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr)}.wad{display:flex;flex-direction:column}#ads a{aspect-ratio:auto;height:100%}#ads img{position:absolute;inset:0}
+ .works b{font-size:20px}.works i{font-size:15.5px}.works a div{padding:60px 16px 15px}
+ .reach ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 56px;margin-top:8px}.reach li+li:before{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* a phone without WebGL still gets the colours at the edges */
 .flat{background:radial-gradient(60vw 40vw at 0 12%,#20CBE155,#fff0),radial-gradient(60vw 50vw at 100% 45%,#812CF04d,#fff0),radial-gradient(90vw 40vw at 20% 100%,#FF9D7866,#fff0),radial-gradient(70vw 40vw at 100% 100%,#174CEB4d,#fff0)}
 </style></head><body>
 <canvas id="ribbon" aria-hidden="true"></canvas>
-<header><img class="logo" src="sultan-studio.webp" alt="Sultan Studio" width="480" height="485"><a class="lang" id="lang" href="#en" lang="en">English</a></header>
+<section class="promo" id="promo"><video id="pv" muted loop playsinline preload="auto" aria-label="Sultan Studio"></video><a class="lang" id="lang" href="#en" lang="en">English</a>
+<div class="keys"><button type="button" id="snd"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="a" d="M16 9.500l5 5M21 9.500l-5 5"/><path class="b" d="M15.500 9a4.200 4.200 0 0 1 0 6M18.300 6.300a8 8 0 0 1 0 11.400"/></svg><span class="a" data-t="son">شغّل الصوت</span><span class="b" data-t="soff">اكتم الصوت</span></button>
+<button type="button" id="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a f" d="M8 5.500v13l10.500-6.500z"/><path class="b" d="M8.500 6v12M15.500 6v12" stroke-width="3"/></svg></button></div></section>
 <main>
-<section class="name"><h1><span data-t="first">سلطان</span> <span data-t="last">باقطيان</span></h1><p class="latin" id="other" lang="en" dir="ltr">Sultan Baqutayyan</p></section>
+<section class="name"><h1><span data-t="first">سلطان</span> <span data-t="last">باقطيان</span></h1><p class="latin" id="other" lang="en" dir="ltr">Sultan Baqutayyan</p><p class="job" data-t="job">فنان ومخرج إبداعي بالذكاء الاصطناعي</p><p class="say" data-t="say">أغاني وكليبات وإعلانات، من الفكرة إلى آخر لقطة.</p></section>
 <div class="low">
-<section class="box who"><a class="row" id="who" href="about/"><img src="about/face.jpg" alt="" width="264" height="264"><div><h2 data-t="about">نبذة عني</h2><p data-t="job">فنان ومخرج إبداعي بالذكاء الاصطناعي</p></div><svg class="go" viewBox="0 0 9 15" aria-hidden="true"><path d="M7.5 1.5l-6 6 6 6"/></svg></a></section>
-<section class="box"><h2 data-t="work">المشاريع</h2>
-<ul id="list"><li><a class="row" href="khalloh-bhalo/"><div><b>كليب خلّوه بحاله</b><i>قصة تمشي مع إصبعك</i></div><span class="open">عرض</span><img src="khalloh-bhalo/cover.jpg" alt="" width="900" height="1125" loading="lazy"></a></li><li><a class="row" href="satco-project/"><div><b>فيلم ساتكو التعريفي 2026</b><i>بالعربية والإنجليزية</i></div><span class="open">عرض</span><img src="satco-project/cover.jpg" alt="" width="900" height="1125" loading="lazy"></a></li></ul><div class="dots" id="dots"></div></section>
-<section class="box reach"><h2 data-t="reach">تواصل معي</h2><ul>
+<section class="box who"><a class="row" id="who" href="about/"><img src="about/face.jpg" alt="" width="264" height="264"><div><h2 data-t="about">رحلتي</h2><p data-t="abouts">من كاميرا النوكيا إلى الكليبات</p></div><svg class="go" viewBox="0 0 9 15" aria-hidden="true"><path d="M7.5 1.5l-6 6 6 6"/></svg></a></section>
+<section class="box works wsong"><h2 data-t="songs">أغاني وكليبات</h2><ul id="songs"><li><a href="najmet-layl/"><img src="najmet-layl/cover-600.webp" alt="" width="600" height="750" loading="lazy"><div><b>نجمة ليل</b><i>نجمة تمشي مع إصبعك بالثلج</i></div></a></li><li><a href="habibi-rohi/"><img src="habibi-rohi/cover-600.webp" alt="" width="600" height="750" loading="lazy"><div><b>حبيبي روحي</b><i>البخاخ بيدك والحي يرقص</i></div></a></li><li><a href="ittafaqna/"><img src="ittafaqna/cover-600.webp" alt="" width="600" height="750" loading="lazy"><div><b>اتفقنا باختلافنا</b><i>جدار يكبر بينهم مع إصبعك</i></div></a></li><li><a href="inti-meen/"><img src="inti-meen/cover-600.webp" alt="" width="600" height="750" loading="lazy"><div><b>إنتي مين؟</b><i>غشاء ينمسح بإصبعك</i></div></a></li><li><a href="ten-years-back/"><img src="ten-years-back/cover-600.webp" alt="" width="600" height="750" loading="lazy"><div><b>رجعيني عشر سنين</b><i>الشمس تنزل مع إصبعك</i></div></a></li><li><a href="khalloh-bhalo/"><img src="khalloh-bhalo/cover-600.webp" alt="" width="600" height="750" loading="lazy"><div><b>خلّوه بحاله</b><i>قصة تمشي مع إصبعك</i></div></a></li></ul></section>
+<section class="box works wad"><h2 data-t="ads">إعلانات وأفلام</h2><ul id="ads"><li><a href="bionixa/"><img src="bionixa/cover-600.webp" alt="" width="600" height="750" loading="lazy"><div><b>تفتيش الحماة</b><i>امسح الغبار قبل توصل أم فهد</i></div></a></li><li><a href="satco-project/"><img src="satco-project/cover-600.webp" alt="" width="600" height="750" loading="lazy"><div><b>فيلم ساتكو</b><i>بالعربية والإنجليزية</i></div></a></li></ul></section>
+<section class="box reach"><h2 data-t="reach">عندك فكرة؟ خلنا نسويها</h2><ul>
 <li class="c1"><a href="https://www.linkedin.com/in/sultan-baqutayyan-1b028878/" target="_blank" rel="noopener me" class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><circle cx="8.6" cy="10" r="2.1"/><path d="M5.4 16.2c.4-2 1.6-3 3.2-3s2.8 1 3.2 3M15 9.5h3.5M15 13h3.5"/></svg><span data-t="li">لينكدإن</span><svg class="go" viewBox="0 0 9 15" aria-hidden="true"><path d="M7.5 1.5l-6 6 6 6"/></svg></a></li>
 <li class="c2" hidden><a class="row" data-c="mailto:|c3VsdGFuQGhvdG1haWwuc2s="><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3.5 7l8.5 6.2L20.5 7"/></svg><span data-t="mail">الإيميل</span></a></li>
 <li class="c3" hidden><a class="row" data-c="tel:|Kzk2NiA1MCAxNTcgMTQwMA=="><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 3.2l2.3.5c.5.1.8.5.9 1l.5 2.7c.1.5-.1.9-.5 1.2L8.7 9.9c1.2 2.4 3 4.2 5.4 5.4l1.3-1.7c.3-.4.7-.6 1.2-.5l2.7.5c.5.1.9.5 1 .9l.5 2.3c.1.6-.2 1.2-.8 1.4-1 .4-2.1.6-3.2.5C9.7 18 6 14.3 5.3 7.2c-.1-1.1.1-2.2.5-3.2.2-.6.8-.9 1.4-.8z"/></svg><span data-t="call">الجوال</span></a></li>
@@ -89,16 +97,26 @@ a:focus-visible{outline:3px solid var(--blue);outline-offset:6px;border-radius:6
 // the address and the number are put together here, so that simple mail harvesters do not collect them
 document.querySelectorAll('[data-c]').forEach(a=>{const [k,v]=a.dataset.c.split('|'),t=atob(v),s=document.createElement('bdi');a.href=k+t.replace(/ /g,'');s.dir='ltr';s.textContent=t;a.append(s);a.parentNode.hidden=false});
 // two languages in one page: #en is English. The projects come from projects.json: add an entry there and it appears here in both
-{const EN={first:'Sultan',last:'Baqutayyan',about:'About me',job:'Artist & AI Creative Director',work:'Projects',reach:'Contact',li:'LinkedIn',mail:'Email',call:'Phone'},AR={},
-el=[...document.querySelectorAll('[data-t]')],$=i=>document.getElementById(i),list=$('list'),x=s=>String(s||'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-el.forEach(e=>AR[e.dataset.t]=e.textContent);let P=[{"folder": "khalloh-bhalo", "title": "كليب خلّوه بحاله", "note": "قصة تمشي مع إصبعك", "title_en": "Leave Him Be, a clip", "note_en": "A story your finger moves", "short": "خلّوه بحاله", "short_en": "Leave Him Be", "cover": "cover.jpg"}, {"folder": "satco-project", "title": "فيلم ساتكو التعريفي 2026", "note": "بالعربية والإنجليزية", "title_en": "SATCO corporate film 2026", "note_en": "Arabic and English", "short": "فيلم ساتكو", "short_en": "SATCO film", "cover": "cover.jpg"}];
+{const EN={first:'Sultan',last:'Baqutayyan',job:'Artist & AI Creative Director',say:'Songs, clips and ads, from the idea to the last shot.',about:'My journey',abouts:'From a Nokia camera to music clips',songs:'Songs and clips',ads:'Ads and films',reach:'Got an idea? Let’s make it',li:'LinkedIn',mail:'Email',call:'Phone',son:'Sound on',soff:'Sound off'},AR={},
+el=[...document.querySelectorAll('[data-t]')],$=i=>document.getElementById(i),x=s=>String(s||'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+el.forEach(e=>AR[e.dataset.t]=e.textContent);let P=null;
 const show=()=>{const en=location.hash==='#en',d=document.documentElement,T=en?EN:AR,go=en?'#en':'';d.lang=en?'en':'ar';d.dir=en?'ltr':'rtl';el.forEach(e=>e.textContent=T[e.dataset.t]);
-$('who').href='about/'+go;const o=$('other'),g=$('lang');o.textContent=en?'سلطان باقطيان':'Sultan Baqutayyan';o.lang=en?'ar':'en';o.dir=en?'rtl':'ltr';g.textContent=en?'العربية':'English';g.href=en?'#ar':'#en';g.lang=en?'ar':'en';
-document.title=en?'Sultan Baqutayyan | سلطان باقطيان':'سلطان باقطيان | Sultan Baqutayyan';
-const many=P.length>3,app=p=>`<li><a href="${x(p.folder)}/${go}"><img src="${x(p.folder)}/${x(p.cover||'cover.jpg')}" alt="" width="900" height="1125" loading="lazy"><b>${x(en&&(p.short_en||p.title_en)||p.short||p.title)}</b></a></li>`,row=p=>`<li><a class="row" href="${x(p.folder)}/${go}"><div><b>${x(en&&p.title_en||p.title)}</b><i>${x(en&&p.title_en?p.note_en:p.note)}</i></div><span class="open">${en?'View':'عرض'}</span><img src="${x(p.folder)}/${x(p.cover||'cover.jpg')}" alt="" width="900" height="1125" loading="lazy"></a></li>`;
-let h='',n=0;if(many)for(;n*12<P.length;n++)h+='<li><ul>'+P.slice(n*12,n*12+12).map(app).join('')+'</ul></li>';else h=P.map(row).join('');list.className=many?'apps':'';
-if(h!==list.innerHTML.trim())list.innerHTML=h;const dots=$('dots');dots.innerHTML=n>1?Array.from({length:n},(_,i)=>`<button type="button" aria-label="${en?'Projects, page':'المشاريع، صفحة'} ${i+1}"></button>`).join(''):'';const mark=()=>{const at=Math.round(Math.abs(list.scrollLeft)/list.clientWidth);[...dots.children].forEach((b,i)=>i===at?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))};[...dots.children].forEach((b,i)=>b.onclick=()=>list.children[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'}));list.onscroll=mark;mark();window.__turn&&window.__turn()};
-addEventListener('hashchange',show);show();fetch('projects.json',{cache:'no-cache'}).then(r=>r.json()).then(p=>{P=p;show()}).catch(()=>{})}
+$('who').href='about/'+go;const o=$('other'),g=$('lang');o.textContent=en?'سلطان باقطيان':'Sultan Baqutayyan';o.lang=en?'ar':'en';o.dir=en?'rtl':'ltr';o.style.textAlign=en?'left':'right';g.textContent=en?'العربية':'English';g.href=en?'#ar':'#en';g.lang=en?'ar':'en';
+document.title=en?'Sultan Baqutayyan | سلطان باقطيان':'سلطان باقطيان | Sultan Baqutayyan';$('pl').setAttribute('aria-label',en?'Play or pause':'تشغيل أو إيقاف');
+// "kind":"ad" puts a work under ads and films, anything else stands with the songs and clips
+if(P){const card=p=>`<li><a href="${x(p.folder)}/${go}"><img src="${x(p.folder)}/${x(p.thumb||p.cover||'cover.jpg')}" alt="" width="600" height="750" loading="lazy"><div><b>${x(en&&(p.short_en||p.title_en)||p.short||p.title)}</b><i>${x(en&&p.title_en?p.note_en:p.note)}</i></div></a></li>`;
+for(const [id,f] of [['songs',p=>p.kind!=='ad'],['ads',p=>p.kind==='ad']]){const h=P.filter(f).map(card).join('');if($(id).dataset.h!==h){$(id).dataset.h=h;$(id).innerHTML=h}}}window.__turn&&window.__turn()};
+addEventListener('hashchange',show);show();fetch('projects.json',{cache:'no-cache'}).then(r=>r.json()).then(p=>{P=p;show()}).catch(()=>{});
+// the promo: starts by itself without sound, stops when it is off the screen
+const v=$('pv'),s=$('snd'),k=$('pl'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,m=matchMedia('(min-width:900px)');let want=!still,seen=true;
+const src=()=>{const f='promo/'+(m.matches?'wide':'tall');v.poster=f+(still?'-logo':'')+'.jpg';v.src=f+'.mp4';run()},run=()=>{if(want&&seen)v.play().catch(()=>{});else v.pause()};
+s.onclick=()=>{v.muted=!v.muted;if(!v.muted){v.currentTime=0;want=true;run()}s.classList.toggle('on',!v.muted)};
+k.onclick=()=>{want=v.paused;run()};v.onplay=v.onpause=()=>k.classList.toggle('on',!v.paused);
+m.addEventListener('change',src);new IntersectionObserver(e=>{seen=e[0].isIntersecting;run()},{threshold:.15}).observe($('promo'));src()}
+// the ribbons of this page: out from under the promo, past the name, through the works, and away below the contact box
+window.WAY=c=>{const {W,H,box,$,S,E}=c,en=document.documentElement.dir==='ltr',M=s=>{const b=box($(s));return en?{...b,l:W-b.r,r:W-b.l}:b},pr=M('.promo'),n=M('.name'),w=M('.who'),g=M('.wsong'),a=M('.wad'),t=M('.reach'),X=p=>p.map(q=>[en?W-q[0]:q[0],q[1]]);
+ if(W<900)return [{rb:S,u:1.05,in:.1,out:.1,p:X([[-W*.3,pr.b+70],[W*.03,pr.b+92],[W*.12,n.t+n.h*.62],[W*.12,n.b],[W*.4,w.t+w.h*.6],[W*.9,w.b+20],[W*.95,g.t+g.h*.2],[W*.5,g.t+g.h*.36],[W*.06,g.t+g.h*.55],[W*.3,g.t+g.h*.78],[W*.9,g.b],[W*.9,a.t+a.h*.45],[W*.3,a.t+a.h*.7],[W*.08,t.t],[W*.35,t.b-t.h*.2],[W*.7,t.b+W*.13],[W*1.2,t.b+W*.15]])}];
+ return [{rb:S,u:1,in:.1,out:.1,p:X([[-W*.12,pr.b+130],[W*.06,pr.b+122],[W*.19,n.t+n.h*.66],[W*.1,w.t+10],[W*.16,w.b],[W*.5,g.t+30],[W*.93,g.t+g.h*.2],[W*.9,g.t+g.h*.55],[W*.5,g.t+g.h*.62],[W*.1,g.t+g.h*.72],[W*.12,g.b+10],[W*.5,t.t+t.h*.5],[W*.85,t.b],[W*1.15,t.b-40]])}]};
 (()=>{
 const cv=document.getElementById('ribbon'), gl=cv.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true}); if(!gl){document.body.classList.add('flat');return}
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches, hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);

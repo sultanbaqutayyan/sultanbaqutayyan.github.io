@@ -7,7 +7,9 @@
     "note_en": "A star walks with your finger in the snow",
     "short": "نجمة ليل",
     "short_en": "Najmet Layl",
-    "cover": "cover.jpg"
+    "cover": "cover.jpg",
+    "kind": "song",
+    "thumb": "cover-600.webp"
   },
   {
     "folder": "bionixa",
@@ -17,7 +19,9 @@
     "note_en": "Wipe the dust before she arrives",
     "short": "تفتيش الحماة",
     "short_en": "The Inspection",
-    "cover": "cover.jpg"
+    "cover": "cover.jpg",
+    "kind": "ad",
+    "thumb": "cover-600.webp"
   },
   {
     "folder": "habibi-rohi",
@@ -27,7 +31,9 @@
     "note_en": "You spray, the street dances",
     "short": "حبيبي روحي",
     "short_en": "Habibi Rohi",
-    "cover": "cover.jpg"
+    "cover": "cover.jpg",
+    "kind": "song",
+    "thumb": "cover-600.webp"
   },
   {
     "folder": "ittafaqna",
@@ -37,7 +43,9 @@
     "note_en": "A wall grows as you scroll",
     "short": "اتفقنا باختلافنا",
     "short_en": "Agreed to Differ",
-    "cover": "cover.jpg"
+    "cover": "cover.jpg",
+    "kind": "song",
+    "thumb": "cover-600.webp"
   },
   {
     "folder": "inti-meen",
@@ -47,7 +55,9 @@
     "note_en": "A sheet your finger wipes",
     "short": "إنتي مين؟",
     "short_en": "Who Are You?",
-    "cover": "cover.jpg"
+    "cover": "cover.jpg",
+    "kind": "song",
+    "thumb": "cover-600.webp"
   },
   {
     "folder": "ten-years-back",
@@ -57,7 +67,9 @@
     "note_en": "The sun sets as you scroll",
     "short": "رجعيني عشر سنين",
     "short_en": "Ten Years Back",
-    "cover": "cover.jpg"
+    "cover": "cover.jpg",
+    "kind": "song",
+    "thumb": "cover-600.webp"
   },
   {
     "folder": "khalloh-bhalo",
@@ -67,7 +79,9 @@
     "note_en": "A story your finger moves",
     "short": "خلّوه بحاله",
     "short_en": "Leave Him Be",
-    "cover": "cover.jpg"
+    "cover": "cover.jpg",
+    "kind": "song",
+    "thumb": "cover-600.webp"
   },
   {
     "folder": "satco-project",
@@ -77,6 +91,8 @@
     "note_en": "Arabic and English",
     "short": "فيلم ساتكو",
     "short_en": "SATCO film",
-    "cover": "cover.jpg"
+    "cover": "cover.jpg",
+    "kind": "ad",
+    "thumb": "cover-600.webp"
   }
 ]
