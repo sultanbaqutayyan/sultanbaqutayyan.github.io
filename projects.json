@@ -7,7 +7,9 @@
     "note_en": "A comic book your finger turns",
     "short": "ختمت كل الحلا",
     "short_en": "Khatamt El Hala",
-    "cover": "cover.jpg"
+    "cover": "cover.jpg",
+    "kind": "song",
+    "thumb": "cover-900.webp"
   },
   {
     "folder": "najmet-layl",
