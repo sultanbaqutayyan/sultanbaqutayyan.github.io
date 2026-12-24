@@ -9,7 +9,6 @@
 <meta property="og:title" content="سلطان باقطيان"><meta property="og:description" content="فنان ومخرج إبداعي بالذكاء الاصطناعي">
 <meta property="og:image" content="https://sultanbaqutayyan.github.io/share-home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="promo/tall.jpg" media="(max-width:899px)"><link rel="preload" as="image" href="promo/wide.jpg" media="(min-width:900px)">
 <link rel="preload" as="font" type="font/woff2" href="fonts/readex-700.woff2" crossorigin>
 <style>
 @font-face{font-family:"Readex Pro";font-weight:500;font-display:swap;src:url(fonts/readex-500.woff2) format("woff2")}
@@ -21,13 +20,13 @@ html{background:#fff;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;position:relative;color:var(--ink);font:500 17px/1.6 "Readex Pro","SF Arabic",Tahoma,sans-serif;overflow-x:hidden}
 #ribbon{position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 a{color:inherit;text-decoration:none}
-.promo{position:relative;overflow:hidden;aspect-ratio:4/5;max-height:72vh;max-height:72svh;width:100%;background:#fff}
-.promo video{display:block;width:100%;height:100%;object-fit:cover}
-.promo .lang{position:absolute;top:max(12px,env(safe-area-inset-top));left:16px}
-.keys{position:absolute;bottom:14px;inset-inline:16px;display:flex;justify-content:space-between}
-.keys button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:46px;min-height:46px;padding:0 13px;border:0;border-radius:99px;color:#0F3CC4;font:inherit;font-size:16px;line-height:1.2;cursor:pointer;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 0 .5px rgba(20,28,60,.2),0 12px 26px -14px rgba(20,28,60,.6)}
-.keys svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.keys .f{fill:currentColor}
-.keys button:not(.on) .b,.keys .on .a{display:none}
+.promo{position:relative;overflow:hidden;height:clamp(196px,54vw,300px);background:#fff}
+.promo canvas,#wall{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#wall{direction:ltr;visibility:hidden;background:#0A1026}.opening #wall{visibility:visible}#wall div{position:absolute;top:0;height:100%;overflow:hidden;transform:translateY(101%)}#wall img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+/* the sweep: the four colours of the logo, soft at the back edge */
+#wipe{position:absolute;top:-4%;left:-14vw;width:30vw;height:108%;visibility:hidden;pointer-events:none}#wipe svg{display:block;width:100%;height:100%}
+#logo{position:absolute;top:50%;left:50%;height:92%;aspect-ratio:480/485;translate:-50% -50%;padding:0;border:0;background:none;mix-blend-mode:multiply;cursor:pointer}#logo img{display:block;width:100%;height:100%}.opening #logo{opacity:0}
+.promo .lang{position:absolute;z-index:2;top:max(12px,env(safe-area-inset-top));left:16px}
 .lang{display:inline-flex;align-items:center;min-height:44px;padding:0 19px;border-radius:99px;color:#0F3CC4;font-size:17px;line-height:1.2;background:linear-gradient(155deg,rgba(255,255,255,.80),rgba(250,251,255,.66) 55%,rgba(255,255,255,.72));-webkit-backdrop-filter:blur(5px) saturate(1.4) brightness(1.08);backdrop-filter:blur(5px) saturate(1.4) brightness(1.08);box-shadow:inset 0 1px 1px #fff,inset 0 0 0 1px rgba(255,255,255,.6),0 0 0 .5px rgba(20,28,60,.20),0 12px 26px -14px rgba(20,28,60,.45)}.lang:active{background:rgba(255,255,255,.9)}
 main{padding:0 20px}
 h1{margin:0;font-weight:700;font-size:clamp(54px,17.2vw,150px);line-height:1.12}h1 span{display:block}
@@ -61,7 +60,7 @@ i,.box p{margin:0;font-style:normal;font-size:15px;line-height:1.5;text-wrap:bal
 @media(max-width:349px){.reach .row bdi{font-size:14px}}
 a:focus-visible{outline:3px solid var(--blue);outline-offset:6px;border-radius:6px}
 @media(min-width:900px){
- .promo{aspect-ratio:auto;height:78vh;height:78svh;max-height:none}.promo .lang{top:22px;left:34px}.keys{bottom:24px;inset-inline:34px}.keys button{min-height:52px;min-width:52px;font-size:17px}
+ .promo{height:clamp(240px,36vh,330px)}.promo .lang{top:22px;left:34px}#wipe{left:-10vw;width:22vw}
  main{padding:0 max(5vw,40px);max-width:1520px;margin:0 auto}
  h1{font-size:min(8.6vw,128px)}h1 span{display:inline}[dir=ltr] h1{font-size:min(7vw,104px)}
  .name{padding-top:34px}.latin{display:none}.job{margin-top:10px;font-size:32px}.say{font-size:21px}
@@ -77,9 +76,11 @@ a:focus-visible{outline:3px solid var(--blue);outline-offset:6px;border-radius:6
 .flat{background:radial-gradient(60vw 40vw at 0 12%,#20CBE155,#fff0),radial-gradient(60vw 50vw at 100% 45%,#812CF04d,#fff0),radial-gradient(90vw 40vw at 20% 100%,#FF9D7866,#fff0),radial-gradient(70vw 40vw at 100% 100%,#174CEB4d,#fff0)}
 </style></head><body>
 <canvas id="ribbon" aria-hidden="true"></canvas>
-<section class="promo" id="promo"><video id="pv" muted loop playsinline preload="auto" aria-label="Sultan Studio"></video><a class="lang" id="lang" href="#en" lang="en">English</a>
-<div class="keys"><button type="button" id="snd"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="a" d="M16 9.500l5 5M21 9.500l-5 5"/><path class="b" d="M15.500 9a4.200 4.200 0 0 1 0 6M18.300 6.300a8 8 0 0 1 0 11.400"/></svg><span class="a" data-t="son">شغّل الصوت</span><span class="b" data-t="soff">اكتم الصوت</span></button>
-<button type="button" id="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a f" d="M8 5.500v13l10.500-6.500z"/><path class="b" d="M8.500 6v12M15.500 6v12" stroke-width="3"/></svg></button></div></section>
+<section class="promo" id="banner"><div id="wall" aria-hidden="true"><div><img src="habibi-rohi/cover-600.webp" alt="" width="600" height="750"></div><div><img src="inti-meen/cover-600.webp" alt="" width="600" height="750"></div><div><img src="khalloh-bhalo/cover-600.webp" alt="" width="600" height="750"></div><div><img src="najmet-layl/cover-600.webp" alt="" width="600" height="750"></div><div><img src="bionixa/cover-600.webp" alt="" width="600" height="750"></div><div><img src="ittafaqna/cover-600.webp" alt="" width="600" height="750"></div><div><img src="ten-years-back/cover-600.webp" alt="" width="600" height="750"></div><div><img src="satco-project/cover-600.webp" alt="" width="600" height="750"></div></div>
+<div id="wipe" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M46 0C20 30 70 65 40 100H62C92 65 42 30 68 0z" fill="#812CF0"/><path d="M34 0C6 32 58 62 26 100H46C76 62 26 32 52 0z" fill="#20CBE1"/><path d="M60 0C40 35 80 60 56 100H72C96 60 56 35 76 0z" fill="#174CEB"/><path d="M76 0C58 35 96 62 72 100H82C104 62 68 35 86 0z" fill="#FF9D78"/></svg></div>
+<canvas id="side" aria-hidden="true"></canvas><canvas id="pen" aria-hidden="true"></canvas><button type="button" id="logo" aria-label="Sultan Studio"><img src="sultan-studio.webp" alt="" width="480" height="485"></button><a class="lang" id="lang" href="#en" lang="en">English</a></section>
+<script>// the opening plays once per visit
+{let s;try{s=sessionStorage.getItem('opening')}catch{}if(!s&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.getElementById('banner').className+=' opening'}</script>
 <main>
 <section class="name"><h1><span data-t="first">سلطان</span> <span data-t="last">باقطيان</span></h1><p class="latin" id="other" lang="en" dir="ltr">Sultan Baqutayyan</p><p class="job" data-t="job">فنان ومخرج إبداعي بالذكاء الاصطناعي</p><p class="say" data-t="say">أغاني وكليبات وإعلانات، من الفكرة إلى آخر لقطة.</p></section>
 <div class="low">
@@ -97,22 +98,16 @@ a:focus-visible{outline:3px solid var(--blue);outline-offset:6px;border-radius:6
 // the address and the number are put together here, so that simple mail harvesters do not collect them
 document.querySelectorAll('[data-c]').forEach(a=>{const [k,v]=a.dataset.c.split('|'),t=atob(v),s=document.createElement('bdi');a.href=k+t.replace(/ /g,'');s.dir='ltr';s.textContent=t;a.append(s);a.parentNode.hidden=false});
 // two languages in one page: #en is English. The projects come from projects.json: add an entry there and it appears here in both
-{const EN={first:'Sultan',last:'Baqutayyan',job:'Artist & AI Creative Director',say:'Songs, clips and ads, from the idea to the last shot.',about:'My journey',abouts:'From a Nokia camera to music clips',songs:'Songs and clips',ads:'Ads and films',reach:'Got an idea? Let’s make it',li:'LinkedIn',mail:'Email',call:'Phone',son:'Sound on',soff:'Sound off'},AR={},
+{const EN={first:'Sultan',last:'Baqutayyan',job:'Artist & AI Creative Director',say:'Songs, clips and ads, from the idea to the last shot.',about:'My journey',abouts:'From a Nokia camera to music clips',songs:'Songs and clips',ads:'Ads and films',reach:'Got an idea? Let’s make it',li:'LinkedIn',mail:'Email',call:'Phone'},AR={},
 el=[...document.querySelectorAll('[data-t]')],$=i=>document.getElementById(i),x=s=>String(s||'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 el.forEach(e=>AR[e.dataset.t]=e.textContent);let P=null;
 const show=()=>{const en=location.hash==='#en',d=document.documentElement,T=en?EN:AR,go=en?'#en':'';d.lang=en?'en':'ar';d.dir=en?'ltr':'rtl';el.forEach(e=>e.textContent=T[e.dataset.t]);
 $('who').href='about/'+go;const o=$('other'),g=$('lang');o.textContent=en?'سلطان باقطيان':'Sultan Baqutayyan';o.lang=en?'ar':'en';o.dir=en?'rtl':'ltr';o.style.textAlign=en?'left':'right';g.textContent=en?'العربية':'English';g.href=en?'#ar':'#en';g.lang=en?'ar':'en';
-document.title=en?'Sultan Baqutayyan | سلطان باقطيان':'سلطان باقطيان | Sultan Baqutayyan';$('pl').setAttribute('aria-label',en?'Play or pause':'تشغيل أو إيقاف');
+document.title=en?'Sultan Baqutayyan | سلطان باقطيان':'سلطان باقطيان | Sultan Baqutayyan';
 // "kind":"ad" puts a work under ads and films, anything else stands with the songs and clips
 if(P){const card=p=>`<li><a href="${x(p.folder)}/${go}"><img src="${x(p.folder)}/${x(p.thumb||p.cover||'cover.jpg')}" alt="" width="600" height="750" loading="lazy"><div><b>${x(en&&(p.short_en||p.title_en)||p.short||p.title)}</b><i>${x(en&&p.title_en?p.note_en:p.note)}</i></div></a></li>`;
 for(const [id,f] of [['songs',p=>p.kind!=='ad'],['ads',p=>p.kind==='ad']]){const h=P.filter(f).map(card).join('');if($(id).dataset.h!==h){$(id).dataset.h=h;$(id).innerHTML=h}}}window.__turn&&window.__turn()};
-addEventListener('hashchange',show);show();fetch('projects.json',{cache:'no-cache'}).then(r=>r.json()).then(p=>{P=p;show()}).catch(()=>{});
-// the promo: starts by itself without sound, stops when it is off the screen
-const v=$('pv'),s=$('snd'),k=$('pl'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,m=matchMedia('(min-width:900px)');let want=!still,seen=true;
-const src=()=>{const f='promo/'+(m.matches?'wide':'tall');v.poster=f+(still?'-logo':'')+'.jpg';v.src=f+'.mp4';run()},run=()=>{if(want&&seen)v.play().catch(()=>{});else v.pause()};
-s.onclick=()=>{v.muted=!v.muted;if(!v.muted){v.currentTime=0;want=true;run()}s.classList.toggle('on',!v.muted)};
-k.onclick=()=>{want=v.paused;run()};v.onplay=v.onpause=()=>k.classList.toggle('on',!v.paused);
-m.addEventListener('change',src);new IntersectionObserver(e=>{seen=e[0].isIntersecting;run()},{threshold:.15}).observe($('promo'));src()}
+addEventListener('hashchange',show);show();fetch('projects.json',{cache:'no-cache'}).then(r=>r.json()).then(p=>{P=p;show()}).catch(()=>{});}
 // the ribbons of this page: out from under the promo, past the name, through the works, and away below the contact box
 window.WAY=c=>{const {W,H,box,$,S,E}=c,en=document.documentElement.dir==='ltr',M=s=>{const b=box($(s));return en?{...b,l:W-b.r,r:W-b.l}:b},pr=M('.promo'),n=M('.name'),w=M('.who'),g=M('.wsong'),a=M('.wad'),t=M('.reach'),X=p=>p.map(q=>[en?W-q[0]:q[0],q[1]]);
  if(W<900)return [{rb:S,u:1.05,in:.1,out:.1,p:X([[-W*.3,pr.b+70],[W*.03,pr.b+92],[W*.12,n.t+n.h*.62],[W*.12,n.b],[W*.4,w.t+w.h*.6],[W*.9,w.b+20],[W*.95,g.t+g.h*.2],[W*.5,g.t+g.h*.36],[W*.06,g.t+g.h*.55],[W*.3,g.t+g.h*.78],[W*.9,g.b],[W*.9,a.t+a.h*.45],[W*.3,a.t+a.h*.7],[W*.08,t.t],[W*.35,t.b-t.h*.2],[W*.7,t.b+W*.13],[W*1.2,t.b+W*.15]])}];
@@ -217,4 +212,5 @@ window.__turn=()=>{if(W){W=0;build();if(still||window.__static)draw(31,2)}};
 })();
 
 </script>
+<script src="promo/opening.js"></script>
 </body></html>
