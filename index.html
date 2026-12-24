@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>سلطان باقطيان | Sultan Baqutayyan</title>
-<meta name="description" content="سلطان باقطيان، مطوّر أعمال ومدير مكاتب رؤساء تنفيذيين. مشاريعه وطرق التواصل معه.">
+<meta name="description" content="سلطان باقطيان، فنان ومخرج إبداعي بالذكاء الاصطناعي. أغاني وكليبات وإعلانات، من الفكرة إلى آخر لقطة.">
 <meta name="color-scheme" content="light"><meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://sultanbaqutayyan.github.io/">
 <link rel="icon" type="image/png" href="sultan-icon.png"><link rel="apple-touch-icon" href="sultan-icon-180.png">
 <meta property="og:type" content="website"><meta property="og:url" content="https://sultanbaqutayyan.github.io/">
-<meta property="og:title" content="سلطان باقطيان"><meta property="og:description" content="مطوّر أعمال ومدير مكاتب رؤساء تنفيذيين">
+<meta property="og:title" content="سلطان باقطيان"><meta property="og:description" content="فنان ومخرج إبداعي بالذكاء الاصطناعي">
 <meta property="og:image" content="https://sultanbaqutayyan.github.io/share-home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="font" type="font/woff2" href="fonts/readex-700.woff2" crossorigin>
@@ -75,7 +75,7 @@ a:focus-visible{outline:3px solid var(--blue);outline-offset:6px;border-radius:6
 <main>
 <section class="name"><h1><span data-t="first">سلطان</span> <span data-t="last">باقطيان</span></h1><p class="latin" id="other" lang="en" dir="ltr">Sultan Baqutayyan</p></section>
 <div class="low">
-<section class="box who"><a class="row" id="who" href="about/"><img src="about/face.jpg" alt="" width="264" height="264"><div><h2 data-t="about">نبذة عني</h2><p data-t="job">مطوّر أعمال ومدير مكاتب رؤساء تنفيذيين</p></div><svg class="go" viewBox="0 0 9 15" aria-hidden="true"><path d="M7.5 1.5l-6 6 6 6"/></svg></a></section>
+<section class="box who"><a class="row" id="who" href="about/"><img src="about/face.jpg" alt="" width="264" height="264"><div><h2 data-t="about">نبذة عني</h2><p data-t="job">فنان ومخرج إبداعي بالذكاء الاصطناعي</p></div><svg class="go" viewBox="0 0 9 15" aria-hidden="true"><path d="M7.5 1.5l-6 6 6 6"/></svg></a></section>
 <section class="box"><h2 data-t="work">المشاريع</h2>
 <ul id="list"><li><a class="row" href="khalloh-bhalo/"><div><b>كليب خلّوه بحاله</b><i>قصة تمشي مع إصبعك</i></div><span class="open">عرض</span><img src="khalloh-bhalo/cover.jpg" alt="" width="900" height="1125" loading="lazy"></a></li><li><a class="row" href="satco-project/"><div><b>فيلم ساتكو التعريفي 2026</b><i>بالعربية والإنجليزية</i></div><span class="open">عرض</span><img src="satco-project/cover.jpg" alt="" width="900" height="1125" loading="lazy"></a></li></ul><div class="dots" id="dots"></div></section>
 <section class="box reach"><h2 data-t="reach">تواصل معي</h2><ul>
@@ -89,7 +89,7 @@ a:focus-visible{outline:3px solid var(--blue);outline-offset:6px;border-radius:6
 // the address and the number are put together here, so that simple mail harvesters do not collect them
 document.querySelectorAll('[data-c]').forEach(a=>{const [k,v]=a.dataset.c.split('|'),t=atob(v),s=document.createElement('bdi');a.href=k+t.replace(/ /g,'');s.dir='ltr';s.textContent=t;a.append(s);a.parentNode.hidden=false});
 // two languages in one page: #en is English. The projects come from projects.json: add an entry there and it appears here in both
-{const EN={first:'Sultan',last:'Baqutayyan',about:'About me',job:'Business developer and manager of CEO offices',work:'Projects',reach:'Contact',li:'LinkedIn',mail:'Email',call:'Phone'},AR={},
+{const EN={first:'Sultan',last:'Baqutayyan',about:'About me',job:'Artist & AI Creative Director',work:'Projects',reach:'Contact',li:'LinkedIn',mail:'Email',call:'Phone'},AR={},
 el=[...document.querySelectorAll('[data-t]')],$=i=>document.getElementById(i),list=$('list'),x=s=>String(s||'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 el.forEach(e=>AR[e.dataset.t]=e.textContent);let P=[{"folder": "khalloh-bhalo", "title": "كليب خلّوه بحاله", "note": "قصة تمشي مع إصبعك", "title_en": "Leave Him Be, a clip", "note_en": "A story your finger moves", "short": "خلّوه بحاله", "short_en": "Leave Him Be", "cover": "cover.jpg"}, {"folder": "satco-project", "title": "فيلم ساتكو التعريفي 2026", "note": "بالعربية والإنجليزية", "title_en": "SATCO corporate film 2026", "note_en": "Arabic and English", "short": "فيلم ساتكو", "short_en": "SATCO film", "cover": "cover.jpg"}];
 const show=()=>{const en=location.hash==='#en',d=document.documentElement,T=en?EN:AR,go=en?'#en':'';d.lang=en?'en':'ar';d.dir=en?'ltr':'rtl';el.forEach(e=>e.textContent=T[e.dataset.t]);
