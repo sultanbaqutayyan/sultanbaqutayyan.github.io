@@ -1,0 +1,18 @@
+{"clip":"khatamt.mp4",
+"note":"window = x, y, width in the clip's own pixels (720 x 1280); b05 and b09 are drawings of the clip in a larger size",
+"beats":[
+["b01",{"from":7.56,"to":10.95,"pictures":30,"window":[0,205,720],"page":1,"width":720,"quality":48,"soft":9}],
+["b02",{"from":11.36,"to":14.78,"pictures":30,"window":[0,292,720],"page":1,"width":720,"quality":48,"soft":9}],
+["b03",{"from":16.92,"to":20.3,"pictures":32,"window":[0,40,720],"page":2,"width":720,"quality":48,"soft":9}],
+["b04",{"from":20.5,"to":22.42,"pictures":24,"window":[0,84,720],"page":2,"width":720,"quality":50,"soft":8}],
+["b05",{"still":true,"window":[0,290,941],"page":3,"width":1040,"quality":56}],
+["b07",{"from":90.98,"to":94.26,"pictures":30,"window":[0,300,720],"page":4,"width":720,"quality":46,"soft":9}],
+["b08a",{"from":100.12,"to":101.2,"pictures":12,"window":[66,92,626],"page":4,"width":640,"quality":48,"soft":8}],
+["b08b",{"from":101.86,"to":102.62,"pictures":18,"window":[0,128,602],"page":4,"width":640,"quality":48,"soft":8}],
+["b09",{"still":true,"window":[0,478,941],"page":5,"width":1100,"quality":56}],
+["b10",{"from":115.3,"to":117.14,"pictures":22,"window":[0,262,720],"page":5,"width":720,"quality":48,"soft":9}],
+["b11",{"from":121.55,"to":124.55,"pictures":22,"window":[36,380,648],"page":6,"width":680,"quality":46,"soft":9}],
+["b12a",{"from":124.86,"to":128.25,"pictures":22,"window":[52,66,600],"page":6,"width":640,"quality":46,"soft":8}],
+["b12b",{"from":132.66,"to":134.17,"pictures":16,"window":[130,262,520],"page":6,"width":640,"quality":46,"soft":8}],
+["b13",{"from":136.05,"to":140.62,"pictures":32,"window":[0,0,720],"page":7,"width":720,"quality":42,"soft":10}]
+]}
