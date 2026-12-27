@@ -1,4 +1,4 @@
-# موقع سلطان باقطيان
+# موقع سلطان عبدالله
 
 https://sultanbaqutayyan.github.io/
 
