@@ -51,6 +51,7 @@ i,.box p{margin:0;font-style:normal;font-size:15px;line-height:1.5;text-wrap:bal
 .works a div{position:absolute;inset:auto 0 0;padding:44px 12px 11px;background:linear-gradient(#0a102600,#0a1026d9 62%)}
 .works b{display:block;font-weight:700;font-size:17px;line-height:1.35}.works i{display:block;margin-top:2px;font-size:13.5px;line-height:1.45}
 .works li:first-child:nth-last-child(odd){grid-column:span 2}.works li:first-child:nth-last-child(odd) a{aspect-ratio:8/5}.works li:first-child:nth-last-child(odd) img{object-position:50% 14%}
+.works.wgame a{margin-top:12px;aspect-ratio:8/5}
 .works a:active img{transform:scale(1.03)}
 .reach .row{grid-template-columns:40px auto 1fr;min-height:58px;font-size:17px;line-height:1.3}
 .reach .row bdi{justify-self:end;font-size:16px}.reach .row .go{justify-self:end}
@@ -67,7 +68,7 @@ a:focus-visible{outline:3px solid var(--blue);outline-offset:6px;border-radius:6
  .name{padding-top:34px}.latin{display:none}.job{margin-top:10px;font-size:32px}.say{font-size:21px}
  .low{padding:34px 0 90px;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
  .box{padding:22px}h2{font-size:25px}
- .who,.wsong{grid-column:1/-1}.who .row{grid-template-columns:104px 1fr 9px;gap:20px}.who img{width:104px;height:104px}.who h2{font-size:28px}.who p{font-size:18px}
+ .who,.wgame,.wsong{grid-column:1/-1}.works.wgame a{margin-top:16px;aspect-ratio:5/2}.wgame img{object-position:50% 40%}.who .row{grid-template-columns:104px 1fr 9px;gap:20px}.who img{width:104px;height:104px}.who h2{font-size:28px}.who p{font-size:18px}
  .works ul{gap:16px;margin-top:16px}#songs{grid-template-columns:repeat(4,minmax(0,1fr))}
  /* seven works, or eleven: the newest one takes two places, so the last row stays full */
  #songs li:first-child:nth-last-child(odd){grid-column:auto}#songs li:first-child:nth-last-child(4n+3){grid-column:span 2}#songs li:first-child:nth-last-child(odd) a{aspect-ratio:auto;height:100%}#songs li:first-child img{position:absolute;inset:0}
@@ -88,6 +89,7 @@ a:focus-visible{outline:3px solid var(--blue);outline-offset:6px;border-radius:6
 <section class="name"><h1><span data-t="first">سلطان</span> <span data-t="last">عبدالله</span></h1><p class="latin" id="other" lang="en" dir="ltr">Sultan Abdullah</p><p class="job" data-t="job">فنان ومخرج إبداعي بالذكاء الاصطناعي</p><p class="say" data-t="say">أغاني وكليبات وإعلانات، من الفكرة إلى آخر لقطة.</p></section>
 <div class="low">
 <section class="box who"><a class="row" id="who" href="about/"><img src="about/face.jpg" alt="" width="264" height="264"><div><h2 data-t="about">رحلتي</h2><p data-t="abouts">من كاميرا النوكيا إلى الكليبات</p></div><svg class="go" viewBox="0 0 9 15" aria-hidden="true"><path d="M7.5 1.5l-6 6 6 6"/></svg></a></section>
+<section class="box works wgame"><h2 data-t="game">لعبة</h2><a id="game" href="bakhmari/"><img src="bakhmari/home-card.webp" alt="" width="1400" height="620"><div><b data-t="gamet">الباخمري</b><i data-t="games">مغامرة من جدة القديمة إلى المطبخ الذهبي. العبها الحين</i></div></a></section>
 <section class="box works wsong"><h2 data-t="songs">أغاني وكليبات</h2><ul id="songs"><li><a href="khatamt/"><img src="khatamt/cover-900.webp" alt="" width="600" height="750" loading="lazy"><div><b>ختمت كل الحلا</b><i>كتاب كوميك ينقلب مع إصبعك</i></div></a></li><li><a href="najmet-layl/"><img src="najmet-layl/cover-600.webp" alt="" width="600" height="750" loading="lazy"><div><b>نجمة ليل</b><i>نجمة تمشي مع إصبعك بالثلج</i></div></a></li><li><a href="habibi-rohi/"><img src="habibi-rohi/cover-600.webp" alt="" width="600" height="750" loading="lazy"><div><b>حبيبي روحي</b><i>البخاخ بيدك والحي يرقص</i></div></a></li><li><a href="ittafaqna/"><img src="ittafaqna/cover-600.webp" alt="" width="600" height="750" loading="lazy"><div><b>اتفقنا باختلافنا</b><i>جدار يكبر بينهم مع إصبعك</i></div></a></li><li><a href="inti-meen/"><img src="inti-meen/cover-600.webp" alt="" width="600" height="750" loading="lazy"><div><b>إنتي مين؟</b><i>غشاء ينمسح بإصبعك</i></div></a></li><li><a href="ten-years-back/"><img src="ten-years-back/cover-600.webp" alt="" width="600" height="750" loading="lazy"><div><b>رجعيني عشر سنين</b><i>الشمس تنزل مع إصبعك</i></div></a></li><li><a href="khalloh-bhalo/"><img src="khalloh-bhalo/cover-600.webp" alt="" width="600" height="750" loading="lazy"><div><b>خلّوه بحاله</b><i>قصة تمشي مع إصبعك</i></div></a></li></ul></section>
 <section class="box works wad"><h2 data-t="ads">إعلانات وأفلام</h2><ul id="ads"><li><a href="bionixa/"><img src="bionixa/cover-600.webp" alt="" width="600" height="750" loading="lazy"><div><b>تفتيش الحماة</b><i>امسح الغبار قبل توصل أم فهد</i></div></a></li><li><a href="satco-project/"><img src="satco-project/cover-600.webp" alt="" width="600" height="750" loading="lazy"><div><b>فيلم ساتكو</b><i>بالعربية والإنجليزية</i></div></a></li></ul></section>
 <section class="box reach"><h2 data-t="reach">عندك فكرة؟ خلنا نسويها</h2><ul>
@@ -101,11 +103,11 @@ a:focus-visible{outline:3px solid var(--blue);outline-offset:6px;border-radius:6
 // the address and the number are put together here, so that simple mail harvesters do not collect them
 document.querySelectorAll('[data-c]').forEach(a=>{const [k,v]=a.dataset.c.split('|'),t=atob(v),s=document.createElement('bdi');a.href=k+t.replace(/ /g,'');s.dir='ltr';s.textContent=t;a.append(s);a.parentNode.hidden=false});
 // two languages in one page: #en is English. The projects come from projects.json: add an entry there and it appears here in both
-{const EN={first:'Sultan',last:'Abdullah',job:'Artist & AI Creative Director',say:'Songs, clips and ads, from the idea to the last shot.',about:'My journey',abouts:'From a Nokia camera to music clips',songs:'Songs and clips',ads:'Ads and films',reach:'Got an idea? Let’s make it',li:'LinkedIn',mail:'Email',call:'Phone'},AR={},
+{const EN={first:'Sultan',last:'Abdullah',job:'Artist & AI Creative Director',say:'Songs, clips and ads, from the idea to the last shot.',about:'My journey',abouts:'From a Nokia camera to music clips',game:'Game',gamet:'Bakhmari Adventure',games:'From old Jeddah to the golden kitchen. Play it now',songs:'Songs and clips',ads:'Ads and films',reach:'Got an idea? Let’s make it',li:'LinkedIn',mail:'Email',call:'Phone'},AR={},
 el=[...document.querySelectorAll('[data-t]')],$=i=>document.getElementById(i),x=s=>String(s||'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 el.forEach(e=>AR[e.dataset.t]=e.textContent);let P=null;
 const show=()=>{const en=location.hash==='#en',d=document.documentElement,T=en?EN:AR,go=en?'#en':'';d.lang=en?'en':'ar';d.dir=en?'ltr':'rtl';el.forEach(e=>e.textContent=T[e.dataset.t]);
-$('who').href='about/'+go;const o=$('other'),g=$('lang');o.textContent=en?'سلطان عبدالله':'Sultan Abdullah';o.lang=en?'ar':'en';o.dir=en?'rtl':'ltr';o.style.textAlign=en?'left':'right';g.textContent=en?'العربية':'English';g.href=en?'#ar':'#en';g.lang=en?'ar':'en';
+$('who').href='about/'+go;$('game').href='bakhmari/'+go;const o=$('other'),g=$('lang');o.textContent=en?'سلطان عبدالله':'Sultan Abdullah';o.lang=en?'ar':'en';o.dir=en?'rtl':'ltr';o.style.textAlign=en?'left':'right';g.textContent=en?'العربية':'English';g.href=en?'#ar':'#en';g.lang=en?'ar':'en';
 document.title=en?'Sultan Abdullah | سلطان عبدالله':'سلطان عبدالله | Sultan Abdullah';
 // "kind":"ad" puts a work under ads and films, anything else stands with the songs and clips
 if(P){const card=p=>`<li><a href="${x(p.folder)}/${go}"><img src="${x(p.folder)}/${x(p.thumb||p.cover||'cover.jpg')}" alt="" width="600" height="750" loading="lazy"><div><b>${x(en&&(p.short_en||p.title_en)||p.short||p.title)}</b><i>${x(en&&p.title_en?p.note_en:p.note)}</i></div></a></li>`;
